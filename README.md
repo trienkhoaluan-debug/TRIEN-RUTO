@@ -2,7 +2,11 @@
 
 ## Mặt Nạ Đêm
 
-**Chơi ngay trên web:** https://trienkhoaluan-debug.github.io/TRIEN-RUTO/
+**Chơi ngay trên web:** https://raw.githack.com/trienkhoaluan-debug/TRIEN-RUTO/main/docs/index.html (bấm *Open the page* ở trang nhắc đầu tiên)
+
+**Tải cho Android:** https://raw.githubusercontent.com/trienkhoaluan-debug/TRIEN-RUTO/main/dist/MatNaDem.apk
+
+Khi bật GitHub Pages (Settings > Pages > `main` / `docs`), game có link riêng không qua trang nhắc: https://trienkhoaluan-debug.github.io/TRIEN-RUTO/
 
 Game đấu trường 3D: 4 đấu sĩ đeo mặt nạ thú, mỗi người 3 chiêu, đấu với máy hoặc với bạn (tối đa 4 người), có mic.
 
