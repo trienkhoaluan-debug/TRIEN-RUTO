@@ -1,0 +1,6 @@
+// Máy đấu máy để cân nhân vật: node test/balance.mjs [json] ; in tỉ lệ thắng từng người
+import assert from 'node:assert/strict'; import { Sim, Bot } from '../src/sim.js'; import { CHARS, STEP, STAGE } from '../src/data.js';
+const rng = s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; }; if (process.argv[2]) JSON.parse(process.argv[2]).forEach((x, i) => Object.assign(CHARS[i], x));
+const N = CHARS.length, w = Array(N).fill(0), n = Array(N).fill(0); let T = 0, M = 0, B2 = 0;
+for (let g = 0; g < 10; g++) for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) if (a !== b) { const r = rng(g * 97 + a * 13 + b + 1), S = new Sim(a, b), B = [new Bot(1 + g % 2, r), new Bot(1 + g % 2, r)]; let i = 0; for (; i < 280 / STEP && S.phase !== 'over'; i++) { S.p.forEach((p, k) => { p.in = B[k].think(S, p, STEP); }); S.step(); for (const e of S.ev) if (e.k === 'beast') B2++; S.ev.length = 0; for (const p of S.p) assert.ok(Math.abs(p.x) <= STAGE && p.y >= 0 && Number.isFinite(p.x + p.y + p.hp + p.meter)); } assert.equal(S.phase, 'over'); T += i * STEP; M++; n[a]++; n[b]++; if (S.p[0].wins > S.p[1].wins) w[a]++; else if (S.p[1].wins > S.p[0].wins) w[b]++; }
+console.log(CHARS.map((c, i) => c.name + ' ' + (w[i] / n[i] * 100 | 0) + '%').join(', '), '| trận', (T / M | 0) + 's, hoá thú/trận', (B2 / M).toFixed(1), process.argv[2] || '');

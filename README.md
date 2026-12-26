@@ -1,5 +1,26 @@
 # TRIEN-RUTO
 
+## Ninja Vọng Âm (game mới: solo 1 đấu 1)
+
+**Chơi ngay trên web (iPhone, Android, máy tính):** https://raw.githack.com/trienkhoaluan-debug/TRIEN-RUTO/main/docs/ninja/index.html (bấm *Open the page* ở trang nhắc đầu tiên)
+
+**Tải cho Android:** https://raw.githubusercontent.com/trienkhoaluan-debug/TRIEN-RUTO/main/dist/NinjaVongAm.apk
+
+Game đối kháng 2D với 6 ninja gốc: Triển (trống sấm), Khang (gương), Mưa (dù), Bảo (chuông), Kha (phân thân), Than (hoả cầu). Còn dưới 35% máu thì hoá linh thú được một lần mỗi hiệp.
+
+**Solo với bạn:** *Solo bạn bè* > *Tạo phòng* > *Gửi link mời*. Bạn kia bấm link là vào phòng, cả hai bấm *Sẵn sàng*. Có mic. Android và iPhone chơi chung được.
+
+Mã nguồn ở `ninja/`: `src/data.js` (số liệu), `src/sim.js` (luật), `src/roll.js` (mạng rollback), `src/rig.js` (vẽ nhân vật, linh thú), `src/stage.js` (sân), `src/view.js` (hiệu ứng), `src/main.js` (menu, phòng chờ).
+
+```bash
+npm install
+cd ninja
+npm test                 # luật chơi và rollback
+node test/balance.mjs    # máy đấu máy, xem tỉ lệ thắng
+npm run build            # tạo docs/ninja/index.html
+bash android/build.sh    # tạo dist/NinjaVongAm.apk
+```
+
 ## Mặt Nạ Đêm
 
 **Chơi ngay trên web:** https://raw.githack.com/trienkhoaluan-debug/TRIEN-RUTO/main/docs/index.html (bấm *Open the page* ở trang nhắc đầu tiên)

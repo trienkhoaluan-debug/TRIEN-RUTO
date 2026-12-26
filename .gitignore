@@ -3,3 +3,4 @@ build/
 dist/preview.html
 *.zip
 *.keystore
+dist/ninja-preview.html
