@@ -1,6 +1,6 @@
 {
   "name": "mat-na-dem",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Mat Na Dem - game dau si deo mat na, choi mang co mic",
   "scripts": {
     "test": "node --test test/*.test.mjs",

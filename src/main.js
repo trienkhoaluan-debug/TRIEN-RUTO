@@ -23,6 +23,7 @@ const view = new View($('c'));
 $('pad').innerHTML = [0, 1, 2, 3, 4].map(k => `<button data-k="${k}" aria-label="${['Đánh', 'Chiêu 1', 'Chiêu 2', 'Tuyệt kỹ', 'Lướt'][k]}"></button>`).join('');
 const input = new Input($('hud'));
 let net = null, room = null, G = null, menuP = null, mic = false;
+const WEB = 'https://raw.githack.com/trienkhoaluan-debug/TRIEN-RUTO/main/docs/index.html'; // link web gửi kèm lời mời từ app Android
 const myId = () => net?.id || 'me';
 const name = () => (cfg.name || 'Bạn').slice(0, 12);
 
@@ -87,7 +88,7 @@ function drawLobby() {
     $('lpl').append(li); }
 }
 $('lout').onclick = () => { leaveNet(); show('menu'); };
-$('copy').onclick = async () => { const web = /^https?:$/.test(location.protocol) && !/androidplatform/.test(location.host), t = `Vào đấu Mặt Nạ Đêm với mình! Mã phòng: ${room.code}` + (web ? ` ${location.origin}${location.pathname}#${room.code}` : ''); try { await navigator.clipboard.writeText(t); toast('Đã chép lời mời.'); } catch { toast('Mã phòng: ' + room.code); } };
+$('copy').onclick = async () => { const web = /^https?:$/.test(location.protocol) && !/androidplatform/.test(location.host), t = `Vào đấu Mặt Nạ Đêm với mình! Mã phòng: ${room.code}` + ` ${web ? location.origin + location.pathname : WEB}#${room.code}`; try { await navigator.clipboard.writeText(t); toast('Đã chép lời mời.'); } catch { toast('Mã phòng: ' + room.code); } };
 $('go').onclick = () => {
   if (room.mode === 'team' && [0, 1].some(t => room.ps.filter(p => p.team === t).length > 2)) return toast('Mỗi đội tối đa 2 người.');
   const r = fill(room.ps, room.mode); net.send({ k: 'start', r, mode: room.mode }); startHost(r, room.mode);
