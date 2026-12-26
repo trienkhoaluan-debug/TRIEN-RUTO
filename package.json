@@ -1,0 +1,24 @@
+{
+  "name": "mat-na-dem",
+  "version": "0.1.0",
+  "description": "Mat Na Dem - game dau si deo mat na, choi mang co mic",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node build.mjs",
+    "apk": "node build.mjs && bash android/build.sh"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^6.0.0",
+    "@fontsource/bungee": "^6.0.0",
+    "peerjs": "^1.5.5",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "peer": "^1.0.2"
+  },
+  "private": true,
+  "type": "module"
+}
