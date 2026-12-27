@@ -16,8 +16,10 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "aedes": "^2.2.1",
     "esbuild": "^0.28.2",
-    "peer": "^1.0.2"
+    "peer": "^1.0.2",
+    "ws": "^8.23.4"
   },
   "private": true,
   "type": "module"

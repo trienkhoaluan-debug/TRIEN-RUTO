@@ -4,7 +4,7 @@ let S = null, bot, R = null, me = 0, acc = 0, prev = performance.now(), lag = [1
 let net = null, L = null, mic = false; // L: phòng { host, m, rdy, foe: {name, ch, rdy} | null, go }
 const cfg = Object.assign({ me: 0, foe: 1, lvl: 1, name: '', snd: true }, (() => { try { return JSON.parse(localStorage.getItem('ninjava') || '{}'); } catch { return {}; } })()); for (const k of ['me', 'foe']) if (!CHARS[cfg[k]]) cfg[k] = k === 'me' ? 0 : 1; cfg.lvl = [0, 1, 2].includes(cfg.lvl) ? cfg.lvl : 1; cfg.name = String(cfg.name || '').slice(0, 12);
 const save = () => { try { localStorage.setItem('ninjava', JSON.stringify(cfg)); } catch { /* chế độ riêng tư */ } }, esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), nm = () => cfg.name || (L && !L.host ? 'Khách' : 'Chủ phòng');
-let toT; const toast = t => { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toT); toT = setTimeout(() => { $('toast').hidden = true; }, 3800); };
+let toT; const toast = t => { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toT); toT = setTimeout(() => { $('toast').hidden = true; }, t.length > 60 ? 7000 : 3800); };
 
 // ---------- Menu ----------
 function go(v) { view = v; document.querySelectorAll('#side [data-v]').forEach(e => { e.hidden = !e.dataset.v.split(' ').includes(v); }); menu(); }
@@ -15,21 +15,22 @@ function menu() {
   $('snd').textContent = cfg.snd ? 'Tắt tiếng' : 'Bật tiếng'; if (L) lobby();
 }
 function lobby() {
-  const f = L.foe, on = L.rdy > L.m; $('code').textContent = net.code; $('ln').textContent = f ? 'Chọn ninja ở trên, cả hai bấm Sẵn sàng là vào đấu.' : L.host ? 'Gửi link hoặc mã này cho bạn của bạn. Giữ game mở trong lúc chờ.' : 'Đang chờ chủ phòng…';
+  const f = L.foe, on = L.rdy > L.m; $('code').textContent = net.code; path();
   $('vs').innerHTML = `<div class="${on ? 'ok' : ''}"><b>${esc(nm())} (bạn)</b>${CHARS[cfg.me].name}${on ? ', sẵn sàng' : ''}</div><div class="${f && f.rdy > L.m ? 'ok' : ''}"><b>${f ? esc(f.name) : 'Chưa có ai'}</b>${f ? CHARS[f.ch].name + (f.rdy > L.m ? ', sẵn sàng' : '') : 'đang chờ vào phòng'}</div>`;
   $('rdy').disabled = !f; $('rdy').textContent = on ? 'Đang chờ bạn kia' : 'Sẵn sàng'; $('rdy').classList.toggle('on', on); drawMic();
 }
 for (const [id, k] of [['pick', 'me'], ['foe', 'foe'], ['lvl', 'lvl']]) $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; cfg[k] = +b.dataset.i; if (L) L.rdy = 0; save(); sfx('ui'); menu(); gossip(); };
 $('snd').onclick = () => { cfg.snd = !cfg.snd; setAudio({ sfx: cfg.snd, music: cfg.snd }); save(); menu(); };
-$('toBot').onclick = () => { sfx('ui'); go('bot'); }; $('toNet').onclick = () => { sfx('ui'); go('net'); }; $('back').onclick = () => { sfx('ui'); if (L) leave(); go('main'); };
+$('toBot').onclick = () => { sfx('ui'); go('bot'); }; $('toNet').onclick = () => { sfx('ui'); go('net'); }; $('back').onclick = () => { sfx('ui'); if (net) leave(); go('main'); };
 for (const n of ['name', 'name2']) { $(n).value = cfg.name; $(n).oninput = e => { cfg.name = e.target.value.trim().slice(0, 12); $(n === 'name' ? 'name2' : 'name').value = cfg.name; save(); if (L) { lobby(); gossip(); } }; }
 
 // ---------- Chơi mạng ----------
 async function open(code) {
-  if (net) return; const b = [$('mk'), $('jn')]; b.forEach(x => { x.disabled = true; }); $(code ? 'jn' : 'mk').textContent = 'Đang nối…'; const N = net = new Net({ data, leave: gone, voice: (id, on) => { if (on) toast((L?.foe?.name || 'Bạn của bạn') + ' đã bật mic.'); } });
-  try { if (code) await N.join(code); else await N.host(); if (net !== N) return; L = { host: !code, m: 0, rdy: 0, foe: null, go: null, id: null }; go('lobby'); gossip(); } catch (e) { N.close(); if (net === N) net = null; toast(e.message); }
+  if (net) return; const b = [$('mk'), $('jn')]; b.forEach(x => { x.disabled = true; }); $(code ? 'jn' : 'mk').textContent = code ? 'Đang tìm…' : 'Đang nối…'; const N = net = new Net({ data, leave: gone, path: () => { if (L && view === 'lobby') path(); }, voice: (id, on) => { if (on) toast((L?.foe?.name || 'Bạn của bạn') + ' đã bật mic.'); } });
+  try { if (code) await N.join(code); else await N.host(); if (net === N) { L = { host: !code, m: 0, rdy: 0, foe: null, go: null, id: code ? 'host' : null }; go('lobby'); gossip(); } } catch (e) { N.close(); if (net === N) { net = null; toast(e.message); } }
   b.forEach(x => { x.disabled = false; }); $('mk').textContent = 'Tạo phòng'; $('jn').textContent = 'Vào phòng';
 }
+function path() { const r = net?.rtt.get(L?.id); $('ln').textContent = L.foe ? (net.isDirect(L.id) ? 'Đã nối trực tiếp' : 'Đã nối qua đường vòng') + (r ? `, trễ ${Math.round(r / 2)} ms. ` : '. ') + 'Cả hai bấm Sẵn sàng là đấu.' : L.host ? 'Gửi link hoặc mã cho bạn của bạn, rồi quay lại đây chờ.' : 'Đang chờ chủ phòng…'; }
 $('mk').onclick = () => { sfx('ui'); open(); }; $('jn').onclick = () => { const c = $('jc').value.trim().toUpperCase(); if (!/^[A-Z0-9]{5}$/.test(c)) return toast('Mã phòng gồm 5 chữ hoặc số.'); sfx('ui'); open(c); };
 function leave() { net?.close(); net = null; L = null; R = null; mic = false; drawMic(); }
 function gone(id) { if (!L || (L.host && id !== L.id)) return; toast((L.foe?.name || 'Bạn kia') + ' đã rời phòng.'); L.foe = null; L.go = null; L.rdy = 0; L.id = null; net.roster([]); const h = L.host; if (S && R) { S = null; R = null; $('hud').hidden = $('end').hidden = true; $('menu').hidden = false; } if (!h) { leave(); go('net'); } else go('lobby'); }
@@ -40,19 +41,19 @@ function data(id, d) {
   heardAt = performance.now();
   if (d.k === 'no') { toast('Phòng này đã đủ hai người.'); leave(); go('net'); }
   else if (d.k === 'me') {
-    const first = !L.foe, f = { name: String(d.name || 'Bạn').slice(0, 12), ch: CHARS[d.ch] ? d.ch : 0, rdy: Number.isInteger(d.rdy) ? d.rdy : 0 }; if (first) { L.id = id; net.roster([id]); sfx('go'); if (navigator.vibrate) navigator.vibrate(60); }
+    const first = !L.foe, f = { name: String(d.name || 'Bạn').slice(0, 12), ch: CHARS[d.ch] ? d.ch : 0, rdy: Number.isInteger(d.rdy) ? d.rdy : 0 }; if (first) { L.id = id; heardAt = performance.now(); net.roster([id]); sfx('go'); if (navigator.vibrate) navigator.vibrate(60); }
     const chg = first || JSON.stringify(f) !== JSON.stringify(L.foe); L.foe = f;
     if (!L.host && !d.go && Number.isInteger(d.m) && !S) L.m = d.m;
-    if (!L.host && d.go && Number.isInteger(d.go.m) && d.go.m > L.m && Array.isArray(d.go.c) && d.go.c.every(c => CHARS[c])) { L.m = d.go.m; return fight(d.go.c, d.go.st ? 1 : 0, 1); }
-    if (L.host && (!S || S.phase === 'over') && L.rdy > L.m && f.rdy > L.m) { L.m++; L.go = { m: L.m, c: [cfg.me, f.ch], st: Math.random() * 2 | 0 }; gossip(); return fight(L.go.c, L.go.st, 0); }
+    if (!L.host && d.go && Number.isInteger(d.go.m) && d.go.m > L.m && Array.isArray(d.go.c) && d.go.c.every(c => CHARS[c])) { L.m = d.go.m; return fight(d.go.c, d.go.st ? 1 : 0, 1, d.go.d === 5 ? 5 : 2); }
+    if (L.host && (!S || S.phase === 'over') && L.rdy > L.m && f.rdy > L.m) { L.m++; L.go = { m: L.m, c: [cfg.me, f.ch], st: Math.random() * 2 | 0, d: net.isDirect(id) ? 2 : 5 }; gossip(); return fight(L.go.c, L.go.st, 0, L.go.d); }
     if (chg) { if (view === 'lobby') lobby(); if (!$('end').hidden) endNote(); }
   } else R?.recv(d);
 }
-function fight(c, st, who) { L.rdy = 0; start(c[0], c[1], st, who); R = new Roll(S, who, L.m, d => net?.send(d, L?.id || undefined)); names = who ? [L.foe.name, nm()] : [nm(), L.foe.name]; bars(); }
+function fight(c, st, who, D) { L.rdy = 0; start(c[0], c[1], st, who); R = new Roll(S, who, L.m, d => net?.send(d, L?.id || undefined), D); names = who ? [L.foe.name, nm()] : [nm(), L.foe.name]; bars(); }
 $('rdy').onclick = () => { sfx('ui'); L.rdy = L.rdy > L.m ? 0 : L.m + 1; lobby(); gossip(); };
 $('share').onclick = async () => { const web = /^https?:$/.test(location.protocol) && !/androidplatform/.test(location.host), url = `${web ? location.origin + location.pathname : WEB}#${net.code}`, text = `Solo Ninja Vọng Âm với tao! Mã phòng: ${net.code}`; try { if (navigator.share) return await navigator.share({ text, url }); } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Đã chép link mời. Dán vào Zalo hoặc Messenger để gửi.'); } catch { toast('Máy không cho chép. Hãy gửi mã phòng: ' + net.code); } };
 function drawMic() { for (const i of ['micL', 'mic']) { $(i).textContent = mic ? 'Tắt mic' : 'Bật mic'; $(i).classList.toggle('on', mic); } $('mic').hidden = !net; }
-$('micL').onclick = $('mic').onclick = async () => { if (!net) return; const N = net; try { const v = await N.mic(!mic); if (net === N) mic = v; } catch (e) { mic = false; toast(e.message); } drawMic(); };
+$('micL').onclick = $('mic').onclick = async () => { if (!net) return; const N = net; try { const v = await N.mic(!mic); if (net === N) { mic = v; if (v) setTimeout(() => { if (net === N && mic && L?.foe && !N.isDirect(L.id)) toast('Mạng này chặn tiếng mic. Vẫn đấu được; muốn nói chuyện thì gọi Zalo song song nhé.'); }, 14000); } } catch (e) { mic = false; toast(e.message); } drawMic(); };
 
 // ---------- Trận đấu ----------
 function start(a, b, st, who) { document.activeElement?.blur?.(); S = new Sim(a, b); S.p[1].alt = a === b ? 1 : 0; R = null; me = who; acc = 0; lag = [1, 1]; shownSt = 0; heardAt = performance.now(); bot = new Bot(cfg.lvl); V.stage(st); V.fx = []; V.pose = [null, null]; $('menu').hidden = $('end').hidden = $('wait').hidden = true; $('hud').hidden = false; $('mid').textContent = ''; names = ['', ''];
@@ -80,7 +81,7 @@ function pump(dt) { // tính trận; tách khỏi phần vẽ
   read(); acc = Math.min(.2, acc + dt); let ok = true;
   while (acc >= STEP) { acc -= STEP; if (R) ok = R.tick(IN); else { S.p[0].in = IN; S.p[1].in = bot.think(S, S.p[1], STEP); S.step(); } }
   events(R ? R.out : S.ev); if (S.phase === 'over') { if ((shownSt += dt) > 1 && $('end').hidden) finish(); } else shownSt = 0;
-  if (R) { const q = performance.now() - heardAt, w = (!ok && R.wait > 24) || q > 1500; gateT = w ? gateT + dt : 0; $('wait').hidden = !w || S.phase === 'over'; if (w) $('wait').textContent = `Đang chờ ${names[1 - me]}…`; if (q > 20000 && !document.hidden) gone(L.id || [...net.conns.keys()][0]); }
+  if (R) { const q = performance.now() - heardAt, w = (!ok && R.wait > 24) || q > 1500; gateT = w ? gateT + dt : 0; $('wait').hidden = !w || S.phase === 'over'; if (w) $('wait').textContent = `Đang chờ ${names[1 - me]}…`; if (q > 20000 && !document.hidden) gone(L.id); }
 }
 function loop(t) { requestAnimationFrame(loop); const dt = Math.min(.05, Math.max(.001, (t - prev) / 1000)); prev = t; if (!S) return V.menu(cfg.me, L ? L.foe?.ch ?? cfg.me : cfg.foe, dt, L?.foe ? L.foe.ch === cfg.me : !L && cfg.foe === cfg.me, !!L && !L.foe); pump(dt); if (S) { V.frame(S, dt); hud(dt); } }
 if (globalThis.__T) globalThis.__T = { get S() { return S; }, V, tap, get bot() { return bot; }, get R() { return R; }, get net() { return net; }, get L() { return L; } };

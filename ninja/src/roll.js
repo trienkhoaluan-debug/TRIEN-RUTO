@@ -1,13 +1,17 @@
 // Chơi mạng kiểu rollback: máy mình phản hồi ngay, đoán trước nút của bạn; tin thật tới mà khác thì tua lại vài khung và tính lại.
 import { input } from './sim.js';
-const D = 2, MAX = 14, KEYS = ['atk', 's1', 's2', 'ult', 'dash', 'jump', 'bst'], ZERO = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+const MAX = 24, KEYS = ['atk', 's1', 's2', 'ult', 'dash', 'jump', 'bst'], ZERO = [0, 0, 0, 0, 0, 0, 0, 0, 0];
 export const pack = i => [Math.round(Math.max(-1, Math.min(1, i.x || 0)) * 8), (i.up ? 1 : 0) | (i.down ? 2 : 0) | (i.atk ? 4 : 0), ...KEYS.map(k => i.n[k] || 0)];
 const unpack = a => { const i = input(); i.x = a[0] / 8; i.up = a[1] & 1; i.down = a[1] >> 1 & 1; i.atk = a[1] >> 2 & 1; KEYS.forEach((k, j) => { i.n[k] = a[j + 2]; }); return i; };
 const good = a => Array.isArray(a) && a.length === 9 && a.every(Number.isSafeInteger) && Math.abs(a[0]) <= 8 && a[1] >= 0 && a[1] < 8;
 const same = (a, b) => a.every((v, i) => v === b[i]);
 
+// Gộp các khung có nút giống nhau: [số khung, nút]
+const rle = l => { const o = []; for (const a of l) { const p = o[o.length - 1]; if (p && same(p[1], a)) p[0]++; else o.push([1, a]); } return o; };
+const unrle = l => { const o = []; for (const e of l.slice(0, 80)) { if (!Array.isArray(e) || !Number.isInteger(e[0]) || e[0] < 1) break; for (let i = 0; i < e[0] && o.length < 80; i++) o.push(e[1]); } return o; };
+
 export class Roll {
-  constructor(sim, me, m, send) { Object.assign(this, { S: sim, me, m, send, f: 0, last: D - 1, ack: D - 1, rf: 0, radv: 0, rb: Infinity, snaps: new Map(), loc: [], rem: [], used: [], shown: new Map(), out: [], n: 0, wait: 0, resims: 0, desync: 0, sums: new Map() }); for (let i = 0; i < D; i++) this.loc[i] = this.rem[i] = ZERO; }
+  constructor(sim, me, m, send, D = 2) { Object.assign(this, { D, S: sim, me, m, send, f: 0, last: D - 1, ack: D - 1, rf: 0, radv: 0, rb: Infinity, snaps: new Map(), loc: [], rem: [], used: [], shown: new Map(), out: [], n: 0, wait: 0, resims: 0, desync: 0, sums: new Map() }); for (let i = 0; i < D; i++) this.loc[i] = this.rem[i] = ZERO; }
   sim(fr) {
     const S = this.S, r = this.rem[fr] || this.rem[this.last] || ZERO; this.used[fr] = r; this.snaps.set(fr, S.save());
     S.p[this.me].in = unpack(this.loc[fr]); S.p[1 - this.me].in = unpack(r); S.step();
@@ -15,6 +19,7 @@ export class Roll {
   }
   // Gọi 60 lần/giây; trả về false nếu phải đứng chờ bạn
   tick(IN) {
+    const D = this.D;
     this.n++; if (!this.loc[this.f + D]) this.loc[this.f + D] = pack(IN);
     if (this.rb < this.f) { const g = this.rb; this.S.load(this.snaps.get(g)); this.resims += this.f - g; for (let i = g; i < this.f; i++) this.sim(i); } this.rb = Infinity;
     const adv = this.f - this.rf; let ok = true;
@@ -23,15 +28,16 @@ export class Roll {
     else { this.sim(this.f++); this.wait = 0; }
     const c = Math.min(this.last, this.f - 1) - Math.min(this.last, this.f - 1) % 60; // khung đã chắc chắn, dùng để đối chiếu hai máy
     if (c > 0 && !this.sums.has(c) && this.snaps.has(c)) { const T = JSON.parse(this.snaps.get(c)); this.sums.set(c, T.p.map(p => [p.x, p.y, p.hp, p.meter].map(v => v.toFixed(3)).join()).join('|')); this.chk = [c, this.sums.get(c)]; }
-    const s = Math.max(D, this.ack + 1, this.f + D - 40); this.send({ k: 'i', m: this.m, s, d: this.loc.slice(s, this.f + D), a: this.last, f: this.f, v: this.f - this.rf, c: this.chk });
+    const s = Math.max(D, this.ack + 1, this.f + D - 70); this.send({ k: 'i', m: this.m, s, d: rle(this.loc.slice(s, this.f + D)), h: same(this.loc[this.f + D - 1], this.loc[this.f + D - 2] || ZERO) ? 0 : 1, a: this.last, f: this.f, v: this.f - this.rf, c: this.chk });
     const old = this.f - 400; if (old > 0) { this.snaps.delete(old); delete this.loc[old]; delete this.rem[old]; delete this.used[old]; } if (this.sums.size > 8) this.sums.delete(this.sums.keys().next().value); if (this.shown.size > 300) this.shown.clear();
     return ok;
   }
   recv(d) {
+    const D = this.D;
     if (d.m !== this.m) return;
     if (d.k === 'i') {
       if (!Array.isArray(d.d) || !Number.isInteger(d.s) || d.s < 0) return;
-      d.d.slice(0, 60).forEach((a, i) => { const fr = d.s + i; if (fr <= this.last || this.rem[fr] || fr > this.f + 300 || !good(a)) return; this.rem[fr] = a; });
+      unrle(d.d).forEach((a, i) => { const fr = d.s + i; if (fr <= this.last || this.rem[fr] || fr > this.f + 300 || !good(a)) return; this.rem[fr] = a; });
       const from = this.last + 1; while (this.rem[this.last + 1]) this.last++;
       for (let i = from; i < this.f; i++) { const t = this.rem[i] || this.rem[this.last]; if (this.used[i] && !same(this.used[i], t)) { this.rb = Math.min(this.rb, i); break; } }
       if (Number.isInteger(d.a)) this.ack = Math.min(this.f + D - 1, Math.max(this.ack, d.a)); if (d.f > this.rf) { this.rf = d.f; this.radv = +d.v || 0; }

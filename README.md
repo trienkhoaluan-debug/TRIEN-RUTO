@@ -58,3 +58,4 @@ Giữ kỹ `android/game.keystore`: mất file này thì không cập nhật đ�
 ## Thư viện mã nguồn mở
 three.js, PeerJS, esbuild (MIT); phông Bungee, Be Vietnam Pro (OFL).
 Mặc định game dùng máy chủ ghép phòng công cộng miễn phí của PeerJS.
+Ninja Vọng Âm có thêm đường vòng qua máy chủ MQTT công cộng (EMQX, HiveMQ, Eclipse) khi hai máy không nối trực tiếp được; chỉ gửi nút bấm, tên và ninja đã chọn, không gửi tiếng mic.
