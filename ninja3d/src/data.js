@@ -1,18 +1,24 @@
 // Số liệu: chỉnh mạnh/yếu ở đây. Khoảng cách tính bằng mét, thời gian bằng giây.
 export const CHARS = [
-  { id: 'trien', name: 'Triển', role: 'Sấm trống, tốc độ', hp: 1040, run: 6.4, w: 1, dmg: 1.093, col: '#e8b23a', beast: 'Trâu Sấm',
+  { id: 'trien', name: 'Triển', role: 'Sấm trống, tốc độ', hp: 1040, run: 6.4, w: 1, dmg: 1.085, col: '#e8b23a', beast: 'Trâu Sấm',
     skills: [['Nhịp Đôi', 'Hai cú đấm sấm. Bấm lại đúng nhịp để nổ cú thứ ba'], ['Bước Trống', 'Lướt xuyên qua đối thủ. Bấm lại đúng nhịp để lướt tiếp'], ['Trống Hội', 'Mặt trống khổng lồ hiện dưới sân, sét đánh theo từng tiếng gõ']], cd: [3.4, 4.4], line: 'Nghe nhịp đi, tới lượt tao!' },
-  { id: 'khang', name: 'Khang', role: 'Gương, phản đòn', hp: 970, run: 6, w: .95, dmg: 1.042, col: '#8fd3f0', beast: 'Hạc Gương',
+  { id: 'khang', name: 'Khang', role: 'Gương, phản đòn', hp: 970, run: 6, w: .95, dmg: 1.05, col: '#8fd3f0', beast: 'Hạc Gương',
     skills: [['Gửi Gương', 'Phóng một mảnh gương. Bấm lại để đổi chỗ với gương và chém'], ['Soi Lại', 'Giơ gương đón đòn. Bị đánh trúng thì hiện ra sau lưng đối thủ'], ['Phòng Gương', 'Nhốt đối thủ trong vòng gương, chém từ mọi phía']], cd: [4, 5], line: 'Mày đang đánh cái bóng thôi.' },
-  { id: 'mua', name: 'Mưa', role: 'Nước, hồi máu', hp: 1010, run: 6, w: .92, dmg: 0.996, col: '#4fb4ff', beast: 'Chép Mưa',
+  { id: 'mua', name: 'Mưa', role: 'Nước, hồi máu', hp: 1010, run: 6, w: .92, dmg: 1.011, col: '#4fb4ff', beast: 'Chép Mưa',
     skills: [['Bung Dù', 'Xoay dù hất tung đối thủ lên trời'], ['Mưa Rào', 'Gọi cơn mưa nhỏ, đứng trong mưa thì hồi máu, đối thủ bị chậm'], ['Trời Sập', 'Cột nước khổng lồ trút xuống đầu đối thủ']], cd: [4, 9], line: 'Mang dù chưa? Sắp ướt rồi đó.' },
-  { id: 'bao', name: 'Bảo', role: 'Chuông đồng, trâu bò', hp: 1060, run: 5.1, w: 1.25, dmg: 0.988, col: '#f0a24a', beast: 'Voi Đồng',
+  { id: 'bao', name: 'Bảo', role: 'Chuông đồng, trâu bò', hp: 1060, run: 5.1, w: 1.25, dmg: 1.015, col: '#f0a24a', beast: 'Voi Đồng',
     skills: [['Ngân Chuông', 'Nện xuống đất, sóng âm chạy thẳng tới. Nhảy lên là né được'], ['Úp Chuông', 'Chui vào chuông chặn mọi đòn, rồi bật tung ra'], ['Chuông Trời', 'Chuông khổng lồ rơi trúng đầu đối thủ']], cd: [4, 7], line: 'Đứng sau lưng tao.' },
-  { id: 'kha', name: 'Kha', role: 'Phân thân', hp: 980, run: 6.3, w: .92, dmg: 1.044, col: '#ff8fc0', beast: 'Công Giấy',
+  { id: 'kha', name: 'Kha', role: 'Phân thân', hp: 980, run: 6.3, w: .92, dmg: 1.059, col: '#ff8fc0', beast: 'Công Giấy',
     skills: [['Phân Thân', 'Hoá ra hai bản sao, tự lao vào đánh'], ['Đánh Úp', 'Một phân thân hiện ra sau lưng đối thủ và hất tung lên'], ['Trăm Mình', 'Cả đàn phân thân ùa ra đánh hội đồng']], cd: [5, 5.5], line: 'Đoán xem đứa nào là thật?' },
-  { id: 'than', name: 'Than', role: 'Hoả thuật', hp: 1040, run: 5.8, w: 1.05, dmg: 1.076, col: '#ff7a1f', beast: 'Cọp Lửa',
+  { id: 'than', name: 'Than', role: 'Hoả thuật', hp: 1040, run: 5.8, w: 1.05, dmg: 1.06, col: '#ff7a1f', beast: 'Cọp Lửa',
     skills: [['Hoả Cầu', 'Phun quả cầu lửa lớn đuổi theo đối thủ, trúng là cháy rút máu'], ['Vòng Lửa', 'Xoay người bốc lửa, quét sạch xung quanh'], ['Mặt Trời Than', 'Hít sâu rồi thổi ra một mặt trời lửa']], cd: [4, 5], line: 'Lùi lại, chỗ này sắp nóng lắm.' },
+  { id: 'chop', name: 'Chớp', role: 'Kiếm sét, dịch chuyển', hp: 1010, run: 6.5, w: .97, dmg: 1.163, col: '#ffc928', beast: 'Ưng Sét',
+    skills: [['Lốc Sét', 'Gom lốc sét vàng trên tay rồi lao tới, chạm vào là nổ'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại để dịch chuyển tới chỗ kiếm'], ['Kim Lôi', 'Hoá vàng 10 giây: đánh mạnh hơn, chạy nhanh hơn, chiêu hồi gấp đôi']], cd: [5, 5], line: 'Kiếm tới đâu, tao tới đó.' },
+  { id: 'thach', name: 'Thạch', role: 'Hộ thần khổng lồ', hp: 1060, run: 5.4, w: 1.15, dmg: 0.876, col: '#2fe0a8', beast: 'Rùa Đá',
+    skills: [['Chưởng Thần', 'Bàn tay thần quét ngang một vùng rộng phía trước'], ['Vách Ngọc', 'Dựng lớp ngọc chặn 100 sát thương trong 4 giây, đẩy lùi người đứng gần'], ['Hộ Thần', 'Gọi thần giáp cao gấp ba, 9 giây: đại đao chém xa, chịu đòn tốt, không bị khựng']], cd: [5, 9], line: 'Sau lưng tao có thần đứng.' },
 ];
+// Biến thân của hai ninja: thời gian, sức đánh, phần sát thương phải chịu, tốc chạy, tốc độ hồi chiêu
+export const FORM = { chop: { t: 10, atk: 1.4, def: .8, run: 1.28, cd: 2, n: 'Hoá vàng' }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
 // Linh thú: còn dưới 35% máu thì hoá được, mỗi hiệp một lần.
 export const AWAKE = .35, BEAST_T = 9, R = 13.5, STEP = 1 / 60, ROUND = 75;
 // d: thời lượng, h: các mốc ra đòn
@@ -25,8 +31,23 @@ export const ACTS = {
   mua1: { d: .56, h: [.15, .26] }, mua2: { d: .45, h: [.18] }, mua3: { d: 1.9, h: [.3, .5, .7, .9, 1.1, 1.3, 1.6] },
   bao1: { d: .66, h: [.28] }, bao2: { d: 1.0, h: [.8] }, bao3: { d: 1.5, h: [.4, 1.0] },
   kha1: { d: .4, h: [.15] }, kha2: { d: .4, h: [.1] }, kha3: { d: 1.75, h: [.2, .33, .46, .59, .72, .85, 1.3] },
+  chop1: { d: .66, h: [.2, .23, .26, .29, .32, .35, .38, .41, .44] }, chop2: { d: .3, h: [.1] }, chop2b: { d: .36, h: [.02, .1] }, chop3: { d: .5, h: [.1] },
+  thach1: { d: .62, h: [.24] }, thach2: { d: .34, h: [.08] }, thach3: { d: .6, h: [.12] },
   than1: { d: .6, h: [.3] }, than2: { d: .62, h: [.1, .22, .36] }, than3: { d: 1.95, h: [.6, .74, .88, 1.02, 1.16, 1.5] },
 };
+// ---------- Sân đấu ----------
+// Vật cản: hộp { x, z, w, d: nửa bề ngang, y: đáy, h: đỉnh } hoặc trụ { x, z, r, y, h }. o: 1 là sàn mỏng, nhảy từ dưới lên xuyên qua được.
+// Mỗi vật khai báo một lần, nửa sân bên kia là hình đối xứng qua tâm để hai bên công bằng.
+const both = l => l.flatMap(s => [s, { ...s, x: -s.x, z: -s.z }]), tree = (x, z, h) => [{ k: 'tree', x, z, r: .5, y: 0, h }, { k: 'deck', x, z, r: 2.1, y: h - .25, h, o: 1 }], wall = (x, z, w, d, h) => ({ k: 'wall', x, z, w, d, y: 0, h }), rock = (x, z, r, h) => ({ k: 'rock', x, z, r, y: 0, h });
+const solid = [{ k: 'base', x: 0, z: 0, w: 4.4, d: 4.4, y: 0, h: 1 }, { k: 'step', x: 0, z: 0, w: 4.9, d: 4.9, y: 0, h: .67 }, { k: 'step', x: 0, z: 0, w: 5.4, d: 5.4, y: 0, h: .33 }, { k: 'roof', x: 0, z: 0, w: 4.3, d: 4.3, y: 4.5, h: 4.8, o: 1 },
+  ...both([{ k: 'pil', x: 3.4, z: 3.4, r: .32, y: 1, h: 4.8 }, { k: 'pil', x: -3.4, z: 3.4, r: .32, y: 1, h: 4.8 },
+    ...tree(-9, 12, 4.6), ...tree(8.5, 14, 5.6), ...tree(-19, 5, 5), ...tree(-21, 18, 5.4), ...tree(17, 6, 4.4), ...tree(-2, 19.5, 6),
+    wall(-6, 7, 3, .5, 2.6), wall(12.5, 9.5, .5, 3.2, 3.2), wall(-14, 9, .5, 2.6, 2.6), wall(-12.5, 19, 3, .5, 3), wall(22, 12, 2.6, .5, 2.4),
+    rock(4.5, 8.5, 1.5, 1.5), rock(12, 1.5, 1.7, 2.1), rock(-24.5, 11, 1.8, 2.6), rock(13, 19.5, 1.6, 1.9), rock(-4.5, 14.5, 1.1, 1.1)])];
+// Chỗ núp: bụi cỏ cao và tán cây trên chòi
+const hide = [...both([[-10, 2.5, 2.2], [17, 15, 2.3], [4.5, 18.5, 2], [-24, 1.5, 2.1]].map(([x, z, r]) => ({ k: 'bush', x, z, r, y: -1, h: 1.5 }))), ...solid.filter(s => s.k === 'deck').map(s => ({ k: 'leaf', x: s.x, z: s.z, r: 2.2, y: s.h - .3, h: s.h + 2.5 }))];
+export const MAPS = [{ n: 'Hoàng hôn', at: 4.5 }, { n: 'Đêm trăng', at: 4.5 }, { n: 'Rừng cổ', at: 11, X: 28, Z: 24, time: 99, solid, hide }];
+
 // ---------- Trang bị: tất cả miễn phí, khác nhau ở thuộc tính và nội tại ----------
 // atk: công %, def: thủ %, hp: máu, spd: tốc chạy %, crit: chí mạng %, cdr: hồi chiêu %, vamp: hút máu %, chi: nội lực %, reach: tầm đánh (m)
 export const STAT = { atk: ['Công', '%'], def: ['Thủ', '%'], hp: ['Máu', ''], spd: ['Tốc chạy', '%'], crit: ['Chí mạng', '%'], cdr: ['Hồi chiêu', '%'], vamp: ['Hút máu', '%'], chi: ['Nội lực', '%'], reach: ['Tầm đánh', 'm'] };
