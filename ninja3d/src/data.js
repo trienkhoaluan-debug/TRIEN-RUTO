@@ -12,14 +12,18 @@ export const CHARS = [
     skills: [['Phân Thân', 'Hoá ra hai bản sao, tự lao vào đánh'], ['Đánh Úp', 'Một phân thân hiện ra sau lưng đối thủ và hất tung lên'], ['Trăm Mình', 'Cả đàn phân thân ùa ra đánh hội đồng']], cd: [5, 5.5], line: 'Đoán xem đứa nào là thật?' },
   { id: 'than', name: 'Than', role: 'Hoả thuật', hp: 1040, run: 5.8, w: 1.05, dmg: 1.06, col: '#ff7a1f', beast: 'Cọp Lửa',
     skills: [['Hoả Cầu', 'Phun quả cầu lửa lớn đuổi theo đối thủ, trúng là cháy rút máu'], ['Vòng Lửa', 'Xoay người bốc lửa, quét sạch xung quanh'], ['Mặt Trời Than', 'Hít sâu rồi thổi ra một mặt trời lửa']], cd: [4, 5], line: 'Lùi lại, chỗ này sắp nóng lắm.' },
-  { id: 'chop', name: 'Chớp', role: 'Kiếm sét, dịch chuyển', hp: 1010, run: 6.5, w: .97, dmg: 1.135, col: '#ffc928', beast: 'Ưng Sét',
-    skills: [['Tam Ảnh', 'Ba phân thân chạy vây quanh đối thủ. Bấm lại: cả bốn cùng ném phi tiêu bùa nổ, trúng là cháy và chậm'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại: hiện trên trời, tay cầm cầu đỏ xoáy chưởng xuống'], ['Kim Lôi', 'Cả người rực vàng 10 giây: mạnh hơn, nhanh hơn. Hai chiêu hồi ngay và đổi thành Kim Ảnh, Tam Kiếm mạnh hơn']], cd: [8, 5.5], line: 'Kiếm tới đâu, tao tới đó.' },
+  { id: 'chop', name: 'Chớp', role: 'Kiếm sét, dịch chuyển', hp: 1010, run: 6.5, w: .97, dmg: 1.01, col: '#ffc928', beast: 'Ưng Sét',
+    skills: [['Tam Ảnh', 'Ba phân thân chạy vây quanh đối thủ. Bấm lại: cả bốn cùng ném phi tiêu bùa nổ, trúng là cháy và chậm'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại: hiện trên trời, tay cầm cầu đỏ xoáy chưởng xuống'], ['Kim Lôi', 'Rực vàng 10 giây. Chiêu 1 thành Cầu Kiếm khổng lồ: nghiền 3 giây rồi nổ loá mắt. Chiêu 2 thành Thập Kiếm: lướt chém qua mười thanh kiếm']], cd: [8, 5.5], line: 'Kiếm tới đâu, tao tới đó.' },
   { id: 'thach', name: 'Thạch', role: 'Hộ thần khổng lồ', hp: 1060, run: 5.4, w: 1.15, dmg: 0.876, col: '#2fe0a8', beast: 'Rùa Đá',
     skills: [['Chưởng Thần', 'Bàn tay thần quét ngang một vùng rộng phía trước'], ['Vách Ngọc', 'Dựng lớp ngọc chặn 100 sát thương trong 4 giây, đẩy lùi người đứng gần'], ['Hộ Thần', 'Gọi thần giáp cao gấp ba, 9 giây: đại đao chém xa, chịu đòn tốt, không bị khựng']], cd: [5, 9], line: 'Sau lưng tao có thần đứng.' },
+  { id: 'khanh', name: 'Khánh', role: 'Quyền sư khí xanh', hp: 1040, run: 6.2, w: 1.02, dmg: 1.09, col: '#3f8cff', beast: 'Rồng Xanh',
+    skills: [['Lam Chưởng', 'Đẩy hai tay, phóng luồng khí xanh dài thẳng về phía đối thủ. Né ngang là thoát'], ['Bách Quyền', 'Lao vào đấm liên hoàn chín cú, cú cuối hất tung'], ['Bùng Khí', 'Tóc hoá xanh, cả người phát xanh 12 giây: đánh đau hơn, nhanh hơn, chịu đòn tốt hơn. Hai chiêu hồi ngay và mạnh hơn']], cd: [5, 5], line: 'Để tao thở một hơi đã.' },
 ];
-// Biến thân của hai ninja: thời gian, sức đánh, phần sát thương phải chịu, tốc chạy, tốc độ hồi chiêu
-export const FORM = { chop: { t: 10, atk: 1.24, def: .8, run: 1.28, cd: 2, n: 'Hoá vàng', sk: ['Kim Ảnh', 'Tam Kiếm'], sk2: ['Bùa Nổ', 'Cầu Đỏ'] }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
+// Biến thân của ba ninja: thời gian, sức đánh, phần sát thương phải chịu, tốc chạy, tốc độ hồi chiêu
+export const FORM = { chop: { t: 10, atk: 1.15, def: .8, run: 1.28, cd: 2, n: 'Hoá vàng', sk: ['Cầu Kiếm', 'Thập Kiếm'], sk2: ['Bùa Nổ', 'Cầu Đỏ'] }, khanh: { t: 12, atk: 1.3, def: .75, run: 1.22, cd: 1.6, n: 'Khí Xanh', sk: ['Đại Chưởng', 'Thiên Quyền'] }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
 // Linh thú: còn dưới 35% máu thì hoá được, mỗi hiệp một lần.
+// Cầu Kiếm: thời gian nghiền, bán kính nổ. Thập Kiếm: số kiếm, lúc bắt đầu lướt, thời gian mỗi chặng, bán kính vòng kiếm. Lam Chưởng: tầm và nửa bề rộng (thường, khi hoá xanh)
+export const SAW = { t: 3, r: 4.2 }, TEN = { n: 10, t0: .36, leg: .15, r: 3.7 }, BEAM = { l: [13, 17], r: [.5, .95] };
 export const AWAKE = .35, BEAST_T = 9, R = 13.5, STEP = 1 / 60, ROUND = 75;
 // d: thời lượng, h: các mốc ra đòn
 export const ACTS = {
@@ -31,8 +35,9 @@ export const ACTS = {
   mua1: { d: .56, h: [.15, .26] }, mua2: { d: .45, h: [.18] }, mua3: { d: 1.9, h: [.3, .5, .7, .9, 1.1, 1.3, 1.6] },
   bao1: { d: .66, h: [.28] }, bao2: { d: 1.0, h: [.8] }, bao3: { d: 1.5, h: [.4, 1.0] },
   kha1: { d: .4, h: [.15] }, kha2: { d: .4, h: [.1] }, kha3: { d: 1.75, h: [.2, .33, .46, .59, .72, .85, 1.3] },
-  chop1: { d: .36, h: [.14] }, chop1b: { d: .42, h: [.16] }, chop2: { d: .3, h: [.1] }, chop2b: { d: 1.5, h: [.02] }, chop2c: { d: .46, h: [.01] }, chop3: { d: .5, h: [.1] },
+  chop1: { d: .36, h: [.14] }, chop1b: { d: .42, h: [.16] }, chop2: { d: .3, h: [.1] }, chop2b: { d: 1.5, h: [.02] }, chop2c: { d: .46, h: [.01] }, chop3: { d: .5, h: [.1] }, chopA: { d: .72, h: [.44] }, chopB: { d: 2, h: [.14] },
   thach1: { d: .62, h: [.24] }, thach2: { d: .34, h: [.08] }, thach3: { d: .6, h: [.12] },
+  khanh1: { d: 1, h: [.34, .43, .52, .61, .7] }, khanh2: { d: 1.12, h: [.13, .2, .27, .34, .41, .48, .55, .62, .82] }, khanh3: { d: .5, h: [.1] },
   than1: { d: .6, h: [.3] }, than2: { d: .62, h: [.1, .22, .36] }, than3: { d: 1.95, h: [.6, .74, .88, 1.02, 1.16, 1.5] },
 };
 // ---------- Sân đấu ----------
