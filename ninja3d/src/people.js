@@ -1,5 +1,5 @@
 // Chín ninja 3D: dáng, quần áo, tóc, vũ khí và giáp đang mặc, cộng bộ chuyển động.
-import * as T from 'three'; import { H, view, mesh, buffer, img } from './pack.js'; import { swept, rise } from './hair.js'; import { body, shell, skirt, shoes, rigid, join } from './tailor.js';
+import * as T from 'three'; import { H, view, mesh, buffer, img } from './pack.js'; import { fringe, rise } from './hair.js'; import { body, shell, skirt, shoes, rigid, join, pack } from './tailor.js';
 const J = n => H.joints.indexOf(n), V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), lerp = (a, b, k) => a + (b - a) * k, st = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 // top: áo chính, trim: viền, pant: quần, skin: màu da, hair: [kiểu, màu], sleeve: tay áo tới đâu (m tính từ giữa thân)
 export const LOOK = {
@@ -9,7 +9,7 @@ export const LOOK = {
   bao: { sex: 'b', top: '#7a2e22', trim: '#f0a24a', pant: '#33201b', wrap: '#caa97c', skin: '#e8c3a4', hair: ['buzz', '#14100e'], beard: '#14100e', sleeve: .3, bulk: 1.13, coat: { y1: .66, open: .6, c: '#7a2e22' }, back: 'bell' },
   kha: { sex: 'f', top: '#5a1f42', trim: '#ff8fc0', pant: '#2c1224', wrap: '#f3e6ee', skin: '#fff2ea', hair: ['long', '#3c1530'], sleeve: .5, wide: 1, coat: { y1: .52, open: 1, c: '#ff8fc0' }, mask: '#2c1224', scarf: '#ff8fc0' },
   than: { sex: 'm', top: '#3a1613', trim: '#ff8a2b', pant: '#1d1210', wrap: '#5a2b1c', skin: '#eac8ab', hair: ['buzz', '#0e0a09'], sleeve: .72, wide: 1, hat: 1, coat: { y1: .42, open: .5, c: '#8f1f16' }, mask: '#1d1210', scarf: '#c8321e' },
-  chop: { sex: 's', top: '#1a1b30', trim: '#f0ab22', pant: '#15162a', wrap: '#2b2c4a', skin: '#ffe6d6', hair: ['swept', '#1d1c33'], sleeve: .66, slim: 1, coat: { y1: .5, open: 1.5, c: '#2b2a5c' }, scarf: '#f0ab22', back: 'blades', shoe: '#1c1c2c' },
+  chop: { sex: 's', street: 1, top: '#17171a', panel: '#6d655f', line: '#efece4', trim: '#efece4', pant: '#706f71', skin: '#ffeadb', hair: ['fringe', '#121013'], sleeve: .43, shoe: '#17171a', print: 'CHỚP', alt: { top: '#e9e5db', panel: '#7e8894', line: '#1b1c20', pant: '#3c414c', print: '#1b1c20' } }, // đồ dạo phố: áo phông rộng, quần túi hộp
   thach: { sex: 'm', top: '#3c4a45', trim: '#2fe0a8', pant: '#1c2524', wrap: '#9a9482', skin: '#d6a47c', hair: ['buzz', '#5a5a58'], beard: '#5a5a58', sleeve: .33, coat: { y1: .34, open: .6, c: '#26312e' }, back: 'tablet' },
   khanh: { sex: 'm', top: '#e4e8f0', trim: '#2563e0', pant: '#141c33', wrap: '#dfe6f2', skin: '#f3cfae', hair: ['rise', '#2b1d17'], sleeve: .225, coat: { y1: .7, open: 1.0, c: '#17307c' }, shoe: '#1a2036' },
 };
@@ -19,6 +19,7 @@ const parts = new Map(), memo = (k, f) => { if (!parts.has(k)) parts.set(k, f())
 
 // ----- May đồ -----
 function suit(id) {
+  if (LOOK[id].street) return memo('suit' + id, () => street(LOOK[id]));
   return memo('suit' + id, () => {
     const L = LOOK[id], s = L.sex, B = body(s), hide = new Uint8Array(B.m.idx.length / 3), f = s === 'f', hip = f ? .98 : 1.0, out = [], put = (g, mat) => out.push([buffer(g), mat]);
     const fold = (x, y, z) => .004 * Math.sin(y * 24 + x * 31 + Math.sin(z * 26) * 1.7) * Math.sin(x * 19 - y * 11 + z * 34);
@@ -43,6 +44,41 @@ function suit(id) {
     const bm = B.m, keep = []; for (let i = 0; i < hide.length; i++) if (!hide[i]) keep.push(bm.idx[i * 3], bm.idx[i * 3 + 1], bm.idx[i * 3 + 2]); out.unshift([buffer({ ...bm, idx: new Uint16Array(keep) }), ['skin']]); return out;
   });
 }
+// Đồ dạo phố: áo phông rộng tay lỡ có dải phối màu dọc vai, quần bò ống rộng túi hộp, dây rút
+const TEE = { x: .5, y0: .8, y1: 1.6 }, seamY = a => 1.47 - .026 * st(.09, .24, a);
+function street(L) {
+  const s = L.sex, B = body(s), hide = new Uint8Array(B.m.idx.length / 3), out = [], mn = Math.min, A = Math.abs, put = (g, m, c) => { const b = buffer(g); if (c) { const p = g.pos, a = new Float32Array(g.n * 3); for (let i = 0; i < g.n; i++) a.fill(c(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]), i * 3, i * 3 + 3); b.setAttribute('color', new T.BufferAttribute(a, 3)); } out.push([b, m]); }, W = ['pant', 'cloth', { vertexColors: true }];
+  const fold = (x, y, z) => .004 * Math.sin(y * 21 + x * 27 + Math.sin(z * 24) * 1.7) * Math.sin(x * 17 - y * 13 + z * 31);
+  // quần: phần đùi may theo người (phía trong ôm hơn để hai ống không chạm nhau), từ gối xuống là ống suông; bạc màu ở mặt trước
+  const leg = (x, y, z) => (.012 + .024 * st(.98, .74, y)) * (.45 + .55 * st(.05, .11, A(x))) + fold(x, y, z) * 1.6, wash = (x, y, z) => .82 + .42 * st(-.01, .09, z) * st(.95, .8, y) * st(.3, .5, y) + .05 * Math.sin(y * 60 + x * 40) * Math.sin(z * 50 - y * 23) - .16 * st(.13, .05, y);
+  put(shell(s, (x, y, z, p) => p === 5 || p === 6 || p === 2 ? mn(1.04 - y, y - .4) : -.05, leg, { smooth: 9, hide }), W, wash); put(join([tube(B.m, 1), tube(B.m, -1)]), W, wash);
+  const pk = (y0, y1) => (x, y, z, p) => p === 5 || p === 6 ? mn(y - y0, y1 - y, A(x) - .118, .062 - A(z + .02)) : -.05; put(shell(s, pk(.53, .7), (x, y, z) => leg(x, y, z) + .016, { smooth: 9, lv: 1, edge: .02 }), W, (x, y) => .84 + .16 * st(.53, .65, y)); put(shell(s, pk(.672, .72), (x, y, z) => leg(x, y, z) + .023, { smooth: 9, lv: 1, edge: .024 }), W, () => 1);
+  // áo: dáng rộng, tay tới khuỷu, vạt suông phủ qua cạp quần. Dải màu nằm trong vân vải nên không bị nhấp nháy
+  const tee = (x, y, z) => .017 + .012 * st(1.3, 1.05, y) + .024 * st(.2, .36, A(x)) + fold(x, y, z) * (1.3 + 1.2 * st(.2, .36, A(x))), nk = 1.553, uv = g => { for (let i = 0; i < g.n; i++) { g.uv[i * 2] = (g.pos[i * 3] + TEE.x) / (2 * TEE.x); g.uv[i * 2 + 1] = (g.pos[i * 3 + 1] - TEE.y0) / (TEE.y1 - TEE.y0); } return g; };
+  put(uv(shell(s, (x, y, z, p) => p === 2 || p === 8 || p === 3 || p === 1 ? mn(L.sleeve - A(x), y - 1.03, nk - y + (z < 0 ? 0 : -.02)) : -.05, tee, { smooth: 9, hide, lv: 1 })), ['top', 'tee']); put(uv(skirt(s, { y0: 1.12, y1: .855, r0: [.146, .122], r1: [.222, .198], open: 0, seg: 36, rows: 7 })), ['top', 'tee']);
+  { const x0 = .14, a = 1.215, b = 1.375, g = shell(s, (x, y, z, p) => p === 2 && z > -.01 ? mn(x0 - A(x), y - a, b - y) : -.05, (x, y, z) => tee(x, y, z) + .008, { smooth: 3, lv: 1, rim: false, edge: .02 }); for (let i = 0; i < g.n; i++) { g.uv[i * 2] = (g.pos[i * 3] + x0) / (2 * x0); g.uv[i * 2 + 1] = (g.pos[i * 3 + 1] - a) / (b - a); } put(g, ['top', 'print']); }
+  // dây rút trắng thò dưới gấu áo, giày
+  put(join([1, -1].map(q => rigid(new T.TubeGeometry(new T.CatmullRomCurve3([V3(q * .008, .9, .13), V3(q * .014, .84, .158), V3(q * .02, .77, .15), V3(q * .017, .7 + q * .012, .142)]), 12, .0052, 6), 'pelvis'))), ['line', 'cloth']); put(shoes(s), ['shoe', 'leather']);
+  for (let i = 0; i < hide.length; i++) if ([0, 1, 2].every(q => B.m.pos[B.m.idx[i * 3 + q] * 3 + 1] < .42)) hide[i] = 1;
+  const keep = []; for (let i = 0; i < hide.length; i++) if (!hide[i]) keep.push(B.m.idx[i * 3], B.m.idx[i * 3 + 1], B.m.idx[i * 3 + 2]); out.unshift([buffer({ ...B.m, idx: new Uint16Array(keep) }), ['skin']]); return out;
+}
+// Ống quần suông từ trên gối xuống che cổ giày, dồn nếp ở gấu
+function tube(m, q) {
+  const G = { pos: [], nor: [], uv: [], j: [], w: [], idx: [] }, th = J(q > 0 ? 'thigh_l' : 'thigh_r'), ca = J(q > 0 ? 'calf_l' : 'calf_r'), R = 13, N = 20, mid = y => { let x = 0, z = 0, n = 0; for (let i = 0; i < m.n; i++) if (m.pos[i * 3] * q > .02 && Math.abs(m.pos[i * 3 + 1] - y) < .035) { x += m.pos[i * 3]; z += m.pos[i * 3 + 2]; n++; } return n ? [x / n, z / n] : [.1 * q, -.02]; };
+  for (let r = 0; r <= R; r++) { const k = r / R, y = .57 - .535 * k, [cx, cz] = mid(Math.max(.14, y)), w = 1 - st(.42, .55, y) * .55; for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), f = .0045 * Math.sin(y * 85 + a * 2) * st(.32, .1, y) + .004 * Math.sin(a * 5 + y * 9), rx = .074 + .011 * st(0, .8, k) + f, rz = .08 + .02 * st(0, .8, k) + f; G.pos.push(cx + c * rx, y, cz + .012 * k + s * rz); G.nor.push(c, 0, s); G.uv.push(i / N * 2, k * 2.4); G.j.push(ca, th, 0, 0); const W = Math.round(255 * w); G.w.push(W, 255 - W, 0, 0); } }
+  for (let r = 0; r < R; r++) for (let i = 0; i < N; i++) { const a = r * (N + 1) + i, b = a + N + 1; G.idx.push(a, a + 1, b, a + 1, b + 1, b); } const g = pack(G), t = new T.BufferGeometry(); t.setAttribute('position', new T.BufferAttribute(g.pos, 3)); t.setIndex(new T.BufferAttribute(g.idx, 1)); t.computeVertexNormals(); g.nor = t.attributes.normal.array; return g;
+}
+// Vân vải áo (theo toạ độ lúc dang tay) và chữ in trước ngực
+const canvas = (w, h, f) => { const k = document.createElement('canvas'); k.width = w; k.height = h; f(k.getContext('2d')); const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
+function teeMap(c) {
+  return canvas(1024, 820, g => {
+    const X = x => (x + TEE.x) / (2 * TEE.x) * 1024, Y = y => (TEE.y1 - y) / (TEE.y1 - TEE.y0) * 820, run = (d, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineJoin = 'round'; g.beginPath(); for (let i = 0; i <= 80; i++) { const x = -TEE.x + i / 80 * TEE.x * 2; g[i ? 'lineTo' : 'moveTo'](X(x), Y(seamY(Math.abs(x)) + d)); } };
+    g.fillStyle = c.top; g.fillRect(0, 0, 1024, 820); run(0, 1, c.panel); g.lineTo(1024, 0); g.lineTo(0, 0); g.closePath(); g.fillStyle = c.panel; g.fill(); run(0, 11, c.line); g.stroke();
+    for (const q of [1, -1]) { g.fillStyle = c.line; g.beginPath(); g.moveTo(X(q * .185), Y(1.08)); g.quadraticCurveTo(X(q * .175), Y(.98), X(q * .145), Y(.8)); g.lineTo(X(q * .3), Y(.8)); g.lineTo(X(q * .3), Y(1.06)); g.closePath(); g.fill(); g.strokeStyle = c.panel; g.lineWidth = 6; g.stroke(); }
+    g.fillStyle = c.top; g.fillRect(0, 0, 1024, Y(1.541));
+  });
+}
+const print = (text, c) => new T.MeshStandardMaterial({ map: canvas(512, 293, g => { g.fillStyle = c; g.textAlign = 'center'; g.font = 'italic 900 112px system-ui, sans-serif'; g.fillText(text, 256, 176, 340); g.fillRect(104, 200, 304, 8); g.fillRect(166, 219, 180, 5); }), alphaTest: .45, roughness: .85, side: T.DoubleSide });
 const plate = (w, h, d, bend = .5) => { const g = new T.BoxGeometry(w, h, d, 6, 2, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) - (p.getX(i) / w) ** 2 * w * bend); g.computeVertexNormals(); return g; };
 // Giáp theo cấp: 1 vải lót, 2 da, 3 sắt, 4 vảy rồng
 const coatOf = (f, c) => { const hip = f ? .98 : 1.0; return { y0: hip + .05, y1: c.y1, open: c.open, r0: f ? [.172, .14] : [.185, .15], r1: [.225 + (hip - c.y1) * .2, .2 + (hip - c.y1) * .18] }; };
@@ -105,10 +141,10 @@ export class Person {
   constructor(id, gear = {}, { alt = 0, ghost = null } = {}) {
     const L = LOOK[id], sx = L.sex === 'f' ? 'f' : 'm'; this.id = id; this.L = L; this.root = new T.Group(); this.rig = new Rig(sx); this.root.add(this.rig.root); this.mats = []; this.meshes = []; const hsl = {}, tint = c => { if (!alt) return c; const k = new T.Color(c); k.getHSL(hsl); k.setHSL((hsl.h + .42) % 1, hsl.s * .85, hsl.l); return '#' + k.getHexString(); };
     const skin = new T.MeshStandardMaterial({ color: L.skin, map: img('skin_' + sx, { srgb: true }), normalMap: img('skinN_' + sx), roughnessMap: img('skinR_' + sx), roughness: 1.05 }); this.skin = skin;
-    const col = { top: tint(L.top), trim: tint(L.trim), pant: tint(L.pant), wrap: L.wrap, shoe: L.shoe || '#4a3a30', mask: tint(L.mask || '#222'), coat: tint(L.coat?.c || L.top) }, P = { cloth: tint(L.trim), leather: '#7a5236', metal: '#aab2bd', gold: '#e0a93c' };
-    for (const [g, [k, m]] of [...suit(id), ...armor(id, gear.armor || 0), ...boots(L.sex, gear.boots || 0)]) this.skinned(g, m === 'plate' ? cloth(P[k], k) : k === 'skin' ? skin : cloth(col[k], m), true, m === 'plate' ? 'plate' : k);
+    const col = { top: tint(L.top), trim: tint(L.trim), pant: tint(L.pant), wrap: L.wrap, shoe: L.shoe || '#4a3a30', mask: tint(L.mask || '#222'), coat: tint(L.coat?.c || L.top), panel: L.panel, line: L.line, ...(alt && L.alt) }, P = { cloth: tint(L.trim), leather: '#7a5236', metal: '#aab2bd', gold: '#e0a93c' };
+    for (const [g, [k, m, o]] of [...suit(id), ...(L.street ? [] : [...armor(id, gear.armor || 0), ...boots(L.sex, gear.boots || 0)])]) this.skinned(g, m === 'plate' ? cloth(P[k], k) : m === 'print' ? print(L.print, alt ? L.alt.print : L.line) : m === 'tee' ? new T.MeshStandardMaterial({ map: teeMap(col), normalMap: img('cloth_n', { rep: 7 }), normalScale: new T.Vector2(.6, .6), roughness: .92, side: T.DoubleSide }) : k === 'skin' ? skin : cloth(col[k], m, o), true, m === 'plate' ? 'plate' : k); /* đồ dạo phố không đeo giáp ngoài, chỉ số trang bị vẫn tính đủ */
     this.skinned(memo('eg' + sx, () => buffer(mesh('eye_' + sx))), new T.MeshStandardMaterial({ map: img('eye', { srgb: true }), roughness: .15 }), false, 'eye');
-    const hm = (n, c) => new T.MeshStandardMaterial({ color: c, map: img('hair' + n, { srgb: true }), normalMap: img('hairN' + n), roughness: .62, side: T.DoubleSide }), hk = L.hair[0]; if (/swept|rise/.test(hk)) { this.skinned(memo('hgbz', () => buffer(mesh('hair_buzz'))), hm(1, L.hair[1]), true, 'hair'); this.skinned(memo('hg' + hk, () => { const g = hk === 'rise' ? rise(L.hair[1]) : swept(), b = buffer(rigid(g, 'Head')); for (const k of ['color', 'up']) if (g.attributes[k]) b.setAttribute(k, g.attributes[k]); return b; }), new T.MeshStandardMaterial({ vertexColors: true, roughness: .42, side: T.DoubleSide, envMapIntensity: 1.3 }), true, 'hair'); } else this.skinned(memo('hg' + hk, () => buffer(mesh('hair_' + hk))), hm(/long|buns/.test(hk) ? 2 : 1, L.hair[1])); this.skinned(memo('bg' + sx, () => buffer(mesh('brow_' + sx))), hm(L.sex === 'f' ? 2 : 1, L.hair[1]), false, 'brow'); if (L.beard) this.skinned(memo('hgb', () => buffer(mesh('hair_beard'))), hm(1, L.beard));
+    const hm = (n, c) => new T.MeshStandardMaterial({ color: c, map: img('hair' + n, { srgb: true }), normalMap: img('hairN' + n), roughness: .62, side: T.DoubleSide }), hk = L.hair[0]; if (/fringe|rise/.test(hk)) { this.skinned(memo('hgbz', () => buffer(mesh('hair_buzz'))), hm(1, L.hair[1]), true, 'hair'); this.skinned(memo('hg' + hk, () => { const g = hk === 'rise' ? rise(L.hair[1]) : fringe(L.hair[1]), b = buffer(rigid(g, 'Head')); for (const k of ['color', 'up']) if (g.attributes[k]) b.setAttribute(k, g.attributes[k]); return b; }), new T.MeshStandardMaterial({ vertexColors: true, roughness: .42, side: T.DoubleSide, envMapIntensity: 1.3 }), true, 'hair'); } else this.skinned(memo('hg' + hk, () => buffer(mesh('hair_' + hk))), hm(/long|buns/.test(hk) ? 2 : 1, L.hair[1])); this.skinned(memo('bg' + sx, () => buffer(mesh('brow_' + sx))), hm(L.sex === 'f' ? 2 : 1, L.hair[1]), false, 'brow'); if (L.beard) this.skinned(memo('hgb', () => buffer(mesh('hair_beard'))), hm(1, L.beard));
     this.hand = this.bone('hand_r'); this.handL = this.bone('hand_l'); this.arm(gear); if (L.back) { const b = backpack(L.back); this.attach('spine_03', b); } if (L.hat) { const h = hat(); h.position.set(0, .215, -.0); this.attach('Head', h, 1); }
     if (gear.charm) { const c = new T.Mesh(new T.OctahedronGeometry(.03), new T.MeshStandardMaterial({ color: gear.charm, emissive: gear.charm, emissiveIntensity: 1.6, roughness: .2 })); c.scale.y = 1.5; c.position.set(.12, .02, .17); this.attach('pelvis', c); }
     if (L.bulk) { this.root.scale.setScalar(1.04); for (const n of ['spine_02', 'upperarm_l', 'upperarm_r', 'thigh_l', 'thigh_r']) void n; }

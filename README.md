@@ -21,7 +21,7 @@ Camera sau lưng, chạy tự do bốn hướng, 9 ninja gốc, 3 sân (hoàng h
 
 Trên chòi cây và mái chòi giữa rừng có quả: đỏ hồi máu, xanh thêm năng lượng, vàng được cả hai. Mới chơi thì chọn *Đấu máy* > *Tập*, game chỉ từng bước.
 
-Điều khiển: nửa trái để di chuyển, kéo nửa phải để xoay camera trọn vòng, lên và xuống (chạm hai lần để về giữa; kéo từ nút bấm cũng xoay được), giữ *Đánh* để tự ra hết chuỗi đòn, nút sáng là chiêu dùng được, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
+Điều khiển: nửa trái để di chuyển, kéo nửa phải để xoay camera trọn vòng, lên và xuống (chạm hai lần để về giữa; đang giữ *Đánh* hoặc *Đỡ* thì trượt hẳn ngón cũng xoay được). Buông tay thì camera tự êm êm quay về phía đối thủ, giữ *Đánh* để tự ra hết chuỗi đòn, nút sáng là chiêu dùng được, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
 
 Ở menu có *Hình: nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn nhẹ) và *Camera: chậm / vừa / nhanh / rất nhanh*. Hai người solo phải cùng một phiên bản game.
 

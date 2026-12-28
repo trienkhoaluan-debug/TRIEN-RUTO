@@ -307,7 +307,7 @@ export class Sim {
     if (p.lip > 0) p.lip = p.lip > dt ? p.lip - dt : 0; if (p.cl > 0 && !w && p.vy > 0) { p.vy = p.vy < 3.2 ? p.vy : 3.2; p.lip = .4; p.cl = 0; }
     // Leo: đang ở trên không mà đẩy cần vào tường, cây, đá thì chạy thẳng lên
     // Đứng đất mà cứ đẩy cần vào thì sau 0,2 giây tự bám lên, khỏi cần bấm nhảy (trừ lúc đang giáp lá cà)
-    { const to = w && w[2] && fight && ground && !p.act && !p.guard && p.stun <= 0 && p.down <= 0 && I.x * w[0] + I.z * w[1] < (w[3] ? -.3 : -.55); if (to) { const c = p.vx * w[1] - p.vz * w[0]; p.x -= c * w[1] * dt; p.z += c * w[0] * dt; } /* không trượt vòng quanh thân cây */ p.psh = to && !(this.sees(p) && this.to(p, q)[2] < 2.6) ? p.psh + dt : 0; if (p.psh > .2) { p.psh = 0; p.y = Math.max(p.y, p.gy + .1); } }
+    { const to = w && w[2] && fight && ground && !p.act && !p.guard && p.stun <= 0 && p.down <= 0 && I.x * w[0] + I.z * w[1] < (w[3] ? -.3 : -.55); if (to) { const c = p.vx * w[1] - p.vz * w[0]; p.x -= c * w[1] * dt; p.z += c * w[0] * dt; } /* không trượt vòng quanh thân cây */ p.psh = to && !(this.sees(p) && this.to(p, q)[2] < 4.5) ? p.psh + dt : 0; if (p.psh > .32) { p.psh = 0; p.y = Math.max(p.y, p.gy + .1); } }
     if (w && w[2] && fight && !p.act && p.stun <= 0 && p.down <= 0 && p.y > p.gy + .05 && p.stam > 0 && I.x * w[0] + I.z * w[1] < -.3) { p.cl = .09; p.cx = w[0]; p.cz = w[1]; p.vy = 5.8; p.stam -= dt; p.jumps = 1; p.fx = -w[0]; p.fz = -w[1]; p.vx = -w[0] * 2.2; p.vz = -w[1] * 2.2; }
     if (w && p.stun > .3 && v > 20 && p.hp > 0) { p.vx *= -.25; p.vz *= -.25; this.stop = .08; this.emit('wall', { p: p.i, x: p.x, y: p.y + 1, z: p.z }); }
     const g0 = p.gy; p.gy = this.so.length ? this.floor(p.x, p.z, Math.max(py, p.y) - (p.vy > 0 ? .4 : 0)) : 0;
