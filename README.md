@@ -6,20 +6,34 @@
 
 **Tải cho Android:** https://raw.githubusercontent.com/trienkhoaluan-debug/TRIEN-RUTO/main/dist/NinjaVongAm3D.apk
 
-![Đánh nhau, nhìn từ sau lưng](docs/img/ninja3d-hit.jpg)
-![Tam Ảnh: bốn phi tiêu bùa nổ](docs/img/ninja3d-clone.jpg)
-![Cầu đỏ chưởng từ trên trời](docs/img/ninja3d-orb.jpg)
-![Chớp hoá vàng ở rừng cổ](docs/img/ninja3d-form.jpg)
-![Cầu Kiếm khổng lồ khi hoá vàng](docs/img/ninja3d-saw.jpg)
-![Thập Kiếm: mười thanh kiếm quanh đối thủ](docs/img/ninja3d-ten.jpg)
-![Lam Chưởng của Khánh](docs/img/ninja3d-beam.jpg)
-![Khánh bùng khí xanh](docs/img/ninja3d-khanh.jpg)
-![Hộ Thần của Thạch](docs/img/ninja3d-giant.jpg)
+Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết kế, nhiều thứ lấy từ chất liệu Việt Nam (diều sáo, sen, luỹ tre, trống đồng, đèn kéo quân, pháo tết, rồng, nghê).
+
+![Chọn ninja](docs/img/ninja3d-menu.jpg)
+![Đánh nhau ở Phố Đèn](docs/img/ninja3d-hit.jpg)
+![Phố Đèn về đêm](docs/img/ninja3d-pho.jpg)
+![Đền Tuyết](docs/img/ninja3d-tuyet.jpg)
+![Diều: Bão Sáo Diều](docs/img/ninja3d-dieu.jpg)
+![Sương: Sen Băng](docs/img/ninja3d-suong.jpg)
+![Tre: Luỹ Tre](docs/img/ninja3d-tre.jpg)
+![Chớp: ba bóng đèn kéo quân](docs/img/ninja3d-clone.jpg)
+![Chớp: Trống Lửa](docs/img/ninja3d-orb.jpg)
+![Chớp hoá vàng, người nổi hoa văn trống đồng](docs/img/ninja3d-form.jpg)
+![Chớp: Cầu Kiếm](docs/img/ninja3d-saw.jpg)
+![Chớp: Thập Kiếm](docs/img/ninja3d-ten.jpg)
+![Khánh hoá rồng](docs/img/ninja3d-khanh.jpg)
+![Khánh: Long Chưởng](docs/img/ninja3d-beam.jpg)
+![Hộ Thần đầu nghê của Thạch](docs/img/ninja3d-giant.jpg)
 ![Trang bị](docs/img/ninja3d-shop.jpg)
+![Vượt Tháp](docs/img/ninja3d-tower.jpg)
+![Sổ thành tích](docs/img/ninja3d-book.jpg)
 
-Camera sau lưng, chạy tự do bốn hướng, 9 ninja gốc, 3 sân (hoàng hôn, đêm trăng, rừng cổ). Ở rừng cổ leo được lên cây và tường, núp được trong bụi, trên chòi và sau tường. Chớp gọi ba phân thân vây quanh đối thủ rồi cả bốn cùng ném phi tiêu bùa nổ (cháy và chậm), ném kiếm rồi hiện ra trên trời chưởng cầu đỏ xuống, hoá vàng thì cả người rực sáng và đổi hẳn hai chiêu: Cầu Kiếm khổng lồ trúng là nghiền 3 giây rồi nổ loá màn hình đối thủ, Thập Kiếm ném mười thanh kiếm rồi lướt chém qua từng thanh; Khánh phóng luồng chưởng xanh dài, đấm liên hoàn chín cú, bùng khí thì tóc hoá xanh và mạnh hẳn lên; Thạch gọi Hộ Thần khổng lồ cầm đại đao và khiên. Màn hình luôn ngang. 24 món trang bị (vũ khí, áo giáp, giày, bùa) đều miễn phí, mỗi món có thuộc tính và một nội tại riêng, ví dụ Bất Tử 2,5 giây, sét đánh, phản đòn, khiên. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng*.
+**12 ninja.** Triển (trống sấm), Khang (gương), Mưa (dù), Bảo (chuông), Kha (bản sao), Than (lửa), Chớp (kiếm sét, dịch chuyển), Thạch (ông nghê giữ đền), Khánh (quyền sư rồng xanh), Diều (gió và diều sáo), Sương (băng và hoa sen), Tre (măng và luỹ tre). Mỗi người hai chiêu và một tuyệt chiêu. Còn dưới 35% máu thì hoá linh thú được: hai chiêu mạnh hẳn lên. Lúc tung tuyệt chiêu, linh thú khổng lồ hiện ra sau lưng rồi lao vào đối thủ.
 
-Trên chòi cây và mái chòi giữa rừng có quả: đỏ hồi máu, xanh thêm năng lượng, vàng được cả hai. Mới chơi thì chọn *Đấu máy* > *Tập*, game chỉ từng bước.
+**5 sân.** Hoàng hôn, đêm trăng, Rừng Cổ (leo cây, leo tường, núp bụi), Phố Đèn (chạy trên mái nhà, ván bắc giữa các nhà), Đền Tuyết (ao băng trơn trượt). Ở ba sân lớn có quả: đỏ hồi máu, xanh thêm năng lượng, vàng được cả hai.
+
+**Trang bị** miễn phí hết, năm ô: vũ khí, áo giáp, giày, bùa, Bí thuật. Mỗi món có thuộc tính và một nội tại riêng, ví dụ bất tử 2,5 giây, sét đánh, phản đòn, khiên. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng*.
+
+**Sổ thành tích** có 21 mục. Thắng nhiều bằng ninja nào thì ninja đó được thêm sao. Mới chơi thì chọn *Đấu máy* > *Tập*, game chỉ từng bước. Màn hình luôn ngang.
 
 Điều khiển: nửa trái để di chuyển, kéo nửa phải để xoay camera trọn vòng, lên và xuống (chạm hai lần để về giữa; đang giữ *Đánh* hoặc *Đỡ* thì trượt hẳn ngón cũng xoay được). Buông tay thì camera tự êm êm quay về phía đối thủ, giữ *Đánh* để tự ra hết chuỗi đòn, nút sáng là chiêu dùng được, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
 
@@ -27,11 +41,11 @@ Trên chòi cây và mái chòi giữa rừng có quả: đỏ hồi máu, xanh 
 
 Ở menu có *Hình: nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn nhẹ) và *Camera: chậm / vừa / nhanh / rất nhanh*. Hai người solo phải cùng một phiên bản game.
 
-Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/relay.js` (mạng), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/gild.js` (dạng vàng, khí xanh, Cầu Kiếm, luồng chưởng), `src/spirit.js` (Hộ Thần, cầu đỏ, bùa nổ), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ), `src/tower.js` (Vượt Tháp), `src/arts.js` (hình của Bí thuật).
+Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/relay.js` (mạng), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/gild.js` (dạng vàng, dạng rồng, Cầu Kiếm, Rồng Nước), `src/spirit.js` (Hộ Thần, Trống Lửa, dây pháo, đèn kéo quân), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ), `src/tower.js` (Vượt Tháp), `src/arts.js` (hình của Bí thuật), `src/trio.js` (hình của Diều, Sương, Tre), `src/feats.js` (thành tích), `src/town.js` + `src/snow.js` (Phố Đèn, Đền Tuyết).
 
 ```bash
 npm install
-node --test ninja3d/test/roll.test.mjs ninja3d/test/rules.test.mjs ninja3d/test/tower.test.mjs
+node --test ninja3d/test/*.test.mjs
 node ninja3d/build.mjs             # tạo docs/ninja3d/
 bash ninja3d/android/build.sh      # tạo dist/NinjaVongAm3D.apk
 ```

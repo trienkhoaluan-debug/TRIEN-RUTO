@@ -6,18 +6,18 @@ export const CHARS = [
     skills: [['Gửi Gương', 'Phóng một mảnh gương. Bấm lại để đổi chỗ với gương và chém'], ['Soi Lại', 'Giơ gương đón đòn. Bị đánh trúng thì hiện ra sau lưng đối thủ'], ['Phòng Gương', 'Nhốt đối thủ trong vòng gương, chém từ mọi phía']], cd: [4, 5], line: 'Mày đang đánh cái bóng thôi.' },
   { id: 'mua', name: 'Mưa', role: 'Nước, hồi máu', hp: 1010, run: 6, w: .92, dmg: 1.011, col: '#4fb4ff', beast: 'Chép Mưa',
     skills: [['Bung Dù', 'Xoay dù hất tung đối thủ lên trời'], ['Mưa Rào', 'Gọi cơn mưa nhỏ, đứng trong mưa thì hồi máu, đối thủ bị chậm'], ['Trời Sập', 'Cột nước khổng lồ trút xuống đầu đối thủ']], cd: [4, 9], line: 'Mang dù chưa? Sắp ướt rồi đó.' },
-  { id: 'bao', name: 'Bảo', role: 'Chuông đồng, trâu bò', hp: 1060, run: 5.1, w: 1.25, dmg: 1.015, col: '#f0a24a', beast: 'Voi Đồng',
+  { id: 'bao', name: 'Bảo', role: 'Chuông đồng, trâu bò', hp: 1060, run: 5.1, w: 1.25, dmg: 0.98, col: '#f0a24a', beast: 'Voi Đồng',
     skills: [['Ngân Chuông', 'Nện xuống đất, sóng âm chạy thẳng tới. Nhảy lên là né được'], ['Úp Chuông', 'Chui vào chuông chặn mọi đòn, rồi bật tung ra'], ['Chuông Trời', 'Chuông khổng lồ rơi trúng đầu đối thủ']], cd: [4, 7], line: 'Đứng sau lưng tao.' },
   { id: 'kha', name: 'Kha', role: 'Phân thân', hp: 980, run: 6.3, w: .92, dmg: 1.059, col: '#ff8fc0', beast: 'Công Giấy',
     skills: [['Phân Thân', 'Hoá ra hai bản sao, tự lao vào đánh'], ['Đánh Úp', 'Một phân thân hiện ra sau lưng đối thủ và hất tung lên'], ['Trăm Mình', 'Cả đàn phân thân ùa ra đánh hội đồng']], cd: [5, 5.5], line: 'Đoán xem đứa nào là thật?' },
-  { id: 'than', name: 'Than', role: 'Hoả thuật', hp: 1040, run: 5.8, w: 1.05, dmg: 1.06, col: '#ff7a1f', beast: 'Cọp Lửa',
+  { id: 'than', name: 'Than', role: 'Hoả thuật', hp: 1040, run: 5.8, w: 1.05, dmg: 1.03, col: '#ff7a1f', beast: 'Cọp Lửa',
     skills: [['Hoả Cầu', 'Phun quả cầu lửa lớn đuổi theo đối thủ, trúng là cháy rút máu'], ['Vòng Lửa', 'Xoay người bốc lửa, quét sạch xung quanh'], ['Mặt Trời Than', 'Hít sâu rồi thổi ra một mặt trời lửa']], cd: [4, 5], line: 'Lùi lại, chỗ này sắp nóng lắm.' },
   { id: 'chop', name: 'Chớp', role: 'Kiếm sét, dịch chuyển', hp: 1010, run: 6.5, w: .97, dmg: 1.01, col: '#ffc928', beast: 'Ưng Sét',
-    skills: [['Tam Ảnh', 'Ba phân thân chạy vây quanh đối thủ. Bấm lại: cả bốn cùng ném phi tiêu bùa nổ, trúng là cháy và chậm'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại: hiện trên trời, tay cầm cầu đỏ xoáy chưởng xuống'], ['Kim Lôi', 'Rực vàng 10 giây. Chiêu 1 thành Cầu Kiếm khổng lồ: nghiền 3 giây rồi nổ loá mắt. Chiêu 2 thành Thập Kiếm: lướt chém qua mười thanh kiếm']], cd: [8, 5.5], line: 'Kiếm tới đâu, tao tới đó.' },
+    skills: [['Kéo Quân', 'Ba bóng đèn kéo quân chạy vòng quanh đối thủ. Bấm lại: cả bốn cùng ném phi tiêu buộc dây pháo, trúng là cháy và chậm'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại: hiện trên trời, tay nâng Trống Lửa đỏ rực xoay tít giáng xuống'], ['Kim Lôi', 'Rực vàng 10 giây. Chiêu 1 thành Cầu Kiếm khổng lồ: nghiền 3 giây rồi nổ loá mắt. Chiêu 2 thành Thập Kiếm: lướt chém qua mười thanh kiếm']], cd: [8, 5.5], line: 'Kiếm tới đâu, tao tới đó.' },
   { id: 'thach', name: 'Thạch', role: 'Hộ thần khổng lồ', hp: 1060, run: 5.4, w: 1.15, dmg: 0.85, col: '#2fe0a8', beast: 'Rùa Đá',
-    skills: [['Chưởng Thần', 'Bàn tay thần quét ngang một vùng rộng phía trước'], ['Vách Ngọc', 'Dựng lớp ngọc chặn 100 sát thương trong 4 giây, đẩy lùi người đứng gần'], ['Hộ Thần', 'Gọi thần giáp cao gấp ba, 9 giây: đại đao chém xa, chịu đòn tốt, không bị khựng']], cd: [5, 9], line: 'Sau lưng tao có thần đứng.' },
-  { id: 'khanh', name: 'Khánh', role: 'Quyền sư khí xanh', hp: 1040, run: 6.2, w: 1.02, dmg: 1.09, col: '#3f8cff', beast: 'Rồng Xanh',
-    skills: [['Lam Chưởng', 'Đẩy hai tay, phóng luồng khí xanh dài thẳng về phía đối thủ. Né ngang là thoát'], ['Bách Quyền', 'Lao vào đấm liên hoàn chín cú, cú cuối hất tung'], ['Bùng Khí', 'Tóc hoá xanh, cả người phát xanh 12 giây: đánh đau hơn, nhanh hơn, chịu đòn tốt hơn. Hai chiêu hồi ngay và mạnh hơn']], cd: [5, 5], line: 'Để tao thở một hơi đã.' },
+    skills: [['Chưởng Thần', 'Bàn tay thần quét ngang một vùng rộng phía trước'], ['Vách Ngọc', 'Dựng lớp ngọc chặn 100 sát thương trong 4 giây, đẩy lùi người đứng gần'], ['Hộ Thần', 'Gọi ông nghê giữ đền cao gấp ba, 9 giây: đại đao chém xa, chịu đòn tốt, không bị khựng']], cd: [5, 9], line: 'Sau lưng tao có thần đứng.' },
+  { id: 'khanh', name: 'Khánh', role: 'Quyền sư rồng xanh', hp: 1040, run: 6.2, w: 1.02, dmg: 1.12, col: '#3f8cff', beast: 'Rồng Xanh',
+    skills: [['Long Chưởng', 'Đẩy hai tay, phóng con rồng nước xanh dài thẳng về phía đối thủ. Né ngang là thoát'], ['Bách Quyền', 'Lao vào đấm liên hoàn chín cú, cú cuối hất tung'], ['Hoá Rồng', 'Tóc hoá xanh, mọc sừng, nổi vảy, rồng xanh quấn quanh người 12 giây: đánh đau hơn, nhanh hơn, chịu đòn tốt hơn. Hai chiêu hồi ngay và mạnh hơn']], cd: [5, 5], line: 'Để tao thở một hơi đã.' },
   { id: 'dieu', name: 'Diều', role: 'Gió và diều sáo', hp: 990, run: 6.5, w: .93, dmg: 1.03, col: '#6fe3c4', beast: 'Chim Lạc',
     skills: [['Thả Diều', 'Phóng cánh diều cắt ngang. Diều bay ra rồi lượn về tay, trúng được cả hai lượt'], ['Cưỡi Gió', 'Bám diều vọt lên trời rồi quạt ba lưỡi gió xuống đối thủ'], ['Bão Sáo Diều', 'Lốc xoáy đầy diều sáo cuốn đối thủ lên cao rồi quật xuống đất']], cd: [4.2, 6.5], line: 'Nghe tiếng sáo chưa? Gió lên rồi.' },
   { id: 'suong', name: 'Sương', role: 'Băng, hoa sen', hp: 975, run: 6.1, w: .92, dmg: 1, col: '#a5dcff', beast: 'Bướm Sương',
@@ -26,10 +26,10 @@ export const CHARS = [
     skills: [['Măng Mọc', 'Ba bụi tre nhọn mọc lên nối nhau trước mặt, hất tung người đứng trên'], ['Sào Nhảy', 'Chống sào bay qua đầu đối thủ rồi đập sào xuống đất'], ['Luỹ Tre', 'Luỹ tre vây kín đối thủ, tre đâm từ mọi phía rồi cả bụi lớn hất lên trời']], cd: [4.4, 6], line: 'Tre già thì măng mọc.' },
 ];
 // Biến thân của ba ninja: thời gian, sức đánh, phần sát thương phải chịu, tốc chạy, tốc độ hồi chiêu
-export const FORM = { chop: { t: 10, atk: 1.15, def: .8, run: 1.28, cd: 2, n: 'Hoá vàng', sk: ['Cầu Kiếm', 'Thập Kiếm'], sk2: ['Bùa Nổ', 'Cầu Đỏ'] }, khanh: { t: 12, atk: 1.3, def: .75, run: 1.22, cd: 1.6, n: 'Khí Xanh', sk: ['Đại Chưởng', 'Thiên Quyền'] }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
+export const FORM = { chop: { t: 10, atk: 1.15, def: .8, run: 1.28, cd: 2, n: 'Hoá vàng', sk: ['Cầu Kiếm', 'Thập Kiếm'], sk2: ['Dây Pháo', 'Trống Lửa'] }, khanh: { t: 12, atk: 1.3, def: .75, run: 1.22, cd: 1.6, n: 'Hoá Rồng', sk: ['Đại Long', 'Thiên Quyền'] }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
 export const FROZEN = 1.15; // Đóng băng: giây đứng yên
 // Linh thú: còn dưới 35% máu thì hoá được, mỗi hiệp một lần.
-// Cầu Kiếm: thời gian nghiền, bán kính nổ. Thập Kiếm: số kiếm, lúc bắt đầu lướt, thời gian mỗi chặng, bán kính vòng kiếm. Lam Chưởng: tầm và nửa bề rộng (thường, khi hoá xanh)
+// Cầu Kiếm: thời gian nghiền, bán kính nổ. Thập Kiếm: số kiếm, lúc bắt đầu lướt, thời gian mỗi chặng, bán kính vòng kiếm. Long Chưởng: tầm và nửa bề rộng (thường, khi hoá xanh)
 export const SAW = { t: 3, r: 4.2 }, TEN = { n: 10, t0: .36, leg: .15, r: 3.7 }, BEAM = { l: [13, 17], r: [.5, .95] };
 export const AWAKE = .35, BEAST_T = 9, R = 13.5, STEP = 1 / 60, ROUND = 75;
 // d: thời lượng, h: các mốc ra đòn
@@ -87,20 +87,20 @@ export const MAPS = [{ n: 'Hoàng hôn', at: 4.5 }, { n: 'Đêm trăng', at: 4.5
 export const STAT = { atk: ['Công', '%'], def: ['Thủ', '%'], hp: ['Máu', ''], spd: ['Tốc chạy', '%'], crit: ['Chí mạng', '%'], cdr: ['Hồi chiêu', '%'], vamp: ['Hút máu', '%'], chi: ['Nội lực', '%'], reach: ['Tầm đánh', 'm'] };
 export const SLOTS = [['w', 'Vũ khí'], ['a', 'Áo giáp'], ['b', 'Giày'], ['c', 'Bùa'], ['x', 'Bí thuật']];
 // Con số của nội tại, dùng chung cho luật và lời mô tả
-export const PAS = { god: 2.5, kim: 1.5, iron: 170, ward: 21, daze: 8, bolt: 34, combo: .8, luck: 8, refl: 18, regen: 15, stun: 1, steady: 12, shadow: .8, meter: 60, dash: 46, flow: .7, fang: 3, far: .25, reap: .3, gust: 42, shock: 6, shockD: 58, slam: 50, over: .15, frost: 1.7, sub: 14, subx: .6, wise: .5, rage: .25, smoke: 5.5, heal: .18 }, vn = v => String(v).replace('.', ',');
+export const PAS = { god: 2.5, kim: 1.5, iron: 170, ward: 21, daze: 8, bolt: 34, combo: .8, luck: 7, refl: 18, regen: 15, stun: 1, steady: 12, shadow: .8, meter: 60, dash: 46, flow: .7, fang: 3, far: .25, reap: .3, gust: 42, shock: 6, shockD: 58, slam: 50, over: .2, frost: 1.7, sub: 14, subx: .6, wise: .5, rage: .25, smoke: 5.5, heal: .18 }, vn = v => String(v).replace('.', ',');
 // p: [mã, tên nội tại, mô tả]
 export const ITEMS = {
   w: [
     { n: 'Tay không', k: 'fist', col: '#e6c9a8', s: { spd: 6, atk: 6 }, p: ['combo', 'Liên Hoàn Quyền', `Cứ đòn thứ 5 liên tiếp gây thêm ${PAS.combo * 100}% sát thương.`] },
-    { n: 'Kiếm gỗ', k: 'wood', col: '#b98b5a', s: { atk: 6, cdr: 12, reach: .2 }, p: ['flow', 'Tâm Tịnh', `Mỗi đòn đánh thường trúng rút ngắn hồi chiêu ${vn(PAS.flow)} giây.`] },
+    { n: 'Kiếm gỗ', k: 'wood', col: '#b98b5a', s: { atk: 9, cdr: 12, reach: .2 }, p: ['flow', 'Tâm Tịnh', `Mỗi đòn đánh thường trúng rút ngắn hồi chiêu ${vn(PAS.flow)} giây.`] },
     { n: 'Song dao găm', k: 'dagger', col: '#a9b8c9', s: { crit: 14, atk: 2 }, p: ['sip', 'Khát Máu', 'Đòn chí mạng hồi máu bằng 45% sát thương gây ra.'] },
     { n: 'Kiếm thép', k: 'katana', col: '#dfe8f2', s: { atk: 4, reach: .25 }, p: ['pierce', 'Xuyên Giáp', 'Bỏ qua chỉ số Thủ, chém vào người đang đỡ vẫn gây 35% sát thương.'] },
     { n: 'Búa sắt', k: 'hammer', col: '#8d8f98', s: { atk: 6, spd: -4 }, p: ['daze', 'Chấn Động', `Mỗi ${PAS.daze} giây, một cú trúng làm đối thủ choáng ${vn(PAS.stun)} giây.`] },
     { n: 'Kiếm Lửa Đêm', k: 'fire', glow: '#ff5a1f', col: '#ff7a3a', s: { reach: .15 }, p: ['burn', 'Âm Ỉ', 'Chém trúng thì đối thủ cháy, mất máu dần 1,6 giây.'] },
     { n: 'Kiếm Băng', k: 'fire', glow: '#5fd0ff', col: '#7fdcff', s: { atk: 8, reach: .25 }, p: ['ice', 'Giá Buốt', 'Chém trúng thì đối thủ chạy chậm gần một nửa trong 1,4 giây.'] },
     { n: 'Kiếm Sét', k: 'fire', glow: '#ffd23a', col: '#ffe06a', s: { crit: 3, reach: .25 }, p: ['bolt', 'Thiên Lôi', `Cứ 4 đòn trúng thì sét đánh thêm ${PAS.bolt} sát thương.`] },
-    { n: 'Trường Thương', k: 'spear', col: '#c9a36a', s: { reach: .6, atk: 8 }, p: ['far', 'Tầm Xa', `Đánh thường trúng từ xa hơn 1,9 mét thì mạnh thêm ${PAS.far * 100}%.`] },
-    { n: 'Quạt Sắt', k: 'fan', col: '#9fe0d0', s: { atk: 5, cdr: 6 }, p: ['gust', 'Gió Quạt', `Đòn thứ tư của chuỗi đánh quạt ra một lưỡi gió bay xa, gây ${PAS.gust} sát thương.`] },
+    { n: 'Trường Thương', k: 'spear', col: '#c9a36a', s: { reach: .6, atk: 10 }, p: ['far', 'Tầm Xa', `Đánh thường trúng từ xa hơn 1,9 mét thì mạnh thêm ${PAS.far * 100}%.`] },
+    { n: 'Quạt Sắt', k: 'fan', col: '#9fe0d0', s: { atk: 7, cdr: 7 }, p: ['gust', 'Gió Quạt', `Đòn thứ tư của chuỗi đánh quạt ra một lưỡi gió bay xa, gây ${PAS.gust} sát thương.`] },
     { n: 'Lưỡi Hái', k: 'scythe', col: '#b9a0e0', s: { reach: .35, spd: -3 }, p: ['reap', 'Thu Hoạch', `Đối thủ còn dưới 35% máu thì mọi đòn của bạn mạnh thêm ${PAS.reap * 100}%.`] },
   ],
   a: [
@@ -108,9 +108,9 @@ export const ITEMS = {
     { n: 'Áo bông', v: 1, col: '#d9b48a', s: { hp: 130 }, p: ['regen', 'Dưỡng Thương', `3 giây không trúng đòn thì hồi ${PAS.regen} máu mỗi giây.`] },
     { n: 'Giáp Gai Da', v: 2, col: '#a5643c', s: { def: 7, hp: 40 }, p: ['refl', 'Gai Nhọn', `Phản lại ${PAS.refl}% sát thương phải chịu.`] },
     { n: 'Giáp sắt', v: 3, col: '#c9d2dc', s: { def: 7, spd: -3 }, p: ['iron', 'Tường Sắt', `Còn dưới 40% máu thì hiện khiên chặn ${PAS.iron} sát thương, mỗi hiệp một lần.`] },
-    { n: 'Giáp Vảy Rồng', v: 4, col: '#ffcf4a', s: { hp: -200, spd: -6 }, p: ['undying', 'Bất Tử', `Trúng đòn chí tử vẫn còn 1 máu và bất tử ${vn(PAS.god)} giây, mỗi hiệp một lần.`] },
+    { n: 'Giáp Vảy Rồng', v: 4, col: '#ffcf4a', s: { hp: -250, spd: -6 }, p: ['undying', 'Bất Tử', `Trúng đòn chí tử vẫn còn 1 máu và bất tử ${vn(PAS.god)} giây, mỗi hiệp một lần.`] },
     { n: 'Áo Bóng Ma', v: 1, col: '#8d86b8', s: { spd: 6, cdr: 10, def: 5, atk: 8 }, p: ['subx', 'Thoát Xác', `Thế Thân hồi nhanh hơn, chỉ còn ${vn(Math.round(PAS.sub * PAS.subx * 10) / 10)} giây.`] },
-    { n: 'Giáp Sương', v: 3, col: '#a8e4ff', s: { def: 8, hp: 65 }, p: ['frost', 'Buốt Giá', `Ai đánh cận chiến trúng bạn thì bị chậm ${vn(PAS.frost)} giây.`] },
+    { n: 'Giáp Sương', v: 3, col: '#a8e4ff', s: { def: 11, hp: 85 }, p: ['frost', 'Buốt Giá', `Ai đánh cận chiến trúng bạn thì bị chậm ${vn(PAS.frost)} giây.`] },
     { n: 'Giáp Sấm', v: 3, col: '#ffe06a', s: { def: 4, atk: 4 }, p: ['shock', 'Tích Điện', `Cứ trúng ${PAS.shock} đòn thì sét nổ quanh người, gây ${PAS.shockD} sát thương và đẩy lùi.`] },
   ],
   b: [
@@ -130,16 +130,16 @@ export const ITEMS = {
     { n: 'Kim Thân', col: '#ffcf4a', s: {}, p: ['kim', 'Kim Thân', `Lần đầu tụt dưới nửa máu thì bất tử ${vn(PAS.kim)} giây, mỗi hiệp một lần.`] },
     { n: 'Hộ Mệnh', col: '#9fe8ff', s: {}, p: ['ward', 'Khiên Sáng', `Mỗi ${PAS.ward} giây có một lớp khiên chặn trọn một đòn, trừ tuyệt chiêu.`] },
     { n: 'Ngọc Quá Tải', col: '#ff9ae0', s: { chi: 18, atk: 2 }, p: ['over', 'Quá Tải', `Khi nội lực đầy mà chưa dùng, mọi đòn mạnh thêm ${PAS.over * 100}%.`] },
-    { n: 'Cuộn Cổ Thư', col: '#e8d7a0', s: { cdr: 14, atk: 5 }, p: ['wise', 'Thông Tuệ', `Bí thuật hồi nhanh hơn ${Math.round((1 - PAS.wise) * 100)}%.`] },
+    { n: 'Cuộn Cổ Thư', col: '#e8d7a0', s: { cdr: 14, atk: 9 }, p: ['wise', 'Thông Tuệ', `Bí thuật hồi nhanh hơn ${Math.round((1 - PAS.wise) * 100)}%.`] },
   ],
   // Bí thuật: phép tự chọn, có nút bấm riêng. k: mã phép, cd: giây hồi
   x: [
     { n: 'Dịch Ảnh', k: 'step', cd: 11, col: '#b7a2ff', s: { spd: 2 }, p: ['x_step', 'Dịch Ảnh', 'Biến mất rồi hiện ra ngay sau lưng đối thủ. Không thấy đối thủ thì vọt thẳng 5 mét.'] },
-    { n: 'Thiên Thạch', k: 'met', cd: 15, col: '#ff8a4a', s: { atk: 1 }, p: ['x_met', 'Thiên Thạch', 'Gọi thiên thạch rơi xuống chỗ đối thủ đứng sau hơn một giây. Vòng đỏ dưới đất báo chỗ rơi.'] },
+    { n: 'Thiên Thạch', k: 'met', cd: 16.5, col: '#ff8a4a', s: { atk: 1 }, p: ['x_met', 'Thiên Thạch', 'Gọi thiên thạch rơi xuống chỗ đối thủ đứng sau hơn một giây. Vòng đỏ dưới đất báo chỗ rơi.'] },
     { n: 'Gọi Linh Thú', k: 'call', cd: 14, col: '#7fd8ff', s: { atk: 1 }, p: ['x_call', 'Gọi Linh Thú', 'Linh thú của bạn lao thẳng về phía trước, húc tung người trên đường.'] },
     { n: 'Móc Câu', k: 'hook', cd: 9, col: '#c8b48a', s: { spd: 3 }, p: ['x_hook', 'Móc Câu', 'Phóng dây móc. Trúng người thì kéo họ lại gần; trúng tường, cây, mái nhà thì kéo mình tới đó.'] },
-    { n: 'Bùa Chôn', k: 'mine', cd: 10.5, col: '#ffd24a', s: { atk: 2 }, p: ['x_mine', 'Bùa Chôn', 'Chôn bùa nổ dưới đất, tối đa hai lá. Đối thủ lại gần là nổ hất tung và cháy.'] },
-    { n: 'Khói Mù', k: 'smoke', cd: 16, col: '#b9c2cc', s: { spd: 2 }, p: ['x_smoke', 'Khói Mù', `Ném bom khói ${vn(PAS.smoke)} giây. Đứng trong khói thì đối thủ mất dấu bạn, ra đòn là lộ.`] },
+    { n: 'Bùa Chôn', k: 'mine', cd: 12, col: '#ffd24a', s: { atk: 2 }, p: ['x_mine', 'Bùa Chôn', 'Chôn bùa nổ dưới đất, tối đa hai lá. Đối thủ lại gần là nổ hất tung và cháy.'] },
+    { n: 'Khói Mù', k: 'smoke', cd: 13, col: '#b9c2cc', s: { spd: 5 }, p: ['x_smoke', 'Khói Mù', `Ném bom khói ${vn(PAS.smoke)} giây. Đứng trong khói thì đối thủ mất dấu bạn, ra đòn là lộ.`] },
     { n: 'Hồi Xuân', k: 'heal', cd: 22, col: '#8ff0ae', s: { hp: 20 }, p: ['x_heal', 'Hồi Xuân', `Hồi ${PAS.heal * 100}% máu trong 3 giây. Trúng đòn giữa chừng thì ngắt.`] },
     { n: 'Cuồng Khí', k: 'rage', cd: 19, col: '#ff5a5a', s: { atk: 1 }, p: ['x_rage', 'Cuồng Khí', `6 giây đánh mạnh thêm ${PAS.rage * 100}% và chạy nhanh hơn, nhưng chịu đòn yếu hơn 10%.`] },
     { n: 'Ngưng Đọng', k: 'time', cd: 14, col: '#9fb8ff', s: { cdr: 6, atk: 2 }, p: ['x_time', 'Ngưng Đọng', 'Vòng tròn 3 giây quanh chỗ bạn đứng: đối thủ trong vòng chậm như rùa và chịu thêm 20% sát thương, đạn bay vào thì tan.'] },
