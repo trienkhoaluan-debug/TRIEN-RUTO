@@ -1,16 +1,16 @@
 // Số liệu: chỉnh mạnh/yếu ở đây. Khoảng cách tính bằng mét, thời gian bằng giây.
 export const CHARS = [
-  { id: 'trien', name: 'Triển', role: 'Sấm trống, tốc độ', hp: 1040, run: 6.4, w: 1, dmg: 1.095, col: '#e8b23a', beast: 'Trâu Sấm',
+  { id: 'trien', name: 'Triển', role: 'Sấm trống, tốc độ', hp: 1040, run: 6.4, w: 1, dmg: 1.093, col: '#e8b23a', beast: 'Trâu Sấm',
     skills: [['Nhịp Đôi', 'Hai cú đấm sấm. Bấm lại đúng nhịp để nổ cú thứ ba'], ['Bước Trống', 'Lướt xuyên qua đối thủ. Bấm lại đúng nhịp để lướt tiếp'], ['Trống Hội', 'Mặt trống khổng lồ hiện dưới sân, sét đánh theo từng tiếng gõ']], cd: [3.4, 4.4], line: 'Nghe nhịp đi, tới lượt tao!' },
-  { id: 'khang', name: 'Khang', role: 'Gương, phản đòn', hp: 970, run: 6, w: .95, dmg: 1.055, col: '#8fd3f0', beast: 'Hạc Gương',
+  { id: 'khang', name: 'Khang', role: 'Gương, phản đòn', hp: 970, run: 6, w: .95, dmg: 1.042, col: '#8fd3f0', beast: 'Hạc Gương',
     skills: [['Gửi Gương', 'Phóng một mảnh gương. Bấm lại để đổi chỗ với gương và chém'], ['Soi Lại', 'Giơ gương đón đòn. Bị đánh trúng thì hiện ra sau lưng đối thủ'], ['Phòng Gương', 'Nhốt đối thủ trong vòng gương, chém từ mọi phía']], cd: [4, 5], line: 'Mày đang đánh cái bóng thôi.' },
-  { id: 'mua', name: 'Mưa', role: 'Nước, hồi máu', hp: 1010, run: 6, w: .92, dmg: 0.992, col: '#4fb4ff', beast: 'Chép Mưa',
+  { id: 'mua', name: 'Mưa', role: 'Nước, hồi máu', hp: 1010, run: 6, w: .92, dmg: 0.996, col: '#4fb4ff', beast: 'Chép Mưa',
     skills: [['Bung Dù', 'Xoay dù hất tung đối thủ lên trời'], ['Mưa Rào', 'Gọi cơn mưa nhỏ, đứng trong mưa thì hồi máu, đối thủ bị chậm'], ['Trời Sập', 'Cột nước khổng lồ trút xuống đầu đối thủ']], cd: [4, 9], line: 'Mang dù chưa? Sắp ướt rồi đó.' },
-  { id: 'bao', name: 'Bảo', role: 'Chuông đồng, trâu bò', hp: 1060, run: 5.1, w: 1.25, dmg: 0.997, col: '#f0a24a', beast: 'Voi Đồng',
+  { id: 'bao', name: 'Bảo', role: 'Chuông đồng, trâu bò', hp: 1060, run: 5.1, w: 1.25, dmg: 0.988, col: '#f0a24a', beast: 'Voi Đồng',
     skills: [['Ngân Chuông', 'Nện xuống đất, sóng âm chạy thẳng tới. Nhảy lên là né được'], ['Úp Chuông', 'Chui vào chuông chặn mọi đòn, rồi bật tung ra'], ['Chuông Trời', 'Chuông khổng lồ rơi trúng đầu đối thủ']], cd: [4, 7], line: 'Đứng sau lưng tao.' },
-  { id: 'kha', name: 'Kha', role: 'Phân thân', hp: 980, run: 6.3, w: .92, dmg: 1.036, col: '#ff8fc0', beast: 'Công Giấy',
+  { id: 'kha', name: 'Kha', role: 'Phân thân', hp: 980, run: 6.3, w: .92, dmg: 1.044, col: '#ff8fc0', beast: 'Công Giấy',
     skills: [['Phân Thân', 'Hoá ra hai bản sao, tự lao vào đánh'], ['Đánh Úp', 'Một phân thân hiện ra sau lưng đối thủ và hất tung lên'], ['Trăm Mình', 'Cả đàn phân thân ùa ra đánh hội đồng']], cd: [5, 5.5], line: 'Đoán xem đứa nào là thật?' },
-  { id: 'than', name: 'Than', role: 'Hoả thuật', hp: 1040, run: 5.8, w: 1.05, dmg: 1.065, col: '#ff7a1f', beast: 'Cọp Lửa',
+  { id: 'than', name: 'Than', role: 'Hoả thuật', hp: 1040, run: 5.8, w: 1.05, dmg: 1.076, col: '#ff7a1f', beast: 'Cọp Lửa',
     skills: [['Hoả Cầu', 'Phun quả cầu lửa lớn đuổi theo đối thủ, trúng là cháy rút máu'], ['Vòng Lửa', 'Xoay người bốc lửa, quét sạch xung quanh'], ['Mặt Trời Than', 'Hít sâu rồi thổi ra một mặt trời lửa']], cd: [4, 5], line: 'Lùi lại, chỗ này sắp nóng lắm.' },
 ];
 // Linh thú: còn dưới 35% máu thì hoá được, mỗi hiệp một lần.
