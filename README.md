@@ -1,6 +1,30 @@
 # TRIEN-RUTO
 
-## Ninja Vọng Âm (game mới: solo 1 đấu 1)
+## Ninja Vọng Âm 3D (bản mới nhất)
+
+**Chơi trên web (iPhone, Android, máy tính):** https://raw.githack.com/trienkhoaluan-debug/TRIEN-RUTO/main/docs/ninja3d/index.html (bấm *Open the page* ở trang nhắc đầu tiên, lần đầu tải khoảng 4 MB)
+
+**Tải cho Android:** https://raw.githubusercontent.com/trienkhoaluan-debug/TRIEN-RUTO/main/dist/NinjaVongAm3D.apk
+
+![Đánh nhau, nhìn từ sau lưng](docs/img/ninja3d-hit.jpg)
+![Tiệm trang bị](docs/img/ninja3d-shop.jpg)
+
+Camera sau lưng, chạy tự do bốn hướng, 6 ninja gốc, 2 sân (hoàng hôn, đêm trăng). Mua vũ khí, áo giáp, giày, bùa bằng xu kiếm được trong trận; mỗi món nâng tới +5. Không có mua bằng tiền thật. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng như nhau*.
+
+Điều khiển: nửa trái để di chuyển, kéo nửa phải để xoay camera, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
+
+Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/relay.js` (mạng), `src/tailor.js` + `src/people.js` (may quần áo, giáp), `src/stage.js` (sân), `src/view.js` + `src/fx.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ).
+
+```bash
+npm install
+node --test ninja3d/test/roll.test.mjs ninja3d/test/rules.test.mjs
+node ninja3d/build.mjs             # tạo docs/ninja3d/
+bash ninja3d/android/build.sh      # tạo dist/NinjaVongAm3D.apk
+```
+
+Tài nguyên, đều là CC0: người và cử động của [Quaternius](https://quaternius.com) (Universal Base Characters, Universal Animation Library 1 và 2); vân bề mặt, vũ khí, tượng thú, bầu trời của [Poly Haven](https://polyhaven.com).
+
+## Ninja Vọng Âm bản 2D
 
 **Chơi ngay trên web (iPhone, Android, máy tính):** https://raw.githack.com/trienkhoaluan-debug/TRIEN-RUTO/main/docs/ninja/index.html (bấm *Open the page* ở trang nhắc đầu tiên)
 
