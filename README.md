@@ -24,6 +24,10 @@ bash ninja3d/android/build.sh      # tạo dist/NinjaVongAm3D.apk
 
 Tài nguyên, đều là CC0: người và cử động của [Quaternius](https://quaternius.com) (Universal Base Characters, Universal Animation Library 1 và 2); vân bề mặt, vũ khí, tượng thú, bầu trời của [Poly Haven](https://polyhaven.com).
 
+## Tiến lên miền Nam
+
+Bộ máy tính nước đánh tiến lên (chưa phải game có giao diện). Cách dùng và kết quả đo: [tienlen/README.md](tienlen/README.md).
+
 ## Ninja Vọng Âm bản 2D
 
 **Chơi ngay trên web (iPhone, Android, máy tính):** https://raw.githack.com/trienkhoaluan-debug/TRIEN-RUTO/main/docs/ninja/index.html (bấm *Open the page* ở trang nhắc đầu tiên)
