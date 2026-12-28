@@ -13,7 +13,9 @@
 
 Camera sau lưng, chạy tự do bốn hướng, 8 ninja gốc, 3 sân (hoàng hôn, đêm trăng, rừng cổ). Ở rừng cổ leo được lên cây và tường, núp được trong bụi, trên chòi và sau tường. Chớp ném kiếm rồi dịch chuyển tới chỗ kiếm, hoá vàng để tăng chỉ số; Thạch gọi Hộ Thần khổng lồ cầm đại đao và khiên. Màn hình luôn ngang. 24 món trang bị (vũ khí, áo giáp, giày, bùa) đều miễn phí, mỗi món có thuộc tính và một nội tại riêng, ví dụ Bất Tử 2,5 giây, sét đánh, phản đòn, khiên. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng*.
 
-Điều khiển: nửa trái để di chuyển, kéo nửa phải để xoay camera, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
+Trên chòi cây và mái chòi giữa rừng có quả: đỏ hồi máu, xanh thêm năng lượng, vàng được cả hai. Mới chơi thì chọn *Đấu máy* > *Tập*, game chỉ từng bước.
+
+Điều khiển: nửa trái để di chuyển, kéo nửa phải để nhìn quanh, lên và xuống (chạm hai lần để về giữa), nút sáng là chiêu dùng được, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
 
 Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/relay.js` (mạng), `src/tailor.js` + `src/people.js` (may quần áo, giáp), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ).
 

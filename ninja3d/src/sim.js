@@ -1,5 +1,5 @@
 // Luật đấu 3D thuần số, không dính tới hình ảnh. Chỉ dùng + - * / và căn bậc hai để hai máy tính ra kết quả giống hệt nhau.
-import { CHARS, R, STEP, ROUND, ACTS, AWAKE, BEAST_T, total, clean, passives, PAS, MAPS, FORM, WALL } from './data.js';
+import { CHARS, R, STEP, ROUND, ACTS, AWAKE, BEAST_T, total, clean, passives, PAS, MAPS, FORM, WALL, FRUIT } from './data.js';
 export const input = () => ({ x: 0, z: 0, guard: 0, atk: 0, up: 0, n: { atk: 0, s1: 0, s2: 0, ult: 0, dash: 0, jump: 0, bst: 0 } });
 const F9 = .8607079764250578, F7 = .8898932534834811, G = 24, KEYS = ['bst', 'ult', 's2', 's1', 'dash', 'jump', 'atk'], FIX = new Set(['ch', 'in', 'st', 'gear', 'max', 'pas']), sq = Math.sqrt;
 const CLIMB = 1.7;
@@ -8,14 +8,14 @@ export class Sim {
     this.map = MAPS[map] || MAPS[0]; this.so = this.map.solid || []; this.p = [a, b].map((e, i) => { const ch = CHARS[e.c], gear = e.g ? clean(e.g) : null, st = total(gear); return { i, c: e.c, ch, gear, st, pas: passives(gear), max: Math.round(ch.hp + st.hp), wins: 0, meter: 0, in: input() }; }); this.t = 0; this.ev = []; this.round = 0; this.rs = (seed | 0) & 0x7fffffff || 1; this.next();
   }
   next() {
-    this.round++; this.left = this.map.time || ROUND; this.phase = 'intro'; this.pt = 2.2; this.shots = []; this.zones = []; this.minis = []; this.stop = 0; this.cine = null;
+    this.round++; this.left = this.map.time || ROUND; this.phase = 'intro'; this.pt = 2.2; this.shots = []; this.zones = []; this.minis = []; this.stop = 0; this.cine = null; this.fr = (this.map.fruit || []).map(() => FRUIT.first); // giây còn lại tới khi quả chín, 0 là ăn được
     this.p.forEach((p, i) => Object.assign(p, { x: 0, z: i ? -this.map.at : this.map.at, y: 0, gy: 0, cl: 0, cx: 0, cz: 0, stam: CLIMB, psh: 0, lip: 0, hid: 0, show: 0, bsh: 0, form: 0, spT: 0, blade: null, vx: 0, vy: 0, vz: 0, fx: 0, fz: i ? 1 : -1, hp: p.max, act: null, stun: 0, down: 0, inv: 0, guard: false, gT: 0, gp: 100, gw: 0, cd1: 0, cd2: 0, slow: 0, combo: 0, comboDmg: 0, air: 0, hurtN: 0, seen: { ...p.in.n }, buf: null, bufT: 0, dashes: 2, dr: 0, jumps: 0, mirror: null, tag: 0, block: 0, airA: 0, burn: 0, beast: 0, used: 0, ptc: 0, run: 0, god: 0, saved: 0, kimU: 0, ironU: 0, sp: 0, wT: 0, dzT: 0, stT: 0, nx: 0, hn: 0, calm: 0, dm: p.pas.dash3 ? 3 : 2 })); for (const p of this.p) { p.dashes = p.dm; if (p.pas.store) p.meter = Math.max(p.meter, PAS.meter); }
     this.emit('round', { n: this.round });
   }
   emit(k, o = {}) { this.ev.push({ k, ...o }); }
   foe(p) { return this.p[1 - p.i]; }
   rnd() { this.rs = (Math.imul(this.rs, 1103515245) + 12345) & 0x7fffffff; return (this.rs >>> 8) / 8388608; }
-  save() { const { t, round, left, phase, pt, shots, zones, minis, stop, cine, rs } = this; return JSON.stringify({ t, round, left, phase, pt, shots, zones, minis, stop, cine, rs, p: this.p.map(p => { const o = {}; for (const k in p) if (!FIX.has(k)) o[k] = p[k]; return o; }) }); }
+  save() { const { t, round, left, phase, pt, shots, zones, minis, stop, cine, rs, fr } = this; return JSON.stringify({ t, round, left, phase, pt, shots, zones, minis, stop, cine, rs, fr, p: this.p.map(p => { const o = {}; for (const k in p) if (!FIX.has(k)) o[k] = p[k]; return o; }) }); }
   load(j) { const { p, ...o } = JSON.parse(j); Object.assign(this, o); p.forEach((q, i) => { const d = this.p[i]; for (const k in d) if (!(k in q) && !FIX.has(k)) delete d[k]; for (const k in q) if (!FIX.has(k)) d[k] = q[k]; }); this.ev = []; }
   busy(p) { return p.stun > 0 || p.down > 0 || p.hp <= 0; }
   // Hướng và khoảng cách từ (x,z) tới q
@@ -209,6 +209,11 @@ export class Sim {
     }
     this.shots = this.shots.filter(s => s.life > 0);
     for (const z of this.zones) { z.t -= dt; const o = this.p[z.o], q = this.foe(o); const at = p => this.to(z, p)[2] < z.r && p.y - z.y < 3 && z.y - p.y < 1; if (at(o) && o.hp > 0 && this.phase === 'fight') o.hp = Math.min(o.max, o.hp + 34 * dt); if (at(q) && !q.pas.wind) q.slow = Math.max(q.slow, .15); } this.zones = this.zones.filter(z => z.t > 0);
+    if (this.phase === 'fight') this.fr.forEach((t, i) => {
+      const f = this.map.fruit[i]; if (t > 0) { if ((this.fr[i] = t > dt ? t - dt : 0) === 0) this.emit('ripe', { n: i, x: f.x, y: f.y, z: f.z }); return; }
+      let g = null, gd = 1.15; for (const p of this.p) { const d = this.to(f, p)[2]; if (p.hp > 0 && p.y > f.y - .9 && p.y < f.y + 1.3 && d < gd) { g = p; gd = d; } } if (!g) return;
+      const e = FRUIT[f.k]; g.hp = Math.min(g.max, g.hp + g.max * e.hp); g.meter = Math.min(100, g.meter + e.chi); this.fr[i] = FRUIT.again; this.emit('pick', { p: g.i, id: f.k, n: i, x: f.x, y: f.y, z: f.z });
+    });
     for (const m of this.minis) if (!m.dead) this.stepMini(m, dt); this.minis = this.minis.filter(m => !m.dead);
   }
   read(clear) { for (const p of this.p) for (const k of KEYS) if (p.in.n[k] !== p.seen[k]) { p.seen[k] = p.in.n[k]; if (!clear) { p.buf = k; p.bufT = .22; } } }
@@ -284,6 +289,7 @@ export class Bot {
   // Sân có vật cản: tìm người đang núp, leo lên chỗ đối thủ đứng, kẹt thì nhảy
   roam(S, p, q, d, hit) {
     const o = this.o, r = this.r, move = (x, z) => { const a = x - p.x, b = z - p.z, l = Math.hypot(a, b) || 1; o.x = Math.round(a / l * 8) / 8; o.z = Math.round(b / l * 8) / 8; return l; }, still = Math.hypot(p.x - this.lx, p.z - this.lz) < .25 && !p.act; this.lx = p.x; this.lz = p.z; if (p.act) return false;
+    if (p.hp < p.max * [.3, .45, .55][this.l] && !(S.sees(p) && d < 4.5)) { let f = null, fd = 17; S.fr.forEach((t, i) => { const e = S.map.fruit[i], l = Math.hypot(e.x - p.x, e.z - p.z); if (t <= 0 && e.k !== 'chi' && l < fd) { f = e; fd = l; } }); if (f) { f.y - p.y > 1 ? move(f.tx, f.tz) : move(f.x, f.z); if (still) hit('jump'); return true; } } // yếu máu thì đi tìm quả
     if (S.sees(p)) this.mem = { x: q.x, z: q.z, y: q.y }; else { const m = this.mem ||= { x: (r() - .5) * S.map.X * 1.6, z: (r() - .5) * S.map.Z * 1.6, y: 0 }; if (move(m.x, m.z) < 1.6) this.mem = null; if (still || p.cl > 0 && p.y < 1) hit('jump'); return true; }
     if (q.y - p.y > 1.5) { let b = null, bd = 9; for (const s of S.so) { if (s.o || s.h < q.y - .6 || s.y > p.y + 1.5) continue; const e = Math.hypot(s.x - q.x, s.z - q.z) - (s.r || Math.min(s.w, s.d)); if (e < bd) { bd = e; b = s; } } if (b) { const l = move(b.x, b.z); if (p.y <= p.gy && l < (b.r || Math.max(b.w, b.d)) + 1.3) hit('jump'); this.t = Math.min(this.t, .15); return true; } }
     if (still && d > 2.4) { move(q.x, q.z); if (r() < .6) hit('jump'); else { const x = o.x; o.x = o.z * this.side; o.z = -x * this.side; } return true; }

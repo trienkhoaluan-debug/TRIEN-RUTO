@@ -46,7 +46,10 @@ const solid = [{ k: 'base', x: 0, z: 0, w: 4.4, d: 4.4, y: 0, h: 1 }, { k: 'step
     rock(4.5, 8.5, 1.5, 1.5), rock(12, 1.5, 1.7, 2.1), rock(-24.5, 11, 1.8, 2.6), rock(13, 19.5, 1.6, 1.9), rock(-4.5, 14.5, 1.1, 1.1)])];
 // Chỗ núp: bụi cỏ cao và tán cây trên chòi
 const hide = [...both([[-10, 2.5, 2.2], [17, 15, 2.3], [4.5, 18.5, 2], [-24, 1.5, 2.1]].map(([x, z, r]) => ({ k: 'bush', x, z, r, y: -1, h: 1.5 }))), ...solid.filter(s => s.k === 'deck').map(s => ({ k: 'leaf', x: s.x, z: s.z, r: 2.2, y: s.h - .3, h: s.h + 2.5 }))];
-export const MAPS = [{ n: 'Hoàng hôn', at: 4.5 }, { n: 'Đêm trăng', at: 4.5 }, { n: 'Rừng cổ', at: 11, X: 28, Z: 24, time: 99, solid, hide }];
+// Quả chín trên cao: leo lên mà ăn. hp: hồi máu (phần máu tối đa), chi: thêm năng lượng. tx, tz: gốc cây hoặc cột để leo
+const fruit = [{ k: 'hp', x: -7.7, y: 4.6, z: 12.4, tx: -9, tz: 12 }, { k: 'chi', x: -18.6, y: 5, z: 6.3, tx: -19, tz: 5 }].flatMap(f => [f, { ...f, x: -f.x, z: -f.z, tx: -f.tx, tz: -f.tz }]).concat({ k: 'gold', x: 0, y: 4.8, z: 0, tx: 3.4, tz: 3.4 });
+export const FRUIT = { hp: { hp: .16, chi: 0, col: '#ff6a5a', n: 'Quả máu' }, chi: { hp: 0, chi: 40, col: '#5fc8ff', n: 'Quả lực' }, gold: { hp: .1, chi: 30, col: '#ffd24a', n: 'Quả vàng' }, first: 8, again: 20 };
+export const MAPS = [{ n: 'Hoàng hôn', at: 4.5 }, { n: 'Đêm trăng', at: 4.5 }, { n: 'Rừng cổ', at: 11, X: 28, Z: 24, time: 99, solid, hide, fruit }];
 
 // ---------- Trang bị: tất cả miễn phí, khác nhau ở thuộc tính và nội tại ----------
 // atk: công %, def: thủ %, hp: máu, spd: tốc chạy %, crit: chí mạng %, cdr: hồi chiêu %, vamp: hút máu %, chi: nội lực %, reach: tầm đánh (m)
