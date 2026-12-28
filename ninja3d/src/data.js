@@ -13,12 +13,12 @@ export const CHARS = [
   { id: 'than', name: 'Than', role: 'Hoả thuật', hp: 1040, run: 5.8, w: 1.05, dmg: 1.06, col: '#ff7a1f', beast: 'Cọp Lửa',
     skills: [['Hoả Cầu', 'Phun quả cầu lửa lớn đuổi theo đối thủ, trúng là cháy rút máu'], ['Vòng Lửa', 'Xoay người bốc lửa, quét sạch xung quanh'], ['Mặt Trời Than', 'Hít sâu rồi thổi ra một mặt trời lửa']], cd: [4, 5], line: 'Lùi lại, chỗ này sắp nóng lắm.' },
   { id: 'chop', name: 'Chớp', role: 'Kiếm sét, dịch chuyển', hp: 1010, run: 6.5, w: .97, dmg: 1.135, col: '#ffc928', beast: 'Ưng Sét',
-    skills: [['Lốc Sét', 'Gom lốc sét vàng trên tay rồi lao tới, chạm vào là nổ'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại để dịch chuyển tới chỗ kiếm'], ['Kim Lôi', 'Cả người rực vàng 10 giây: mạnh hơn, nhanh hơn. Hai chiêu hồi ngay và đổi thành Đại Lốc, Tam Kiếm mạnh hơn']], cd: [5, 5], line: 'Kiếm tới đâu, tao tới đó.' },
+    skills: [['Tam Ảnh', 'Ba phân thân chạy vây quanh đối thủ. Bấm lại: cả bốn cùng ném phi tiêu bùa nổ, trúng là cháy và chậm'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại: hiện trên trời, tay cầm cầu đỏ xoáy chưởng xuống'], ['Kim Lôi', 'Cả người rực vàng 10 giây: mạnh hơn, nhanh hơn. Hai chiêu hồi ngay và đổi thành Kim Ảnh, Tam Kiếm mạnh hơn']], cd: [8, 5.5], line: 'Kiếm tới đâu, tao tới đó.' },
   { id: 'thach', name: 'Thạch', role: 'Hộ thần khổng lồ', hp: 1060, run: 5.4, w: 1.15, dmg: 0.876, col: '#2fe0a8', beast: 'Rùa Đá',
     skills: [['Chưởng Thần', 'Bàn tay thần quét ngang một vùng rộng phía trước'], ['Vách Ngọc', 'Dựng lớp ngọc chặn 100 sát thương trong 4 giây, đẩy lùi người đứng gần'], ['Hộ Thần', 'Gọi thần giáp cao gấp ba, 9 giây: đại đao chém xa, chịu đòn tốt, không bị khựng']], cd: [5, 9], line: 'Sau lưng tao có thần đứng.' },
 ];
 // Biến thân của hai ninja: thời gian, sức đánh, phần sát thương phải chịu, tốc chạy, tốc độ hồi chiêu
-export const FORM = { chop: { t: 10, atk: 1.24, def: .8, run: 1.28, cd: 2, n: 'Hoá vàng', sk: ['Đại Lốc', 'Tam Kiếm'] }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
+export const FORM = { chop: { t: 10, atk: 1.24, def: .8, run: 1.28, cd: 2, n: 'Hoá vàng', sk: ['Kim Ảnh', 'Tam Kiếm'], sk2: ['Bùa Nổ', 'Cầu Đỏ'] }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
 // Linh thú: còn dưới 35% máu thì hoá được, mỗi hiệp một lần.
 export const AWAKE = .35, BEAST_T = 9, R = 13.5, STEP = 1 / 60, ROUND = 75;
 // d: thời lượng, h: các mốc ra đòn
@@ -31,7 +31,7 @@ export const ACTS = {
   mua1: { d: .56, h: [.15, .26] }, mua2: { d: .45, h: [.18] }, mua3: { d: 1.9, h: [.3, .5, .7, .9, 1.1, 1.3, 1.6] },
   bao1: { d: .66, h: [.28] }, bao2: { d: 1.0, h: [.8] }, bao3: { d: 1.5, h: [.4, 1.0] },
   kha1: { d: .4, h: [.15] }, kha2: { d: .4, h: [.1] }, kha3: { d: 1.75, h: [.2, .33, .46, .59, .72, .85, 1.3] },
-  chop1: { d: .66, h: [.2, .23, .26, .29, .32, .35, .38, .41, .44] }, chop2: { d: .3, h: [.1] }, chop2b: { d: .36, h: [.02, .1] }, chop3: { d: .5, h: [.1] },
+  chop1: { d: .36, h: [.14] }, chop1b: { d: .42, h: [.16] }, chop2: { d: .3, h: [.1] }, chop2b: { d: 1.5, h: [.02] }, chop2c: { d: .46, h: [.01] }, chop3: { d: .5, h: [.1] },
   thach1: { d: .62, h: [.24] }, thach2: { d: .34, h: [.08] }, thach3: { d: .6, h: [.12] },
   than1: { d: .6, h: [.3] }, than2: { d: .62, h: [.1, .22, .36] }, than3: { d: 1.95, h: [.6, .74, .88, 1.02, 1.16, 1.5] },
 };

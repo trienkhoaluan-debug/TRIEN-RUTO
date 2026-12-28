@@ -7,11 +7,13 @@
 **Tải cho Android:** https://raw.githubusercontent.com/trienkhoaluan-debug/TRIEN-RUTO/main/dist/NinjaVongAm3D.apk
 
 ![Đánh nhau, nhìn từ sau lưng](docs/img/ninja3d-hit.jpg)
+![Tam Ảnh: bốn phi tiêu bùa nổ](docs/img/ninja3d-clone.jpg)
+![Cầu đỏ chưởng từ trên trời](docs/img/ninja3d-orb.jpg)
 ![Chớp hoá vàng ở rừng cổ](docs/img/ninja3d-form.jpg)
 ![Hộ Thần của Thạch](docs/img/ninja3d-giant.jpg)
 ![Trang bị](docs/img/ninja3d-shop.jpg)
 
-Camera sau lưng, chạy tự do bốn hướng, 8 ninja gốc, 3 sân (hoàng hôn, đêm trăng, rừng cổ). Ở rừng cổ leo được lên cây và tường, núp được trong bụi, trên chòi và sau tường. Chớp ném kiếm rồi dịch chuyển tới chỗ kiếm, hoá vàng thì cả người rực sáng, hai chiêu hồi ngay và đổi thành Đại Lốc, Tam Kiếm mạnh hơn; Thạch gọi Hộ Thần khổng lồ cầm đại đao và khiên. Màn hình luôn ngang. 24 món trang bị (vũ khí, áo giáp, giày, bùa) đều miễn phí, mỗi món có thuộc tính và một nội tại riêng, ví dụ Bất Tử 2,5 giây, sét đánh, phản đòn, khiên. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng*.
+Camera sau lưng, chạy tự do bốn hướng, 8 ninja gốc, 3 sân (hoàng hôn, đêm trăng, rừng cổ). Ở rừng cổ leo được lên cây và tường, núp được trong bụi, trên chòi và sau tường. Chớp gọi ba phân thân vây quanh đối thủ rồi cả bốn cùng ném phi tiêu bùa nổ (cháy và chậm), ném kiếm rồi hiện ra trên trời chưởng cầu đỏ xuống, hoá vàng thì cả người rực sáng, hai chiêu hồi ngay và mạnh hơn; Thạch gọi Hộ Thần khổng lồ cầm đại đao và khiên. Màn hình luôn ngang. 24 món trang bị (vũ khí, áo giáp, giày, bùa) đều miễn phí, mỗi món có thuộc tính và một nội tại riêng, ví dụ Bất Tử 2,5 giây, sét đánh, phản đòn, khiên. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng*.
 
 Trên chòi cây và mái chòi giữa rừng có quả: đỏ hồi máu, xanh thêm năng lượng, vàng được cả hai. Mới chơi thì chọn *Đấu máy* > *Tập*, game chỉ từng bước.
 
@@ -19,7 +21,7 @@ Trên chòi cây và mái chòi giữa rừng có quả: đỏ hồi máu, xanh 
 
 Ở menu có *Hình: nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn nhẹ) và *Camera: chậm / vừa / nhanh / rất nhanh*. Hai người solo phải cùng một phiên bản game.
 
-Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/relay.js` (mạng), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/gild.js` (dạng vàng), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ).
+Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/relay.js` (mạng), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/gild.js` (dạng vàng), `src/spirit.js` (Hộ Thần, cầu đỏ, bùa nổ), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ).
 
 ```bash
 npm install

@@ -111,7 +111,7 @@ export class Person {
     this.hand = this.bone('hand_r'); this.handL = this.bone('hand_l'); this.arm(gear); if (L.back) { const b = backpack(L.back); this.attach('spine_03', b); } if (L.hat) { const h = hat(); h.position.set(0, .215, -.0); this.attach('Head', h, 1); }
     if (gear.charm) { const c = new T.Mesh(new T.OctahedronGeometry(.03), new T.MeshStandardMaterial({ color: gear.charm, emissive: gear.charm, emissiveIntensity: 1.6, roughness: .2 })); c.scale.y = 1.5; c.position.set(.12, .02, .17); this.attach('pelvis', c); }
     if (L.bulk) { this.root.scale.setScalar(1.04); for (const n of ['spine_02', 'upperarm_l', 'upperarm_r', 'thigh_l', 'thigh_r']) void n; }
-    if (ghost) for (const m of this.mats) { m.transparent = true; m.opacity = .72; m.emissive = new T.Color(ghost); m.emissiveIntensity = .25; } this.play('idle');
+    if (ghost) for (const m of this.mats) { m.transparent = true; m.opacity = id === 'chop' ? .9 : .72; m.emissive = new T.Color(ghost); m.emissiveIntensity = id === 'chop' ? .025 : .25; } this.play('idle');
   }
   bone(n) { return this.rig.bones[J(n)]; }
   skinned(g, m, shadow = true, k = '') { const s = new T.SkinnedMesh(g, m); s.bind(this.rig.skel, new T.Matrix4()); s.castShadow = shadow; s.receiveShadow = true; s.frustumCulled = false; s.userData.k = k; this.root.add(s); this.mats.push(m); this.meshes.push(s); return s; }
