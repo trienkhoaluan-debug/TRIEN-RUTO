@@ -12,13 +12,13 @@ export const CHARS = [
     skills: [['Phân Thân', 'Hoá ra hai bản sao, tự lao vào đánh'], ['Đánh Úp', 'Một phân thân hiện ra sau lưng đối thủ và hất tung lên'], ['Trăm Mình', 'Cả đàn phân thân ùa ra đánh hội đồng']], cd: [5, 5.5], line: 'Đoán xem đứa nào là thật?' },
   { id: 'than', name: 'Than', role: 'Hoả thuật', hp: 1040, run: 5.8, w: 1.05, dmg: 1.06, col: '#ff7a1f', beast: 'Cọp Lửa',
     skills: [['Hoả Cầu', 'Phun quả cầu lửa lớn đuổi theo đối thủ, trúng là cháy rút máu'], ['Vòng Lửa', 'Xoay người bốc lửa, quét sạch xung quanh'], ['Mặt Trời Than', 'Hít sâu rồi thổi ra một mặt trời lửa']], cd: [4, 5], line: 'Lùi lại, chỗ này sắp nóng lắm.' },
-  { id: 'chop', name: 'Chớp', role: 'Kiếm sét, dịch chuyển', hp: 1010, run: 6.5, w: .97, dmg: 1.163, col: '#ffc928', beast: 'Ưng Sét',
-    skills: [['Lốc Sét', 'Gom lốc sét vàng trên tay rồi lao tới, chạm vào là nổ'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại để dịch chuyển tới chỗ kiếm'], ['Kim Lôi', 'Hoá vàng 10 giây: đánh mạnh hơn, chạy nhanh hơn, chiêu hồi gấp đôi']], cd: [5, 5], line: 'Kiếm tới đâu, tao tới đó.' },
+  { id: 'chop', name: 'Chớp', role: 'Kiếm sét, dịch chuyển', hp: 1010, run: 6.5, w: .97, dmg: 1.135, col: '#ffc928', beast: 'Ưng Sét',
+    skills: [['Lốc Sét', 'Gom lốc sét vàng trên tay rồi lao tới, chạm vào là nổ'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại để dịch chuyển tới chỗ kiếm'], ['Kim Lôi', 'Cả người rực vàng 10 giây: mạnh hơn, nhanh hơn. Hai chiêu hồi ngay và đổi thành Đại Lốc, Tam Kiếm mạnh hơn']], cd: [5, 5], line: 'Kiếm tới đâu, tao tới đó.' },
   { id: 'thach', name: 'Thạch', role: 'Hộ thần khổng lồ', hp: 1060, run: 5.4, w: 1.15, dmg: 0.876, col: '#2fe0a8', beast: 'Rùa Đá',
     skills: [['Chưởng Thần', 'Bàn tay thần quét ngang một vùng rộng phía trước'], ['Vách Ngọc', 'Dựng lớp ngọc chặn 100 sát thương trong 4 giây, đẩy lùi người đứng gần'], ['Hộ Thần', 'Gọi thần giáp cao gấp ba, 9 giây: đại đao chém xa, chịu đòn tốt, không bị khựng']], cd: [5, 9], line: 'Sau lưng tao có thần đứng.' },
 ];
 // Biến thân của hai ninja: thời gian, sức đánh, phần sát thương phải chịu, tốc chạy, tốc độ hồi chiêu
-export const FORM = { chop: { t: 10, atk: 1.4, def: .8, run: 1.28, cd: 2, n: 'Hoá vàng' }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
+export const FORM = { chop: { t: 10, atk: 1.24, def: .8, run: 1.28, cd: 2, n: 'Hoá vàng', sk: ['Đại Lốc', 'Tam Kiếm'] }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
 // Linh thú: còn dưới 35% máu thì hoá được, mỗi hiệp một lần.
 export const AWAKE = .35, BEAST_T = 9, R = 13.5, STEP = 1 / 60, ROUND = 75;
 // d: thời lượng, h: các mốc ra đòn

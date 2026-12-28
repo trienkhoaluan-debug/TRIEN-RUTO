@@ -52,7 +52,8 @@ export class Sim {
   hidden(p) { return p.hid > .4 && p.hid < 9; }
   sees(p) { return !this.hidden(this.foe(p)); }
   cover(dt) { for (const p of this.p) { const q = this.foe(p), [, , d] = this.to(p, q); p.bsh = 0; for (const h of this.map.hide) if (p.y > h.y && p.y < h.h && this.over(h, p.x, p.z, 0)) p.bsh = 1; if (p.act && p.act.id !== 'dash' || p.stun > 0 || p.beast > 0 || p.form > 0) p.show = .9; else if (p.show > 0) p.show -= dt; const far = d > 4.2 || q.y - p.y > 2.5 || p.y - q.y > 2.5; p.hid = p.hp > 0 && this.phase === 'fight' && p.show <= 0 && far && (p.bsh || !this.clear(q, p)) ? p.hid + dt : 0; } }
-  start(p, id, aim = true) { if (aim) this.look(p); p.act = { id, t: 0, i: 0, hit: 0 }; p.guard = false; this.emit('act', { p: p.i, id, x: p.x, y: p.y, z: p.z }); }
+  start(p, id, aim = true) { if (aim) this.look(p); p.act = { id, t: 0, i: 0, hit: 0 }; if (p.form > 0 && p.ch.id === 'chop') p.act.g = 1; // g: bản vàng của chiêu
+    p.guard = false; this.emit('act', { p: p.i, id, x: p.x, y: p.y, z: p.z }); }
 
   // Trả về 1 nếu trúng, -1 nếu bị đỡ, 0 nếu hụt. kb: đẩy lùi (m/s), vy: hất lên
   hit(a, d, h) {
@@ -103,6 +104,9 @@ export class Sim {
   big(p, q, i, last, h, e) { const A = p.act; if (i > 0 && !A.hit) return; const r = this.hit(p, q, { ult: 1, big: i === last ? 1 : 0, kb: 0, vy: i === last ? 7 : 1.9, stop: .05, ...h, ...(i === last ? { kb: 6, ...e } : {}) }); if (p.act === A && r) A.hit = 1; if (i === 0 && !r) this.emit('dodge', { p: q.i, x: q.x, y: 1.2, z: q.z }); }
   shoot(p, k, sp, life, dmg, y = 1.15, aim = true) { const q = this.foe(p); aim = aim && this.sees(p); this.shots.push({ k, o: p.i, x: p.x + p.fx * .8, y: k === 'wave' ? p.gy : p.y + y, z: p.z + p.fz * .8, nx: p.fx, nz: p.fz, vy: k === 'wave' || !aim ? 0 : (q.y - p.y) / Math.max(.3, this.to(p, q)[2] / sp), sp, life, dmg, n: Math.round(this.t * 60) }); }
 
+  // Tam Kiếm: hai kiếm ánh sáng toả hai bên rồi quặp vào đối thủ
+  fan(p) { const s = this.shots[this.shots.length - 1]; for (const e of [1, -1]) this.shots.push({ ...s, k: 'ray', nx: p.fx * .7 + p.fz * .714 * e, nz: p.fz * .7 - p.fx * .714 * e, sp: 21, life: .95, dmg: 30, n: s.n * 4 + 2 + e }); }
+
   fire(p) {
     const A = p.act, i = A.i, id = A.id, q = this.foe(p);
     if (/^[aj]\d$/.test(id)) this.emit('arc', { p: p.i, id, x: p.x, y: p.y, z: p.z, fx: p.fx, fz: p.fz });
@@ -111,7 +115,7 @@ export class Sim {
     else if (id === 'a3') this.melee(p, { dmg: 62, kb: .9, vy: 8.6, stop: .1, big: 1 }, 1.9, -1, 2);
     else if (id === 'j0' || id === 'j1') { if (this.melee(p, { dmg: 34, kb: .8, vy: 3.6 }, 1.95, -1.4, 1.6, -.2) > 0) p.vy = 3; }
     else if (id === 'j2') this.melee(p, { dmg: 66, kb: 4.5, vy: -9, stop: .11, big: 1 }, 2, -1.8, 1.6, -.2);
-    else if (id === 'pt') { this.look(p); this.shoot(p, 'star', 17, .85, 26); }
+    else if (id === 'pt') { this.look(p); if (p.form > 0 && p.ch.id === 'chop') this.shoot(p, 'cres', 19, .7, 36); else this.shoot(p, 'star', 17, .85, 26); }
     else if (id === 'trien1') this.melee(p, { dmg: i ? 58 : 46, kb: i ? 1.8 : .8, stun: .56, stop: .08 }, 2.1);
     else if (id === 'trien1b') { this.melee(p, { dmg: 96, kb: 7, vy: 5, stop: .14, big: 1 }, 2.6); this.emit('thunder', { x: p.x + p.fx * 1.4, z: p.z + p.fz * 1.4 }); }
     else if (id === 'trien2') { if (!A.hit && this.to(p, q)[2] < 1.35 && Math.abs(q.y - p.y) < 1.4) { const k = this.hit(p, q, { dmg: 72, kb: .6, stun: .5, nx: p.fx, nz: p.fz }); if (p.act === A && k) A.hit = 1; } }
@@ -129,11 +133,12 @@ export class Sim {
     else if (id === 'kha1') { for (const s of [-1, 1]) this.mini(p, 'run', p.x - p.fz * s * .8, p.z + p.fx * s * .8); }
     else if (id === 'kha2') { const [x, z] = this.to(p, q); if (this.sees(p)) this.mini(p, 'amb', q.x + x * .95, q.z + z * .95, q.gy); else this.mini(p, 'run', p.x + p.fx, p.z + p.fz); }
     else if (id === 'kha3') { this.emit('swarm', { p: p.i, x: q.x, y: q.y, z: q.z, i }); this.big(p, q, i, 6, { dmg: i < 6 ? 42 : 132 }); }
-    else if (id === 'chop1') { if (i === 0) this.emit('charge', { p: p.i, x: p.x, y: p.y, z: p.z }); if (!A.hit && this.to(p, q)[2] < 1.45 && Math.abs(q.y - p.y) < 1.7) { const k = this.hit(p, q, { dmg: 132, kb: 8, vy: 5.2, stop: .15, big: 1, nx: p.fx, nz: p.fz }); if (k) this.emit('vortex', { p: p.i, x: q.x, y: q.y + 1.1, z: q.z }); if (p.act === A && k) A.hit = 1; } }
-    else if (id === 'chop2') this.shoot(p, 'blade', 25, .72, 48, 1.15, this.to(p, q)[0] * p.fx + this.to(p, q)[1] * p.fz > .9);
+    else if (id === 'chop1') { if (i === 0) this.emit('charge', { p: p.i, x: p.x, y: p.y, z: p.z }); if (!A.hit && this.to(p, q)[2] < (A.g ? 1.95 : 1.45) && Math.abs(q.y - p.y) < (A.g ? 2.3 : 1.7)) { const k = this.hit(p, q, { dmg: A.g ? 152 : 132, kb: A.g ? 9.5 : 8, vy: A.g ? 6 : 5.2, stop: A.g ? .2 : .15, big: 1, nx: p.fx, nz: p.fz }); if (k) this.emit('vortex', { p: p.i, x: q.x, y: q.y + 1.1, z: q.z, g: A.g }); if (p.act === A && k) A.hit = 1; }
+      if (A.g && !A.hit && i === 8 && p.act === A) { A.hit = 1; this.emit('vortex', { p: p.i, x: p.x + p.fx * .8, y: p.y + 1.1, z: p.z + p.fz * .8, g: 1, n: 1 }); this.near(p, p, 2.7, { dmg: 86, kb: 6, vy: 5, big: 1 }); } } // Đại Lốc: lao hụt thì vẫn nổ tại chỗ
+    else if (id === 'chop2') this.shoot(p, 'blade', 25, .72, 48, 1.15, this.to(p, q)[0] * p.fx + this.to(p, q)[1] * p.fz > .9), A.g && this.fan(p);
     else if (id === 'chop2b') {
       if (i === 0) { const s = this.shots.find(s => s.k === 'blade' && s.o === p.i), m = p.blade || s; if (!m) return; const ox = p.x, oy = p.y, oz = p.z; if (p.blade?.on) { const [x, z] = this.to(p, q); p.x = q.x + x * 1.05; p.z = q.z + z * 1.05; p.y = q.y; } else { p.x = m.x; p.z = m.z; p.y = p.blade ? m.y : Math.max(0, m.y - 1.15); } if (s) { s.life = 0; s.gone = 1; } p.blade = null; p.vx = p.vy = p.vz = 0; this.keep(p); p.gy = this.floor(p.x, p.z, p.y); p.y = Math.max(p.y, p.gy); p.inv = .22; p.jumps = Math.min(p.jumps, 1); p.airA = 0; p.stam = CLIMB; if (this.to(p, q)[2] < 6) this.look(p); this.emit('tele', { p: p.i, x: ox, y: oy, z: oz, tx: p.x, ty: p.y, tz: p.z }); }
-      else this.melee(p, { dmg: 78, kb: 2, vy: 5, stop: .1, big: 1 }, 2.3, -1.6, 2, -1);
+      else if (A.g) { this.emit('nova', { p: p.i, x: p.x, y: p.y, z: p.z }); this.near(p, p, 2.8, { dmg: 98, kb: 2.4, vy: 5.6, stop: .13, big: 1 }); } else this.melee(p, { dmg: 78, kb: 2, vy: 5, stop: .1, big: 1 }, 2.3, -1.6, 2, -1);
     }
     else if (id === 'chop3') this.near(p, p, 3.4, { dmg: 110, kb: 7, vy: 4.6, big: 1 });
     else if (id === 'thach1') { const g = p.form > 0; this.emit('palm', { p: p.i, x: p.x, y: p.y, z: p.z, fx: p.fx, fz: p.fz, big: g ? 1 : 0 }); this.melee(p, { dmg: g ? 104 : 82, kb: 6, vy: 4.4, stop: .12, big: 1 }, 3.1, -1.6, 2.2, .25); }
@@ -161,7 +166,7 @@ export class Sim {
   use(p, k) {
     const c = p.ch.id, A = p.act, ground = p.y <= p.gy, basic = A && /^[aj]\d/.test(A.id), chop = c === 'chop', can = !A || (basic && A.i > 0) || (basic && k === 'dash' && A.t < .08), cd = 1 - Math.min(.4, p.st.cdr / 100), q = this.foe(p);
     if (k === 'ult') { if (p.meter < 100 || !ground || !can) return false;
-      if (FORM[c]) { p.meter = 0; if (p.pas.reset) p.cd1 = p.cd2 = 0; this.start(p, c + '3'); this.cine = { p: p.i, t: 1.1, f: 1 }; p.inv = .9; p.form = FORM[c].t; this.emit('ult', { p: p.i, x: p.x, z: p.z }); this.emit('form', { p: p.i, x: p.x, y: p.y, z: p.z }); return true; }
+      if (FORM[c]) { p.meter = 0; if (p.pas.reset) p.cd1 = p.cd2 = 0; this.start(p, c + '3'); this.cine = { p: p.i, t: 1.1, f: 1 }; p.inv = .9; p.form = FORM[c].t; if (chop) p.cd1 = p.cd2 = 0; this.emit('ult', { p: p.i, x: p.x, z: p.z }); this.emit('form', { p: p.i, x: p.x, y: p.y, z: p.z }); return true; }
       if (this.so.length && (!this.sees(p) || this.to(p, q)[2] > 15)) { this.emit('far', { p: p.i }); return false; } p.meter = 0; if (p.pas.reset) p.cd1 = p.cd2 = 0; this.start(p, c + '3'); this.cine = { p: p.i, t: 1.15 }; p.inv = 2.1; this.emit('ult', { p: p.i, x: p.x, z: p.z }); return true; }
     if (k === 's1') {
       if (c === 'trien' && A?.id === 'trien1' && A.t > .34 && A.t < .58) { this.start(p, 'trien1b'); this.emit('beat', { p: p.i }); return true; }
@@ -197,11 +202,11 @@ export class Sim {
     const [a, b] = this.p, w = .36 * (a.ch.w + b.ch.w), [x, z, d] = this.to(a, b), pass = p => p.act?.id === 'dash' || p.act?.id === 'trien2';
     if (d < w && Math.abs(a.y - b.y) < 1.2 && !pass(a) && !pass(b) && !a.down && !b.down) { const s = (w - d) / 2; a.x -= x * s; a.z -= z * s; b.x += x * s; b.z += z * s; this.keep(a); this.keep(b); }
     for (const s of this.shots) {
-      const o = this.p[s.o], q = this.foe(o); s.life -= dt; if (s.k === 'fire' && this.sees(o)) { const [tx, tz] = this.to(s, q), nx = s.nx + tx * 1.7 * dt, nz = s.nz + tz * 1.7 * dt, l = sq(nx * nx + nz * nz) || 1; s.nx = nx / l; s.nz = nz / l; }
+      const o = this.p[s.o], q = this.foe(o); s.life -= dt; if ((s.k === 'fire' || s.k === 'ray') && this.sees(o)) { const [tx, tz] = this.to(s, q), h = (s.k === 'ray' ? 9 : 1.7) * dt, nx = s.nx + tx * h, nz = s.nz + tz * h, l = sq(nx * nx + nz * nz) || 1; s.nx = nx / l; s.nz = nz / l; }
       s.x += s.nx * s.sp * dt; s.z += s.nz * s.sp * dt; s.y = s.k === 'wave' ? this.floor(s.x, s.z, s.y) : Math.max(.5, s.y + s.vy * dt); const bx = s.x, bz = s.z, wall = this.so.length && this.inside(s.x, s.y + (s.k === 'wave' ? .5 : 0), s.z); if (wall) { s.x -= s.nx * .45; s.z -= s.nz * .45; s.life = 0; this.emit('thud', { x: bx, y: s.y, z: bz, id: s.k, n: s.n }); } const dd = this.to(s, q)[2];
-      if (!s.done && dd < (s.k === 'fire' ? .95 : s.k === 'wave' ? 1.05 : .62) && (s.k === 'wave' ? q.y - s.y < .5 && s.y - q.y < 1 : Math.abs(q.y + 1 - s.y) < 1.25)) {
+      if (!s.done && dd < (s.k === 'fire' ? .95 : s.k === 'wave' || s.k === 'cres' ? 1.05 : .62) && (s.k === 'wave' ? q.y - s.y < .5 && s.y - q.y < 1 : Math.abs(q.y + 1 - s.y) < 1.25)) {
         if ((q.act?.id === 'bao2' || q.act?.id === 'khang2') && q.inv <= 0) { s.o = q.i; s.nx = -s.nx; s.nz = -s.nz; s.sp *= 1.15; s.vy = 0; s.life = 1; this.emit('block', { p: q.i, x: s.x, y: 1.1, z: s.z, big: 1 }); continue; }
-        const f = { nx: s.nx, nz: s.nz, from: { x: s.x - s.nx, z: s.z - s.nz }, dmg: s.dmg }, r = this.hit(o, q, s.k === 'fire' ? { ...f, kb: 3.6, vy: 4.4, big: 1, burn: 2, stop: .1 } : s.k === 'blade' ? { ...f, kb: .6, stun: .55, stop: .07 } : s.k === 'star' ? { ...f, kb: .8, stun: .26, stop: .03 } : s.k === 'wave' ? { ...f, kb: 2.2, vy: 5.8, hy: .4 } : { ...f, kb: 1.6, stun: .5 }); if (r) { s.done = 1; if (s.k === 'blade' && r > 0) s.on = 1; if (s.k !== 'mirror') s.life = 0; if (s.k === 'fire') this.emit('boom', { x: s.x, y: s.y, z: s.z }); }
+        const f = { nx: s.nx, nz: s.nz, from: { x: s.x - s.nx, z: s.z - s.nz }, dmg: s.dmg }, r = this.hit(o, q, s.k === 'fire' ? { ...f, kb: 3.6, vy: 4.4, big: 1, burn: 2, stop: .1 } : s.k === 'blade' ? { ...f, kb: .6, stun: .55, stop: .07 } : s.k === 'star' ? { ...f, kb: .8, stun: .26, stop: .03 } : s.k === 'ray' ? { ...f, kb: .4, stun: .5, stop: .04 } : s.k === 'cres' ? { ...f, kb: 1.6, stun: .36, stop: .05 } : s.k === 'wave' ? { ...f, kb: 2.2, vy: 5.8, hy: .4 } : { ...f, kb: 1.6, stun: .5 }); if (r) { s.done = 1; if (s.k === 'blade' && r > 0) s.on = 1; if (s.k !== 'mirror') s.life = 0; if (s.k === 'fire') this.emit('boom', { x: s.x, y: s.y, z: s.z }); }
       }
       if (this.map.X ? s.x > this.map.X + 1 || s.x < -this.map.X - 1 || s.z > this.map.Z + 1 || s.z < -this.map.Z - 1 : s.x * s.x + s.z * s.z > (R + 2) * (R + 2)) s.life = 0;
       if (s.k === 'blade' && s.life <= 0 && this.p[s.o].ch.id === 'chop' && !s.gone) { const m = { x: s.x, y: Math.max(0, s.y - 1.15), z: s.z, t: s.on ? 2.6 : 5, on: s.on ? 1 : 0 }; this.keep(m); if (!wall) m.y = this.floor(m.x, m.z, m.y); this.p[s.o].blade = m; this.emit('stick', { p: s.o, x: m.x, y: m.y, z: m.z, n: s.n }); }
@@ -232,14 +237,14 @@ export class Sim {
     else if (p.stun > 0) { p.stun -= dt; if (ground) { p.vx *= F7; p.vz *= F7; } if (p.stun <= 0) p.block = 0; }
     else {
       p.air = 0; const [tx, tz, d] = this.to(p, q);
-      if (fight && p.bufT > 0 && p.buf && this.use(p, p.buf)) { p.buf = null; p.bufT = 0; } else if (fight && I.atk && !p.act && ground && sees && !I.guard && d < 5.2) this.start(p, 'a0');
+      if (fight && p.bufT > 0 && p.buf && this.use(p, p.buf)) { p.buf = null; p.bufT = 0; } else if (fight && I.atk && !p.act && ground && sees && !I.guard && d < 5.2) this.start(p, 'a0'); else if (fight && I.atk && p.act && /^[aj][0-2]$/.test(p.act.id) && p.act.i > 0 && p.act.t > ACTS[p.act.id].h[0] + .08) this.use(p, 'atk'); // giữ nút Đánh thì tự ra hết chuỗi đòn
       const A = p.act, sp = p.ch.run * (1 + p.st.spd / 100) * (p.slow > 0 ? .55 : 1) * (p.beast > 0 ? 1.15 : 1) * (p.form > 0 ? FORM[p.ch.id].run : 1), g = fight && !A && ground && !!I.guard; if (g) p.gT = p.guard ? p.gT + dt : 0; p.guard = g;
       if (A) {
         const D = ACTS[A.id], go = (v, a = p.fx, b = p.fz) => { p.vx = a * v; p.vz = b * v; }; A.t += dt; while (p.act === A && A.i < D.h.length && A.t >= D.h[A.i]) { this.fire(p); A.i++; }
         if (A.id === 'dash') { go(A.t < .19 ? 17 : 7); p.vy = 0; if (p.pas.ram && !A.hit && d < 1.1 && Math.abs(q.y - p.y) < 1.4 && this.hit(p, q, { dmg: PAS.dash, kb: 1, stun: .42, nx: p.fx, nz: p.fz }) && p.act === A) A.hit = 1; } else if (A.id === 'trien2') go(A.t < .25 ? 17 : 2);
         else if (/^a[0-3]/.test(A.id)) { if (A.t < D.h[0] + .02 && sees && d > (big ? 2.7 : 1.15) && d < (big ? 5.8 : 4.6) && Math.abs(q.y - p.y) < 2) { p.fx = tx; p.fz = tz; go(Math.min(9, (d - (big ? 2.4 : 1)) * 9)); } else go(0); }
         else if (A.id === 'trien1') go(A.t < .32 && d > 1.2 ? 6 : 0); else if (A.id === 'mua1') go(A.t < .2 && d > 1.1 ? 5.5 : 0);
-        else if (A.id === 'chop1') { if (A.t < .2 || A.hit || A.t > .45) go(0); else { if (sees && d < 7) { const a = p.fx + tx * .25, b = p.fz + tz * .25, m = sq(a * a + b * b) || 1; p.fx = a / m; p.fz = b / m; if (p.y > p.gy || q.y - p.y > 1.2) p.vy = Math.max(-6, Math.min(8, (q.y - p.y) * 9)); } go(d > .9 ? 17 : 3); } }
+        else if (A.id === 'chop1') { if (A.t < .2 || A.hit || A.t > .45) go(0); else { if (sees && d < (A.g ? 11 : 7)) { const h = A.g ? .45 : .25, a = p.fx + tx * h, b = p.fz + tz * h, m = sq(a * a + b * b) || 1; p.fx = a / m; p.fz = b / m; if (p.y > p.gy || q.y - p.y > 1.2) p.vy = Math.max(-6, Math.min(8, (q.y - p.y) * 9)); } go(d > .9 ? (A.g ? 24 : 17) : 3); } }
         else if (A.id === 'thach3' || A.id === 'chop3') go(0); else if (/^j/.test(A.id)) { if (sees && d > 1.1 && d < 3.4) go(Math.min(6, (d - .9) * 7), tx, tz); else { p.vx *= .95; p.vz *= .95; } } else if (A.id === 'than2') go(I.x || I.z ? 2.5 : 0, I.x, I.z); else go(0);
         if (A.t >= D.d && p.act === A) { p.act = null; if (A.id === 'dash') { p.vx *= .5; p.vz *= .5; } }
       } else if (p.guard) { p.vx = p.vz = 0; if (sees) { p.fx = tx; p.fz = tz; } }
@@ -281,7 +286,7 @@ export class Bot {
     if (p.meter >= 100 && d < 7 && p.y <= p.gy && r() < [.15, .4, .7][L]) { hit('ult'); return o; }
     if (p.act) { if (p.act.hit > 0) { if (p.act.id === 'a3' && r() < [.2, .6, .95][L]) { hit('jump'); this.t = .05; } else if (/trien/.test(p.act.id) && r() < [.2, .6, .9][L]) hit(p.act.id === 'trien2' ? 's2' : 's1'); else if (/^[aj]/.test(p.act.id) && r() < [.6, .85, 1][L]) hit('atk'); } return o; }
     if (c === 'mua' && p.cd2 <= 0 && p.hp < p.max * .7 && d > 2.4 && r() < .5) { hit('s2'); return o; }
-    if (d > 2.1) { go(1, r() < .5 ? .5 : 0); if (c === 'khang' && r() < .3) hit('s1'); else if (c === 'kha' && r() < .35) hit(r() < .6 ? 's1' : 's2'); else if (c === 'chop' && d < 6 && p.cd1 <= 0 && r() < .3) hit('s1'); else if (c === 'chop' && d > 3.5 && p.cd2 <= 0 && r() < .35) hit('s2'); else if (c === 'thach' && d < (p.form > 0 ? 5 : 3.4) && r() < .4) hit(p.form > 0 && r() < .5 ? 'atk' : 's1'); else if (c === 'than' && d > 2.8 && r() < .32) hit('s1'); else if (d > 5.4 && r() < .25) hit('atk'); else if (c === 'bao' && r() < .3) hit('s1'); else if (c === 'trien' && d < 4.6 && r() < .25) hit('s2'); else if (d > 4 && r() < .16) hit('dash'); else if (r() < .04) hit('jump'); return o; }
+    if (d > 2.1) { go(1, r() < .5 ? .5 : 0); if (c === 'khang' && r() < .3) hit('s1'); else if (c === 'kha' && r() < .35) hit(r() < .6 ? 's1' : 's2'); else if (c === 'chop' && d < (p.form > 0 ? 9 : 6) && p.cd1 <= 0 && r() < .3) hit('s1'); else if (c === 'chop' && d > 3.5 && p.cd2 <= 0 && r() < .35) hit('s2'); else if (c === 'thach' && d < (p.form > 0 ? 5 : 3.4) && r() < .4) hit(p.form > 0 && r() < .5 ? 'atk' : 's1'); else if (c === 'than' && d > 2.8 && r() < .32) hit('s1'); else if (d > 5.4 && r() < .25) hit('atk'); else if (c === 'bao' && r() < .3) hit('s1'); else if (c === 'trien' && d < 4.6 && r() < .25) hit('s2'); else if (d > 4 && r() < .16) hit('dash'); else if (r() < .04) hit('jump'); return o; }
     if (q.y - p.y > 1) { hit(r() < .5 ? 'jump' : 'atk'); return o; }
     if (q.guard && r() < .3) { go(.2, 1); if (p.cd1 <= 0) hit('s1'); return o; }
     if (r() < [.45, .76, .95][L]) { if (p.cd1 <= 0 && r() < .28) hit('s1'); else if (p.cd2 <= 0 && /than|trien/.test(c) && r() < .2) hit('s2'); else hit('atk'); } else go(r() < .5 ? -.6 : 0, 1); return o;

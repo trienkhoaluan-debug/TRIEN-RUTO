@@ -11,13 +11,15 @@
 ![Hộ Thần của Thạch](docs/img/ninja3d-giant.jpg)
 ![Trang bị](docs/img/ninja3d-shop.jpg)
 
-Camera sau lưng, chạy tự do bốn hướng, 8 ninja gốc, 3 sân (hoàng hôn, đêm trăng, rừng cổ). Ở rừng cổ leo được lên cây và tường, núp được trong bụi, trên chòi và sau tường. Chớp ném kiếm rồi dịch chuyển tới chỗ kiếm, hoá vàng để tăng chỉ số; Thạch gọi Hộ Thần khổng lồ cầm đại đao và khiên. Màn hình luôn ngang. 24 món trang bị (vũ khí, áo giáp, giày, bùa) đều miễn phí, mỗi món có thuộc tính và một nội tại riêng, ví dụ Bất Tử 2,5 giây, sét đánh, phản đòn, khiên. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng*.
+Camera sau lưng, chạy tự do bốn hướng, 8 ninja gốc, 3 sân (hoàng hôn, đêm trăng, rừng cổ). Ở rừng cổ leo được lên cây và tường, núp được trong bụi, trên chòi và sau tường. Chớp ném kiếm rồi dịch chuyển tới chỗ kiếm, hoá vàng thì cả người rực sáng, hai chiêu hồi ngay và đổi thành Đại Lốc, Tam Kiếm mạnh hơn; Thạch gọi Hộ Thần khổng lồ cầm đại đao và khiên. Màn hình luôn ngang. 24 món trang bị (vũ khí, áo giáp, giày, bùa) đều miễn phí, mỗi món có thuộc tính và một nội tại riêng, ví dụ Bất Tử 2,5 giây, sét đánh, phản đòn, khiên. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng*.
 
 Trên chòi cây và mái chòi giữa rừng có quả: đỏ hồi máu, xanh thêm năng lượng, vàng được cả hai. Mới chơi thì chọn *Đấu máy* > *Tập*, game chỉ từng bước.
 
-Điều khiển: nửa trái để di chuyển, kéo nửa phải để nhìn quanh, lên và xuống (chạm hai lần để về giữa), nút sáng là chiêu dùng được, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
+Điều khiển: nửa trái để di chuyển, kéo nửa phải để xoay camera trọn vòng, lên và xuống (chạm hai lần để về giữa; kéo từ nút bấm cũng xoay được), giữ *Đánh* để tự ra hết chuỗi đòn, nút sáng là chiêu dùng được, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
 
-Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/relay.js` (mạng), `src/tailor.js` + `src/people.js` (may quần áo, giáp), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ).
+Ở menu có *Hình: nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn nhẹ) và *Camera: chậm / vừa / nhanh / rất nhanh*. Hai người solo phải cùng một phiên bản game.
+
+Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/relay.js` (mạng), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/gild.js` (dạng vàng), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ).
 
 ```bash
 npm install

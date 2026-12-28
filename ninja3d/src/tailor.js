@@ -2,10 +2,18 @@
 import * as T from 'three'; import { H, mesh } from './pack.js';
 const J = n => H.joints.indexOf(n), key = (p, i) => `${Math.round(p[i * 3] * 5e3)},${Math.round(p[i * 3 + 1] * 5e3)},${Math.round(p[i * 3 + 2] * 5e3)}`;
 const info = new Map();
-// 'm' là nam dáng gọn, 'b' là nam vạm vỡ, 'f' là nữ
+// 's' là nam trẻ mảnh khảnh, 'm' là nam dáng gọn, 'b' là nam vạm vỡ, 'f' là nữ
 function shape(sex) {
-  const m = mesh('body_' + (sex === 'b' ? 'm' : sex)); if (sex !== 'm') return m; const pos = m.pos.slice(), S = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const m = mesh('body_' + (sex === 'b' || sex === 's' ? 'm' : sex)); if (sex !== 'm' && sex !== 's') return m; const pos = m.pos.slice(), S = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
   for (let i = 0; i < m.n; i++) { const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], a = Math.abs(x); if (y > 1.2 && a > .16) { const k = 1 - .2 * S(.17, .3, a) * (1 - S(.62, .7, a)); pos[i * 3 + 1] = 1.452 + (y - 1.452) * k; pos[i * 3 + 2] = -.035 + (z + .035) * k; } if (y > 1.02 && y < 1.44 && a < .24) pos[i * 3] = x * (1 - .1 * S(1.02, 1.2, y) * (1 - S(1.36, 1.44, y))); if (y < .95 && y > .3) { const c = Math.sign(x) * (.1 + .0 * y), k = 1 - .1 * S(.95, .8, y); pos[i * 3] = c + (x - c) * k; pos[i * 3 + 2] = -.02 + (z + .02) * k; } }
+  if (sex === 's') for (let i = 0; i < m.n; i++) { // vai hẹp, tay chân thon, ngực mỏng, cổ và quai hàm gọn
+    let x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; const a = Math.abs(x), hd = y > 1.555 && a < .13;
+    if (y > 1.2 && a > .13 && !hd) { const k = 1 - .23 * S(.14, .26, a) * (1 - S(.6, .7, a)); y = 1.44 + (y - 1.44) * k; z = -.04 + (z + .04) * k; }
+    if (y > .96 && y < 1.5 && a < .26) { const k = S(.96, 1.12, y) * (1 - S(1.44, 1.5, y)), t = 1 - S(.16, .26, a); x *= 1 - .1 * k * t; z = -.03 + (z + .03) * (1 - .2 * k * t); }
+    if (y < .97 && y > .1) { const c = Math.sign(x) * .1, k = 1 - .15 * S(.97, .82, y) * S(.1, .24, y); x = c + (x - c) * k; z = -.02 + (z + .02) * k; }
+    if (y > 1.46 && y < 1.62 && a < .12) { const k = 1 - .13 * S(1.46, 1.53, y) * (1 - S(1.58, 1.62, y)); x *= k; z = -.04 + (z + .04) * k; }
+    if (hd && z > -.02) { const k = S(1.69, 1.62, y) * S(1.56, 1.6, y); x *= 1 - .13 * k; if (z > .06) z -= .006 * k; }
+    pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; }
   return { ...m, pos };
 }
 // Cắt lưới theo hàm f (dương là giữ) để mép vải trơn, không răng cưa
