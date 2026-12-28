@@ -14,13 +14,20 @@ export const CHARS = [
     skills: [['Hoả Cầu', 'Phun quả cầu lửa lớn đuổi theo đối thủ, trúng là cháy rút máu'], ['Vòng Lửa', 'Xoay người bốc lửa, quét sạch xung quanh'], ['Mặt Trời Than', 'Hít sâu rồi thổi ra một mặt trời lửa']], cd: [4, 5], line: 'Lùi lại, chỗ này sắp nóng lắm.' },
   { id: 'chop', name: 'Chớp', role: 'Kiếm sét, dịch chuyển', hp: 1010, run: 6.5, w: .97, dmg: 1.01, col: '#ffc928', beast: 'Ưng Sét',
     skills: [['Tam Ảnh', 'Ba phân thân chạy vây quanh đối thủ. Bấm lại: cả bốn cùng ném phi tiêu bùa nổ, trúng là cháy và chậm'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại: hiện trên trời, tay cầm cầu đỏ xoáy chưởng xuống'], ['Kim Lôi', 'Rực vàng 10 giây. Chiêu 1 thành Cầu Kiếm khổng lồ: nghiền 3 giây rồi nổ loá mắt. Chiêu 2 thành Thập Kiếm: lướt chém qua mười thanh kiếm']], cd: [8, 5.5], line: 'Kiếm tới đâu, tao tới đó.' },
-  { id: 'thach', name: 'Thạch', role: 'Hộ thần khổng lồ', hp: 1060, run: 5.4, w: 1.15, dmg: 0.876, col: '#2fe0a8', beast: 'Rùa Đá',
+  { id: 'thach', name: 'Thạch', role: 'Hộ thần khổng lồ', hp: 1060, run: 5.4, w: 1.15, dmg: 0.85, col: '#2fe0a8', beast: 'Rùa Đá',
     skills: [['Chưởng Thần', 'Bàn tay thần quét ngang một vùng rộng phía trước'], ['Vách Ngọc', 'Dựng lớp ngọc chặn 100 sát thương trong 4 giây, đẩy lùi người đứng gần'], ['Hộ Thần', 'Gọi thần giáp cao gấp ba, 9 giây: đại đao chém xa, chịu đòn tốt, không bị khựng']], cd: [5, 9], line: 'Sau lưng tao có thần đứng.' },
   { id: 'khanh', name: 'Khánh', role: 'Quyền sư khí xanh', hp: 1040, run: 6.2, w: 1.02, dmg: 1.09, col: '#3f8cff', beast: 'Rồng Xanh',
     skills: [['Lam Chưởng', 'Đẩy hai tay, phóng luồng khí xanh dài thẳng về phía đối thủ. Né ngang là thoát'], ['Bách Quyền', 'Lao vào đấm liên hoàn chín cú, cú cuối hất tung'], ['Bùng Khí', 'Tóc hoá xanh, cả người phát xanh 12 giây: đánh đau hơn, nhanh hơn, chịu đòn tốt hơn. Hai chiêu hồi ngay và mạnh hơn']], cd: [5, 5], line: 'Để tao thở một hơi đã.' },
+  { id: 'dieu', name: 'Diều', role: 'Gió và diều sáo', hp: 990, run: 6.5, w: .93, dmg: 1.03, col: '#6fe3c4', beast: 'Chim Lạc',
+    skills: [['Thả Diều', 'Phóng cánh diều cắt ngang. Diều bay ra rồi lượn về tay, trúng được cả hai lượt'], ['Cưỡi Gió', 'Bám diều vọt lên trời rồi quạt ba lưỡi gió xuống đối thủ'], ['Bão Sáo Diều', 'Lốc xoáy đầy diều sáo cuốn đối thủ lên cao rồi quật xuống đất']], cd: [4.2, 6.5], line: 'Nghe tiếng sáo chưa? Gió lên rồi.' },
+  { id: 'suong', name: 'Sương', role: 'Băng, hoa sen', hp: 975, run: 6.1, w: .92, dmg: 1, col: '#a5dcff', beast: 'Bướm Sương',
+    skills: [['Gai Sương', 'Hàng gai băng mọc dài dưới đất, trúng là chậm. Đang chậm mà trúng nữa thì đóng băng'], ['Trượt Băng', 'Lướt một đường băng xuyên qua đối thủ. Đường băng nằm lại 3 giây, ai đạp vào là chậm'], ['Sen Băng', 'Đoá sen băng khổng lồ khép lại quanh đối thủ rồi vỡ tung']], cd: [4.6, 5.5], line: 'Đứng yên đó, sắp đẹp rồi.' },
+  { id: 'tre', name: 'Tre', role: 'Sào dài, luỹ tre', hp: 1080, run: 6, w: 1.1, dmg: 1.09, col: '#9bd65a', beast: 'Gấu Trúc',
+    skills: [['Măng Mọc', 'Ba bụi tre nhọn mọc lên nối nhau trước mặt, hất tung người đứng trên'], ['Sào Nhảy', 'Chống sào bay qua đầu đối thủ rồi đập sào xuống đất'], ['Luỹ Tre', 'Luỹ tre vây kín đối thủ, tre đâm từ mọi phía rồi cả bụi lớn hất lên trời']], cd: [4.4, 6], line: 'Tre già thì măng mọc.' },
 ];
 // Biến thân của ba ninja: thời gian, sức đánh, phần sát thương phải chịu, tốc chạy, tốc độ hồi chiêu
 export const FORM = { chop: { t: 10, atk: 1.15, def: .8, run: 1.28, cd: 2, n: 'Hoá vàng', sk: ['Cầu Kiếm', 'Thập Kiếm'], sk2: ['Bùa Nổ', 'Cầu Đỏ'] }, khanh: { t: 12, atk: 1.3, def: .75, run: 1.22, cd: 1.6, n: 'Khí Xanh', sk: ['Đại Chưởng', 'Thiên Quyền'] }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
+export const FROZEN = 1.15; // Đóng băng: giây đứng yên
 // Linh thú: còn dưới 35% máu thì hoá được, mỗi hiệp một lần.
 // Cầu Kiếm: thời gian nghiền, bán kính nổ. Thập Kiếm: số kiếm, lúc bắt đầu lướt, thời gian mỗi chặng, bán kính vòng kiếm. Lam Chưởng: tầm và nửa bề rộng (thường, khi hoá xanh)
 export const SAW = { t: 3, r: 4.2 }, TEN = { n: 10, t0: .36, leg: .15, r: 3.7 }, BEAM = { l: [13, 17], r: [.5, .95] };
@@ -38,6 +45,9 @@ export const ACTS = {
   chop1: { d: .36, h: [.14] }, chop1b: { d: .42, h: [.16] }, chop2: { d: .3, h: [.1] }, chop2b: { d: 1.5, h: [.02] }, chop2c: { d: .46, h: [.01] }, chop3: { d: .5, h: [.1] }, chopA: { d: .72, h: [.44] }, chopB: { d: 2, h: [.14] },
   thach1: { d: .62, h: [.24] }, thach2: { d: .34, h: [.08] }, thach3: { d: .6, h: [.12] },
   khanh1: { d: 1, h: [.34, .43, .52, .61, .7] }, khanh2: { d: 1.12, h: [.13, .2, .27, .34, .41, .48, .55, .62, .82] }, khanh3: { d: .5, h: [.1] },
+  dieu1: { d: .44, h: [.16] }, dieu2: { d: 1.05, h: [.06, .44, .58, .72] }, dieu3: { d: 2.05, h: [.35, .55, .75, .95, 1.15, 1.35, 1.7] },
+  suong1: { d: .54, h: [.2] }, suong2: { d: .44, h: [.04, .09, .14, .19, .24, .29] }, suong3: { d: 2, h: [.45, .65, .8, .95, 1.1, 1.25, 1.65] },
+  tre1: { d: .66, h: [.18, .29, .4] }, tre2: { d: 1.5, h: [.1] }, tre2b: { d: .44, h: [.01] }, tre3: { d: 2, h: [.4, .65, .85, 1.05, 1.25, 1.65] },
   than1: { d: .6, h: [.3] }, than2: { d: .62, h: [.1, .22, .36] }, than3: { d: 1.95, h: [.6, .74, .88, 1.02, 1.16, 1.5] },
 };
 // ---------- Sân đấu ----------
@@ -54,7 +64,23 @@ const hide = [...both([[-10, 2.5, 2.2], [17, 15, 2.3], [4.5, 18.5, 2], [-24, 1.5
 // Quả chín trên cao: leo lên mà ăn. hp: hồi máu (phần máu tối đa), chi: thêm năng lượng. tx, tz: gốc cây hoặc cột để leo
 const fruit = [{ k: 'hp', x: -7.7, y: 4.6, z: 12.4, tx: -9, tz: 12 }, { k: 'chi', x: -18.6, y: 5, z: 6.3, tx: -19, tz: 5 }].flatMap(f => [f, { ...f, x: -f.x, z: -f.z, tx: -f.tx, tz: -f.tz }]).concat({ k: 'gold', x: 0, y: 4.8, z: 0, tx: 3.4, tz: 3.4 });
 export const FRUIT = { hp: { hp: .16, chi: 0, col: '#ff6a5a', n: 'Quả máu' }, chi: { hp: 0, chi: 40, col: '#5fc8ff', n: 'Quả lực' }, gold: { hp: .1, chi: 30, col: '#ffd24a', n: 'Quả vàng' }, first: 8, again: 20 };
-export const MAPS = [{ n: 'Hoàng hôn', at: 4.5 }, { n: 'Đêm trăng', at: 4.5 }, { n: 'Rừng cổ', at: 11, X: 28, Z: 24, time: 99, solid, hide, fruit }];
+// Phố đèn lồng: nhà mái bằng leo lên được, ván bắc qua ngõ, cột đèn hai tầng ở giữa quảng trường
+const house = (x, z, w, d, h, c) => ({ k: 'house', x, z, w, d, y: 0, h, c }), slab = (x, z, w, d, h) => ({ k: 'slab', x, z, w, d, y: h - .2, h, o: 1 }), pair = l => l.flatMap(f => [f, { ...f, x: -f.x, z: -f.z, tx: -f.tx, tz: -f.tz }]), bush = l => both(l.map(([x, z, r]) => ({ k: 'bush', x, z, r, y: -1, h: 1.5 })));
+const town = [{ k: 'base', x: 0, z: 0, r: 3.3, y: 0, h: .35 }, { k: 'col', x: 0, z: 0, r: .85, y: 0, h: 5.2 }, { k: 'disc', x: 0, z: 0, r: 2.6, y: 2.5, h: 2.7, o: 1 }, { k: 'disc', x: 0, z: 0, r: 2, y: 5, h: 5.2, o: 1 },
+  ...both([house(-9, 7, 3.2, 4, 3.6, 0), house(9.5, 8, 3, 3.4, 4.4, 1), house(-9, 16.5, 3.2, 3, 5.2, 2), house(10, 16.5, 3.4, 3, 3.4, 0), house(-17.5, 3.5, 2.5, 3.5, 4, 1), house(18, 12, 2.4, 5, 5, 2),
+    slab(14.05, 10, 1.75, .6, 4.5), slab(-13.6, 5.5, 1.6, .55, 3.8), slab(10, 12.45, .6, 1.3, 3.9), { k: 'cart', x: -3.8, z: 7.6, w: 1.15, d: .7, y: 0, h: 1.05 }, { k: 'cart', x: 4.3, z: 14.4, w: .7, d: 1.15, y: 0, h: 1.05 }, { k: 'crate', x: 4.9, z: 5, w: .6, d: .6, y: 0, h: 1.2 }, { k: 'crate', x: -4.6, z: 19.4, w: .6, d: .6, y: 0, h: 1.2 }, { k: 'jar', x: -14.2, z: 9.2, r: .6, y: 0, h: 1.3 }, { k: 'jar', x: 6, z: 19.6, r: .6, y: 0, h: 1.3 }])];
+const townHide = bush([[-14.2, 14, 2], [3.9, 9.6, 1.7], [20.4, 3.4, 1.8], [-3.7, 14.8, 1.8]]);
+const townFruit = [...pair([{ k: 'hp', x: -9, y: 3.6, z: 7, tx: -9, tz: 7 }, { k: 'chi', x: -9, y: 5.2, z: 17, tx: -9, tz: 16.5 }]), { k: 'gold', x: 0, y: 5.2, z: 1.2, tx: 0, tz: 0 }];
+// Đền tuyết: hồ băng trơn ở giữa, hai điện thờ có thềm cao, thông phủ tuyết có chòi
+const pine = (x, z, h) => [{ k: 'pine', x, z, r: .5, y: 0, h }, { k: 'deck', x, z, r: 2, y: h - .25, h, o: 1 }], post = (x, z, h, y = 0) => ({ k: 'post', x, z, r: .3, y, h });
+const snow = [{ k: 'pagoda', x: 0, z: 0, r: .95, y: 0, h: 3.2 },
+  ...both([{ k: 'terr', x: -12, z: 8, w: 5, d: 4, y: 0, h: 1.3 }, { k: 'step', x: -12, z: 8, w: 5.6, d: 2, y: 0, h: .65 }, { k: 'hall', x: -12, z: 8, w: 4.2, d: 3.2, y: 5, h: 5.2, o: 1 }, post(-8.4, 10.6, 5.2, 1.3), post(-15.6, 10.6, 5.2, 1.3), post(-8.4, 5.4, 5.2, 1.3), post(-15.6, 5.4, 5.2, 1.3), { k: 'altar', x: -13.6, z: 8, w: .7, d: 1.4, y: 1.3, h: 2.5 },
+    post(-2.8, 18.6, 4.6), post(2.8, 18.6, 4.6), { k: 'beam', x: 0, z: 18.6, w: 3.8, d: .5, y: 4.3, h: 4.6, o: 1 }, ...pine(9, 14.5, 5), ...pine(-20, 16, 5.4), ...pine(18.5, 4, 4.6), ...pine(20.5, 18, 5.6),
+    wall(13.5, 19.5, 3, .5, 2.8), wall(8.5, 4.2, .5, 2, 2.3), wall(-9.5, 18, 2.6, .5, 2.5), rock(4.6, 8.4, 1.3, 1.5), rock(-5.2, 15.6, 1.2, 1.6), rock(13.4, 8.8, 1.4, 1.4), rock(-20.6, 3, 1.7, 2.4)])];
+const snowHide = [...bush([[-4.8, 12.6, 1.8], [16.6, 12.6, 2.1], [5.2, 20.2, 1.9], [-20.6, 9.4, 1.9]]), ...snow.filter(s => s.k === 'deck').map(s => ({ k: 'leaf', x: s.x, z: s.z, r: 2.1, y: s.h - .3, h: s.h + 2.5 }))];
+const snowFruit = [...pair([{ k: 'hp', x: -12, y: 5.2, z: 8, tx: -8.4, tz: 10.6 }, { k: 'chi', x: 10.3, y: 5, z: 14.5, tx: 9, tz: 14.5 }]), { k: 'gold', x: 0, y: 3.2, z: 0, tx: 0, tz: 0 }];
+// up: chỗ leo trong bài tập; ice: bán kính hồ băng trơn ở giữa sân
+export const MAPS = [{ n: 'Hoàng hôn', at: 4.5 }, { n: 'Đêm trăng', at: 4.5 }, { n: 'Rừng cổ', at: 11, X: 28, Z: 24, time: 99, solid, hide, fruit, up: ['Leo lên chòi trên cây', 'Cứ đẩy cần thẳng vào thân cây'] }, { n: 'Phố đèn', at: 11, X: 23, Z: 21.5, time: 99, solid: town, hide: townHide, fruit: townFruit, up: ['Leo lên mái nhà', 'Cứ đẩy cần thẳng vào tường nhà'] }, { n: 'Đền tuyết', at: 11, X: 25, Z: 22, time: 99, solid: snow, hide: snowHide, fruit: snowFruit, ice: 6.2, up: ['Leo lên cây thông hoặc mái điện', 'Cứ đẩy cần thẳng vào thân cây hoặc cột'] }];
 
 // ---------- Trang bị: tất cả miễn phí, khác nhau ở thuộc tính và nội tại ----------
 // atk: công %, def: thủ %, hp: máu, spd: tốc chạy %, crit: chí mạng %, cdr: hồi chiêu %, vamp: hút máu %, chi: nội lực %, reach: tầm đánh (m)
