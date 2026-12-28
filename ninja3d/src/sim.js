@@ -9,7 +9,7 @@ export class Sim {
   }
   next() {
     this.round++; this.left = this.map.time || ROUND; this.phase = 'intro'; this.pt = 2.2; this.shots = []; this.zones = []; this.minis = []; this.stop = 0; this.cine = null;
-    this.p.forEach((p, i) => Object.assign(p, { x: 0, z: i ? -this.map.at : this.map.at, y: 0, gy: 0, cl: 0, cx: 0, cz: 0, stam: CLIMB, hid: 0, show: 0, bsh: 0, form: 0, spT: 0, blade: null, vx: 0, vy: 0, vz: 0, fx: 0, fz: i ? 1 : -1, hp: p.max, act: null, stun: 0, down: 0, inv: 0, guard: false, gT: 0, gp: 100, gw: 0, cd1: 0, cd2: 0, slow: 0, combo: 0, comboDmg: 0, air: 0, hurtN: 0, seen: { ...p.in.n }, buf: null, bufT: 0, dashes: 2, dr: 0, jumps: 0, mirror: null, tag: 0, block: 0, airA: 0, burn: 0, beast: 0, used: 0, ptc: 0, run: 0, god: 0, saved: 0, kimU: 0, ironU: 0, sp: 0, wT: 0, dzT: 0, stT: 0, nx: 0, hn: 0, calm: 0, dm: p.pas.dash3 ? 3 : 2 })); for (const p of this.p) { p.dashes = p.dm; if (p.pas.store) p.meter = Math.max(p.meter, PAS.meter); }
+    this.p.forEach((p, i) => Object.assign(p, { x: 0, z: i ? -this.map.at : this.map.at, y: 0, gy: 0, cl: 0, cx: 0, cz: 0, stam: CLIMB, psh: 0, lip: 0, hid: 0, show: 0, bsh: 0, form: 0, spT: 0, blade: null, vx: 0, vy: 0, vz: 0, fx: 0, fz: i ? 1 : -1, hp: p.max, act: null, stun: 0, down: 0, inv: 0, guard: false, gT: 0, gp: 100, gw: 0, cd1: 0, cd2: 0, slow: 0, combo: 0, comboDmg: 0, air: 0, hurtN: 0, seen: { ...p.in.n }, buf: null, bufT: 0, dashes: 2, dr: 0, jumps: 0, mirror: null, tag: 0, block: 0, airA: 0, burn: 0, beast: 0, used: 0, ptc: 0, run: 0, god: 0, saved: 0, kimU: 0, ironU: 0, sp: 0, wT: 0, dzT: 0, stT: 0, nx: 0, hn: 0, calm: 0, dm: p.pas.dash3 ? 3 : 2 })); for (const p of this.p) { p.dashes = p.dm; if (p.pas.store) p.meter = Math.max(p.meter, PAS.meter); }
     this.emit('round', { n: this.round });
   }
   emit(k, o = {}) { this.ev.push({ k, ...o }); }
@@ -31,7 +31,7 @@ export class Sim {
     let hit = null; const M = this.map; if (!M.X) { const r = sq(p.x * p.x + p.z * p.z); if (r > R) { hit = [-p.x / r, -p.z / r, 0]; p.x *= R / r; p.z *= R / r; } return hit; }
     for (let n = 0; n < 2; n++) for (const s of this.so) {
       if (s.o || p.y >= s.h - .4 || p.y + 1.6 <= s.y || !this.over(s, p.x, p.z, .35)) continue; const a = p.x - s.x, b = p.z - s.z;
-      if (s.r) { const d = sq(a * a + b * b) || 1, m = s.r + .35, nx = d === 1 && !a && !b ? 1 : a / d, nz = b / d; p.x = s.x + nx * m; p.z = s.z + nz * m; hit = [nx, nz, 1]; }
+      if (s.r) { const d = sq(a * a + b * b) || 1, m = s.r + .35, nx = d === 1 && !a && !b ? 1 : a / d, nz = b / d; p.x = s.x + nx * m; p.z = s.z + nz * m; hit = [nx, nz, 1, 1]; }
       else { const ex = s.w + .35 - (a < 0 ? -a : a), ez = s.d + .35 - (b < 0 ? -b : b); if (ex < ez) { const k = a < 0 ? -1 : 1; p.x += k * ex; hit = [k, 0, 1]; } else { const k = b < 0 ? -1 : 1; p.z += k * ez; hit = [0, k, 1]; } }
     }
     if (p.x > M.X) { p.x = M.X; hit = [-1, 0, 0]; } else if (p.x < -M.X) { p.x = -M.X; hit = [1, 0, 0]; } if (p.z > M.Z) { p.z = M.Z; hit = [0, -1, 0]; } else if (p.z < -M.Z) { p.z = -M.Z; hit = [0, 1, 0]; } return hit;
@@ -175,6 +175,8 @@ export class Sim {
       if (p.cd2 > 0 || !can || !ground) return false; p.cd2 = p.ch.cd[1] * cd; this.start(p, c + '2'); return true;
     }
     if (k === 'dash') { if (!can || p.dashes < 1) return false; const l = sq(p.in.x * p.in.x + p.in.z * p.in.z); if (l > .3) { p.fx = p.in.x / l; p.fz = p.in.z / l; } else this.look(p); p.dashes--; if (p.dr <= 0) p.dr = p.pas.light ? .93 : 1.4; this.start(p, 'dash', false); p.inv = .2; return true; }
+    if (k === 'jump' && p.lip > 0 && !ground) return true; // vừa trèo tới mép thì đáp xuống đã, khỏi bay lố
+    if (k === 'jump' && p.cl > 0 && p.in.x * p.cx + p.in.z * p.cz < -.2) { if (p.stam <= .25) return false; p.stam -= .12; p.y += .22; this.emit('jump', { p: p.i, x: p.x, y: p.y, z: p.z, n: 1 }); return true; } // còn đẩy cần vào thì nhún leo tiếp, không bật ra
     if (k === 'jump' && p.cl > 0) { p.cl = 0; p.stam -= .3; p.vx = p.cx * 6.5; p.vz = p.cz * 6.5; p.vy = 8.4; p.fx = p.cx; p.fz = p.cz; p.jumps = 1; this.emit('jump', { p: p.i, x: p.x, y: p.y, z: p.z, n: 1 }); return true; }
     if (k === 'jump') { if (!can || (A && !A.hit) || p.jumps >= (p.pas.wind ? 3 : 2)) return false; if (!ground && p.jumps < 1) p.jumps = 1; p.jumps++; p.vy = 8.9; p.y = Math.max(p.y, p.gy + .01); p.act = null; this.emit('jump', { p: p.i, x: p.x, y: p.y, z: p.z, n: p.jumps }); return true; }
     if (k === 'atk') {
@@ -245,7 +247,10 @@ export class Sim {
     let g = G; if (p.stun > 0 && p.vy < 0) g = 17; if (p.act?.id === 'dash') g = 0; if (/^j/.test(p.act?.id || '')) g = 12;
     if (p.act?.id === 'chop1' && A1(p.act)) g = 0; if (p.act?.id === 'chop2b' && p.act.t < .16) { g = 0; p.vy = 0; }
     const py = p.y; p.vy -= g * dt; p.x += p.vx * dt; p.z += p.vz * dt; p.y += p.vy * dt; const v = p.vx * p.vx + p.vz * p.vz, w = this.keep(p);
+    if (p.lip > 0) p.lip = p.lip > dt ? p.lip - dt : 0; if (p.cl > 0 && !w && p.vy > 0) { p.vy = p.vy < 3.2 ? p.vy : 3.2; p.lip = .4; p.cl = 0; }
     // Leo: đang ở trên không mà đẩy cần vào tường, cây, đá thì chạy thẳng lên
+    // Đứng đất mà cứ đẩy cần vào thì sau 0,2 giây tự bám lên, khỏi cần bấm nhảy (trừ lúc đang giáp lá cà)
+    { const to = w && w[2] && fight && ground && !p.act && !p.guard && p.stun <= 0 && p.down <= 0 && I.x * w[0] + I.z * w[1] < (w[3] ? -.3 : -.55); if (to) { const c = p.vx * w[1] - p.vz * w[0]; p.x -= c * w[1] * dt; p.z += c * w[0] * dt; } /* không trượt vòng quanh thân cây */ p.psh = to && !(this.sees(p) && this.to(p, q)[2] < 2.6) ? p.psh + dt : 0; if (p.psh > .2) { p.psh = 0; p.y = Math.max(p.y, p.gy + .1); } }
     if (w && w[2] && fight && !p.act && p.stun <= 0 && p.down <= 0 && p.y > p.gy + .05 && p.stam > 0 && I.x * w[0] + I.z * w[1] < -.3) { p.cl = .09; p.cx = w[0]; p.cz = w[1]; p.vy = 5.8; p.stam -= dt; p.jumps = 1; p.fx = -w[0]; p.fz = -w[1]; p.vx = -w[0] * 2.2; p.vz = -w[1] * 2.2; }
     if (w && p.stun > .3 && v > 20 && p.hp > 0) { p.vx *= -.25; p.vz *= -.25; this.stop = .08; this.emit('wall', { p: p.i, x: p.x, y: p.y + 1, z: p.z }); }
     const g0 = p.gy; p.gy = this.so.length ? this.floor(p.x, p.z, Math.max(py, p.y) - (p.vy > 0 ? .4 : 0)) : 0;
