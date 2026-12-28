@@ -27,45 +27,50 @@ export const ACTS = {
   kha1: { d: .4, h: [.15] }, kha2: { d: .4, h: [.1] }, kha3: { d: 1.75, h: [.2, .33, .46, .59, .72, .85, 1.3] },
   than1: { d: .6, h: [.3] }, than2: { d: .62, h: [.1, .22, .36] }, than3: { d: 1.95, h: [.6, .74, .88, 1.02, 1.16, 1.5] },
 };
-// ---------- Trang bị ----------
+// ---------- Trang bị: tất cả miễn phí, khác nhau ở thuộc tính và nội tại ----------
 // atk: công %, def: thủ %, hp: máu, spd: tốc chạy %, crit: chí mạng %, cdr: hồi chiêu %, vamp: hút máu %, chi: nội lực %, reach: tầm đánh (m)
 export const STAT = { atk: ['Công', '%'], def: ['Thủ', '%'], hp: ['Máu', ''], spd: ['Tốc chạy', '%'], crit: ['Chí mạng', '%'], cdr: ['Hồi chiêu', '%'], vamp: ['Hút máu', '%'], chi: ['Nội lực', '%'], reach: ['Tầm đánh', 'm'] };
 export const SLOTS = [['w', 'Vũ khí'], ['a', 'Áo giáp'], ['b', 'Giày'], ['c', 'Bùa']];
-export const TIER = [['Thường', '#b9c0c7'], ['Hiếm', '#58a6ff'], ['Sử thi', '#c07bff'], ['Huyền thoại', '#ffb43a']];
+// Con số của nội tại, dùng chung cho luật và lời mô tả
+export const PAS = { god: 2.5, kim: 1.5, iron: 170, ward: 19, daze: 8, bolt: 34, combo: .8, luck: 8, refl: 18, regen: 15, stun: 1, steady: 12, shadow: .8, meter: 60, dash: 46, flow: .7, fang: 3 }, vn = v => String(v).replace('.', ',');
+// p: [mã, tên nội tại, mô tả]
 export const ITEMS = {
   w: [
-    { n: 'Tay không', t: 0, price: 0, k: 'fist', s: {}, d: 'Không cầm gì, đánh bằng nắm đấm.' },
-    { n: 'Kiếm gỗ', t: 0, price: 200, k: 'wood', s: { atk: 4, reach: .15 }, d: 'Kiếm tập trong võ đường.' },
-    { n: 'Song dao găm', t: 1, price: 600, k: 'dagger', s: { atk: 5, crit: 10 }, d: 'Hai lưỡi ngắn, hay trúng chỗ hiểm.' },
-    { n: 'Kiếm thép', t: 1, price: 800, k: 'katana', s: { atk: 9, reach: .25 }, d: 'Lưỡi thép dài, chém rộng.' },
-    { n: 'Búa sắt', t: 2, price: 1400, k: 'hammer', s: { atk: 16, spd: -5 }, d: 'Nặng tay, bước chậm hơn một chút.' },
-    { n: 'Kiếm Lửa Đêm', t: 3, price: 3000, k: 'fire', glow: '#ff5a1f', s: { atk: 14, crit: 8, vamp: 4, reach: .25 }, d: 'Lưỡi kiếm lúc nào cũng âm ỉ cháy.' },
+    { n: 'Tay không', k: 'fist', col: '#e6c9a8', s: { spd: 6, atk: 6 }, p: ['combo', 'Liên Hoàn Quyền', `Cứ đòn thứ 5 liên tiếp gây thêm ${PAS.combo * 100}% sát thương.`] },
+    { n: 'Kiếm gỗ', k: 'wood', col: '#b98b5a', s: { atk: 6, cdr: 12, reach: .2 }, p: ['flow', 'Tâm Tịnh', `Mỗi đòn đánh thường trúng rút ngắn hồi chiêu ${vn(PAS.flow)} giây.`] },
+    { n: 'Song dao găm', k: 'dagger', col: '#a9b8c9', s: { crit: 14, atk: 2 }, p: ['sip', 'Khát Máu', 'Đòn chí mạng hồi máu bằng 45% sát thương gây ra.'] },
+    { n: 'Kiếm thép', k: 'katana', col: '#dfe8f2', s: { atk: 4, reach: .25 }, p: ['pierce', 'Xuyên Giáp', 'Bỏ qua chỉ số Thủ, chém vào người đang đỡ vẫn gây 35% sát thương.'] },
+    { n: 'Búa sắt', k: 'hammer', col: '#8d8f98', s: { atk: 6, spd: -4 }, p: ['daze', 'Chấn Động', `Mỗi ${PAS.daze} giây, một cú trúng làm đối thủ choáng ${vn(PAS.stun)} giây.`] },
+    { n: 'Kiếm Lửa Đêm', k: 'fire', glow: '#ff5a1f', col: '#ff7a3a', s: { reach: .15 }, p: ['burn', 'Âm Ỉ', 'Chém trúng thì đối thủ cháy, mất máu dần 1,6 giây.'] },
+    { n: 'Kiếm Băng', k: 'fire', glow: '#5fd0ff', col: '#7fdcff', s: { atk: 8, reach: .25 }, p: ['ice', 'Giá Buốt', 'Chém trúng thì đối thủ chạy chậm gần một nửa trong 1,4 giây.'] },
+    { n: 'Kiếm Sét', k: 'fire', glow: '#ffd23a', col: '#ffe06a', s: { crit: 3, reach: .25 }, p: ['bolt', 'Thiên Lôi', `Cứ 4 đòn trúng thì sét đánh thêm ${PAS.bolt} sát thương.`] },
   ],
   a: [
-    { n: 'Áo vải', t: 0, price: 0, v: 0, s: {}, d: 'Bộ đồ mặc sẵn của mỗi ninja.' },
-    { n: 'Áo lót dày', t: 0, price: 250, v: 1, s: { hp: 60 }, d: 'Thêm một lớp vải bông.' },
-    { n: 'Giáp da', t: 1, price: 700, v: 2, s: { def: 7, hp: 50 }, d: 'Da thuộc, nhẹ và dẻo.' },
-    { n: 'Giáp sắt', t: 2, price: 1500, v: 3, s: { def: 14, hp: 60, spd: -3 }, d: 'Tấm sắt ghép, đỡ được nhiều đòn.' },
-    { n: 'Giáp Vảy Rồng', t: 3, price: 3200, v: 4, s: { def: 15, hp: 140 }, d: 'Vảy vàng óng, chưa ai chém thủng.' },
+    { n: 'Áo vải', v: 0, col: '#cfc0a5', s: { atk: 15, spd: 8, cdr: 12, def: 5 }, p: ['light', 'Nhẹ Mình', 'Lướt hồi lại nhanh gấp rưỡi.'] },
+    { n: 'Áo bông', v: 1, col: '#d9b48a', s: { hp: 130 }, p: ['regen', 'Dưỡng Thương', `3 giây không trúng đòn thì hồi ${PAS.regen} máu mỗi giây.`] },
+    { n: 'Giáp Gai Da', v: 2, col: '#a5643c', s: { def: 7, hp: 40 }, p: ['refl', 'Gai Nhọn', `Phản lại ${PAS.refl}% sát thương phải chịu.`] },
+    { n: 'Giáp sắt', v: 3, col: '#c9d2dc', s: { def: 7, spd: -3 }, p: ['iron', 'Tường Sắt', `Còn dưới 40% máu thì hiện khiên chặn ${PAS.iron} sát thương, mỗi hiệp một lần.`] },
+    { n: 'Giáp Vảy Rồng', v: 4, col: '#ffcf4a', s: { hp: -160, spd: -5 }, p: ['undying', 'Bất Tử', `Trúng đòn chí tử vẫn còn 1 máu và bất tử ${vn(PAS.god)} giây, mỗi hiệp một lần.`] },
   ],
   b: [
-    { n: 'Giày cỏ', t: 0, price: 0, v: 0, s: {}, d: 'Đi êm, mòn nhanh.' },
-    { n: 'Giày vải', t: 0, price: 200, v: 1, s: { spd: 4 }, d: 'Nhẹ chân hơn một chút.' },
-    { n: 'Ủng da', t: 1, price: 600, v: 2, s: { spd: 7, hp: 30 }, d: 'Ôm chân, chạy chắc.' },
-    { n: 'Ủng sắt', t: 2, price: 1200, v: 3, s: { spd: 4, def: 7, hp: 40 }, d: 'Có tấm che ống chân và bao tay.' },
-    { n: 'Ủng Gió', t: 3, price: 2600, v: 4, s: { spd: 13, cdr: 6 }, d: 'Bước một bước, gió đẩy thêm một bước.' },
+    { n: 'Giày cỏ', v: 0, col: '#c9b26a', s: { spd: 4, atk: 3 }, p: ['dash3', 'Ba Bước', 'Tích được 3 lần Lướt thay vì 2.'] },
+    { n: 'Giày Bóng Đêm', v: 1, col: '#8f7cc9', s: { spd: 5, crit: 3 }, p: ['shadow', 'Bóng Mờ', `Lướt né trúng một đòn thì cú đánh kế tiếp mạnh thêm ${PAS.shadow * 100}%.`] },
+    { n: 'Ủng da', v: 2, col: '#a5643c', s: { hp: 25 }, p: ['ram', 'Húc Vai', `Lướt xuyên qua đối thủ gây ${PAS.dash} sát thương.`] },
+    { n: 'Ủng sắt', v: 3, col: '#c9d2dc', s: { def: 2, spd: -2 }, p: ['steady', 'Vững Như Đá', `Mỗi ${PAS.steady} giây, một đòn hất tung không hất được bạn.`] },
+    { n: 'Ủng Gió', v: 4, col: '#8ff0d0', s: { spd: 12, atk: 3 }, p: ['wind', 'Đạp Gió', 'Nhảy được 3 lần và không bao giờ bị làm chậm.'] },
   ],
   c: [
-    { n: 'Chưa đeo', t: 0, price: 0, s: {}, d: 'Chỗ đeo bùa còn trống.' },
-    { n: 'Bùa May', t: 0, price: 250, col: '#8fe388', s: { crit: 5 }, d: 'Mẹ xin ở chùa.' },
-    { n: 'Ngọc Nội Lực', t: 1, price: 700, col: '#58a6ff', s: { chi: 18 }, d: 'Tích nội lực nhanh hơn.' },
-    { n: 'Nanh Máu', t: 2, price: 1500, col: '#ff4d5e', s: { vamp: 7, atk: 3 }, d: 'Đánh trúng thì hồi lại chút máu.' },
-    { n: 'Mắt Bão', t: 3, price: 2800, col: '#c9a2ff', s: { cdr: 14, chi: 12, crit: 5 }, d: 'Chiêu hồi nhanh như gió xoáy.' },
+    { n: 'Bùa May', col: '#8fe388', s: { crit: 3 }, p: ['luck', 'Số Hên', `${PAS.luck}% cơ hội né hẳn một đòn, trừ tuyệt chiêu.`] },
+    { n: 'Ngọc Nội Lực', col: '#58a6ff', s: { chi: 25, atk: 5 }, p: ['store', 'Tích Khí', `Vào hiệp đã có sẵn ${PAS.meter}% nội lực.`] },
+    { n: 'Nanh Máu', col: '#ff4d5e', s: { vamp: 8, atk: 4 }, p: ['fang', 'Đường Cùng', 'Còn dưới 35% máu thì hút máu gấp ba.'] },
+    { n: 'Mắt Bão', col: '#c9a2ff', s: { cdr: 20, chi: 15, atk: 6 }, p: ['reset', 'Tâm Bão', 'Tung tuyệt chiêu xong thì mọi chiêu hồi lại ngay.'] },
+    { n: 'Kim Thân', col: '#ffcf4a', s: {}, p: ['kim', 'Kim Thân', `Lần đầu tụt dưới nửa máu thì bất tử ${vn(PAS.kim)} giây, mỗi hiệp một lần.`] },
+    { n: 'Hộ Mệnh', col: '#9fe8ff', s: {}, p: ['ward', 'Khiên Sáng', `Mỗi ${PAS.ward} giây có một lớp khiên chặn trọn một đòn, trừ tuyệt chiêu.`] },
   ],
 };
-export const MAXUP = 5, upCost = (it, l) => Math.round((it.price * .25 + 60) * (l + 1) / 10) * 10;
-// Bộ đồ gửi qua mạng: [[món, cấp nâng] × 4]. Dữ liệu lạ thì trả về đồ mặc định.
-export const clean = g => SLOTS.map(([k], i) => { const e = Array.isArray(g) ? g[i] : null, n = Array.isArray(e) && Number.isInteger(e[0]) && ITEMS[k][e[0]] ? e[0] : 0, l = Array.isArray(e) && Number.isInteger(e[1]) ? Math.max(0, Math.min(MAXUP, e[1])) : 0; return [n, n ? l : 0]; });
-export const itemStat = (it, l) => Object.fromEntries(Object.entries(it.s).map(([k, v]) => [k, v < 0 || k === 'reach' ? v : Math.round(v * (10 + l * 1.2)) / 10]));
-export const total = g => { const o = Object.fromEntries(Object.keys(STAT).map(k => [k, 0])); clean(g).forEach(([n, l], i) => { const s = itemStat(ITEMS[SLOTS[i][0]][n], l); for (const k in s) o[k] += s[k]; }); return o; };
-export const looks = g => { const [w, a, b, c] = clean(g).map(([n], i) => ITEMS[SLOTS[i][0]][n]); return { w: w.k, glow: w.glow, armor: a.v, boots: b.v, charm: c.col }; };
+// Bộ đồ gửi qua mạng: 4 số thứ tự. Dữ liệu lạ thì lấy món đầu.
+export const clean = g => SLOTS.map(([k], i) => (Array.isArray(g) && Number.isInteger(g[i]) && ITEMS[k][g[i]] ? g[i] : 0));
+const list = g => clean(g).map((n, i) => ITEMS[SLOTS[i][0]][n]);
+export const total = g => { const o = Object.fromEntries(Object.keys(STAT).map(k => [k, 0])); if (g) for (const it of list(g)) for (const k in it.s) o[k] += it.s[k]; return o; };
+export const passives = g => Object.fromEntries((g ? list(g) : []).map(it => [it.p[0], 1]));
+export const looks = g => { if (!g) return { w: 'fist', armor: 0, boots: 0 }; const [w, a, b, c] = list(g); return { w: w.k, glow: w.glow, armor: a.v, boots: b.v, charm: c.col }; };

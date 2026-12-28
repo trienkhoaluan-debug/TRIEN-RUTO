@@ -46,6 +46,6 @@ export class Roll {
       if (Number.isInteger(d.a)) this.ack = Math.min(this.f + D - 1, Math.max(this.ack, d.a)); if (d.f > this.rf) { this.rf = d.f; this.radv = +d.v || 0; }
       if (this.me === 1 && Array.isArray(d.c) && this.sums.has(d.c[0]) && this.sums.get(d.c[0]) !== d.c[1] && this.n > (this.asked || 0)) { this.desync++; this.asked = this.n + 60; this.send({ k: 'need', m: this.m, c: d.c[0] }); }
     } else if (d.k === 'need' && this.me === 0 && this.snaps.has(d.c) && d.c <= this.last) this.send({ k: 'st', m: this.m, c: d.c, s: this.snaps.get(d.c) });
-    else if (d.k === 'st' && this.me === 1 && this.snaps.has(d.c) && typeof d.s === 'string' && d.s.length < 30000) { try { if (JSON.parse(d.s).p.length !== 2) return; } catch { return; } this.snaps.set(d.c, d.s); this.sums.clear(); this.rb = Math.min(this.rb, d.c); }
+    else if (d.k === 'st' && this.me === 1 && this.snaps.has(d.c) && typeof d.s === 'string' && d.s.length < 40000) { try { if (JSON.parse(d.s).p.length !== 2) return; } catch { return; } this.snaps.set(d.c, d.s); this.sums.clear(); this.rb = Math.min(this.rb, d.c); }
   }
 }

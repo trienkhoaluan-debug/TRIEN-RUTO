@@ -1,6 +1,6 @@
 // node --test ninja3d/test/   (thêm --test-concurrency để chạy song song)
 import test from 'node:test'; import assert from 'node:assert/strict'; import { Sim, Bot, input } from '../src/sim.js'; import { Roll, pack } from '../src/roll.js'; import { STEP } from '../src/data.js';
-const rng = s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; }, G = [[[3, 2], [2, 1], [4, 0], [4, 5]], [[5, 5], [4, 3], [1, 0], [3, 1]]], mk = (a, b) => new Sim({ c: a, g: G[0] }, { c: b, g: G[1] }, 77);
+const rng = s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; }, G = [[7, 4, 1, 5], [1, 3, 3, 0]], mk = (a, b) => new Sim({ c: a, g: G[0] }, { c: b, g: G[1] }, 77);
 function play(lat, jit, loss, seed, frames = 4200, poke, D = 2, a = 4, b = 5) {
   const r = rng(seed), q = [[], []], S = [mk(a, b), mk(a, b)]; let now = 0, stall = 0; const R = S.map((s, i) => new Roll(s, i, 1, d => { if (r() >= loss) q[1 - i].push([now + lat + r() * jit, JSON.stringify(d)]); }, D)), B = S.map(() => new Bot(2, r)), ko = [0, 0];
   const pull = k => { q[k] = q[k].filter(([t, d]) => { if (t <= now) R[k].recv(JSON.parse(d)); return t > now; }); };

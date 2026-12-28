@@ -7,9 +7,9 @@
 **Tải cho Android:** https://raw.githubusercontent.com/trienkhoaluan-debug/TRIEN-RUTO/main/dist/NinjaVongAm3D.apk
 
 ![Đánh nhau, nhìn từ sau lưng](docs/img/ninja3d-hit.jpg)
-![Tiệm trang bị](docs/img/ninja3d-shop.jpg)
+![Trang bị](docs/img/ninja3d-shop.jpg)
 
-Camera sau lưng, chạy tự do bốn hướng, 6 ninja gốc, 2 sân (hoàng hôn, đêm trăng). Mua vũ khí, áo giáp, giày, bùa bằng xu kiếm được trong trận; mỗi món nâng tới +5. Không có mua bằng tiền thật. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng như nhau*.
+Camera sau lưng, chạy tự do bốn hướng, 6 ninja gốc, 2 sân (hoàng hôn, đêm trăng). Màn hình luôn ngang. 24 món trang bị (vũ khí, áo giáp, giày, bùa) đều miễn phí, mỗi món có thuộc tính và một nội tại riêng, ví dụ Bất Tử 2,5 giây, sét đánh, phản đòn, khiên. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng*.
 
 Điều khiển: nửa trái để di chuyển, kéo nửa phải để xoay camera, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
 
