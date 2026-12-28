@@ -23,13 +23,15 @@ Trên chòi cây và mái chòi giữa rừng có quả: đỏ hồi máu, xanh 
 
 Điều khiển: nửa trái để di chuyển, kéo nửa phải để xoay camera trọn vòng, lên và xuống (chạm hai lần để về giữa; đang giữ *Đánh* hoặc *Đỡ* thì trượt hẳn ngón cũng xoay được). Buông tay thì camera tự êm êm quay về phía đối thủ, giữ *Đánh* để tự ra hết chuỗi đòn, nút sáng là chiêu dùng được, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
 
+**Thế Thân:** đang bị đánh mà nút *Lướt* sáng vàng thì bấm ngay: để lại khúc gỗ, hiện ra sau lưng đối thủ (14 giây hồi). **Bí thuật:** ô trang bị thứ năm, chọn một trong chín phép có nút bấm riêng (Dịch Ảnh, Thiên Thạch, Gọi Linh Thú, Móc Câu, Bùa Chôn, Khói Mù, Hồi Xuân, Cuồng Khí, Ngưng Đọng). **Vượt Tháp:** leo từng tầng đánh với máy, thắng thì chọn một trong ba ấn để mạnh lên, mỗi bốn tầng có trùm, qua tầng 12 vẫn leo tiếp được để phá kỷ lục.
+
 Ở menu có *Hình: nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn nhẹ) và *Camera: chậm / vừa / nhanh / rất nhanh*. Hai người solo phải cùng một phiên bản game.
 
-Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/relay.js` (mạng), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/gild.js` (dạng vàng, khí xanh, Cầu Kiếm, luồng chưởng), `src/spirit.js` (Hộ Thần, cầu đỏ, bùa nổ), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ).
+Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/relay.js` (mạng), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/gild.js` (dạng vàng, khí xanh, Cầu Kiếm, luồng chưởng), `src/spirit.js` (Hộ Thần, cầu đỏ, bùa nổ), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ), `src/tower.js` (Vượt Tháp), `src/arts.js` (hình của Bí thuật).
 
 ```bash
 npm install
-node --test ninja3d/test/roll.test.mjs ninja3d/test/rules.test.mjs
+node --test ninja3d/test/roll.test.mjs ninja3d/test/rules.test.mjs ninja3d/test/tower.test.mjs
 node ninja3d/build.mjs             # tạo docs/ninja3d/
 bash ninja3d/android/build.sh      # tạo dist/NinjaVongAm3D.apk
 ```

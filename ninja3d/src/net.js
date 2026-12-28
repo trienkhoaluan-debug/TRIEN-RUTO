@@ -1,6 +1,6 @@
 // Chơi mạng 2 người. Hai đường chạy song song: nối trực tiếp (WebRTC, nhanh, có mic) và đường vòng (relay.js) khi mạng chặn nối trực tiếp.
 import { Peer } from 'peerjs'; import { Mqtt, BROKERS } from './relay.js';
-const PRE = 'ninjava3d-v9-', ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', Q = new URLSearchParams(location.search), rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ABC[b % ABC.length]).join('');
+const PRE = 'ninjava3d-v10-', ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', Q = new URLSearchParams(location.search), rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ABC[b % ABC.length]).join('');
 const opts = () => { const q = Q.get('peer'); if (!q) return { debug: 0 }; const [host, port] = q.split(':'); return { host, port: +port || 443, path: '/', secure: !port || port === '443', debug: 0 }; }; // ?peer= và ?mq= dùng khi kiểm thử
 const now = () => performance.now();
 
@@ -21,7 +21,7 @@ export class Net {
     c.on('data', d => { if (d && typeof d === 'object' && !this.dead) { this.dseen.set(u, now()); this.take(u, d, null); } });
     const bye = () => { if (this.conns.get(u) === c) { this.conns.delete(u); this.on.path?.(); } }; c.on('close', bye); c.on('error', bye); c.on('iceStateChanged', s => { if (s === 'failed' || s === 'closed') bye(); });
   }
-  relay() { const l = Q.get('mq') ? [Q.get('mq')] : BROKERS; this.mq = l.map(url => new Mqtt(url, `nva11/${this.code}/${this.isHost ? 'h' : this.uid}`, { msg: (m, q) => { if (this.dead || !m.d || typeof m.d !== 'object') return; const u = this.isHost ? String(m.u).slice(0, 20) : 'host'; if (typeof m.p === 'string') this.pids.set(u, m.p); this.take(u, m.d, q); } })); }
+  relay() { const l = Q.get('mq') ? [Q.get('mq')] : BROKERS; this.mq = l.map(url => new Mqtt(url, `nva12/${this.code}/${this.isHost ? 'h' : this.uid}`, { msg: (m, q) => { if (this.dead || !m.d || typeof m.d !== 'object') return; const u = this.isHost ? String(m.u).slice(0, 20) : 'host'; if (typeof m.p === 'string') this.pids.set(u, m.p); this.take(u, m.d, q); } })); }
   async host() {
     this.isHost = true; for (let i = 0; i < 4; i++) { this.code = rnd(5); try { await this.open(PRE + this.code); break; } catch (e) { this.peer?.destroy(); this.peer = null; if (e.type !== 'unavailable-id') break; } }
     if (this.dead) return; this.relay(); if (!this.peer && !await this.wait(() => this.mq.some(q => q.up), 10000)) throw new Error('Không nối được mạng. Kiểm tra 4G hoặc Wi-Fi rồi thử lại.'); this.run(); return this.code;
@@ -52,7 +52,7 @@ export class Net {
     if (d.k === '_m') { this.tries = 1; if (!this.conns.get('host')?.open) this.direct(); return; }
     this.seen.set(u, now()); if (q && this.isHost) this.via.set(u, { q, r: 0 }); this.on.data(u, d);
   }
-  pub(q, u, d) { q.pub(`nva11/${this.code}/${u === 'host' ? 'h' : u}`, { u: this.uid, p: this.id, d }); }
+  pub(q, u, d) { q.pub(`nva12/${this.code}/${u === 'host' ? 'h' : u}`, { u: this.uid, p: this.id, d }); }
   send(d, to) {
     const ids = to ? [to] : this.isHost ? [...new Set([...this.conns.keys(), ...this.via.keys()])] : ['host'];
     for (const u of ids) {

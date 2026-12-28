@@ -29,7 +29,7 @@ export const AWAKE = .35, BEAST_T = 9, R = 13.5, STEP = 1 / 60, ROUND = 75;
 export const ACTS = {
   a0: { d: .34, h: [.12] }, a1: { d: .34, h: [.12] }, a2: { d: .4, h: [.15] }, a3: { d: .56, h: [.22] },
   j0: { d: .28, h: [.09] }, j1: { d: .28, h: [.09] }, j2: { d: .44, h: [.16] }, dash: { d: .24, h: [] }, stag: { d: 1.1, h: [] },
-  pt: { d: .36, h: [.14] },
+  pt: { d: .36, h: [.14] }, x0: { d: .36, h: [.12] },
   trien1: { d: .62, h: [.15, .34] }, trien1b: { d: .5, h: [.14] }, trien2: { d: .4, h: [.05, .11, .17, .23] }, trien3: { d: 2.0, h: [.2, .55, .9, 1.15, 1.6] },
   khang1: { d: .36, h: [.14] }, khang1b: { d: .42, h: [.03, .14] }, khang2: { d: .7, h: [] }, khang2b: { d: .44, h: [.02, .14] }, khang3: { d: 1.7, h: [.2, .36, .52, .68, .84, 1.0, 1.35] },
   mua1: { d: .56, h: [.15, .26] }, mua2: { d: .45, h: [.18] }, mua3: { d: 1.9, h: [.3, .5, .7, .9, 1.1, 1.3, 1.6] },
@@ -59,9 +59,9 @@ export const MAPS = [{ n: 'Hoàng hôn', at: 4.5 }, { n: 'Đêm trăng', at: 4.5
 // ---------- Trang bị: tất cả miễn phí, khác nhau ở thuộc tính và nội tại ----------
 // atk: công %, def: thủ %, hp: máu, spd: tốc chạy %, crit: chí mạng %, cdr: hồi chiêu %, vamp: hút máu %, chi: nội lực %, reach: tầm đánh (m)
 export const STAT = { atk: ['Công', '%'], def: ['Thủ', '%'], hp: ['Máu', ''], spd: ['Tốc chạy', '%'], crit: ['Chí mạng', '%'], cdr: ['Hồi chiêu', '%'], vamp: ['Hút máu', '%'], chi: ['Nội lực', '%'], reach: ['Tầm đánh', 'm'] };
-export const SLOTS = [['w', 'Vũ khí'], ['a', 'Áo giáp'], ['b', 'Giày'], ['c', 'Bùa']];
+export const SLOTS = [['w', 'Vũ khí'], ['a', 'Áo giáp'], ['b', 'Giày'], ['c', 'Bùa'], ['x', 'Bí thuật']];
 // Con số của nội tại, dùng chung cho luật và lời mô tả
-export const PAS = { god: 2.5, kim: 1.5, iron: 170, ward: 19, daze: 8, bolt: 34, combo: .8, luck: 8, refl: 18, regen: 15, stun: 1, steady: 12, shadow: .8, meter: 60, dash: 46, flow: .7, fang: 3 }, vn = v => String(v).replace('.', ',');
+export const PAS = { god: 2.5, kim: 1.5, iron: 170, ward: 21, daze: 8, bolt: 34, combo: .8, luck: 8, refl: 18, regen: 15, stun: 1, steady: 12, shadow: .8, meter: 60, dash: 46, flow: .7, fang: 3, far: .25, reap: .3, gust: 42, shock: 6, shockD: 58, slam: 50, over: .15, frost: 1.7, sub: 14, subx: .6, wise: .5, rage: .25, smoke: 5.5, heal: .18 }, vn = v => String(v).replace('.', ',');
 // p: [mã, tên nội tại, mô tả]
 export const ITEMS = {
   w: [
@@ -73,13 +73,19 @@ export const ITEMS = {
     { n: 'Kiếm Lửa Đêm', k: 'fire', glow: '#ff5a1f', col: '#ff7a3a', s: { reach: .15 }, p: ['burn', 'Âm Ỉ', 'Chém trúng thì đối thủ cháy, mất máu dần 1,6 giây.'] },
     { n: 'Kiếm Băng', k: 'fire', glow: '#5fd0ff', col: '#7fdcff', s: { atk: 8, reach: .25 }, p: ['ice', 'Giá Buốt', 'Chém trúng thì đối thủ chạy chậm gần một nửa trong 1,4 giây.'] },
     { n: 'Kiếm Sét', k: 'fire', glow: '#ffd23a', col: '#ffe06a', s: { crit: 3, reach: .25 }, p: ['bolt', 'Thiên Lôi', `Cứ 4 đòn trúng thì sét đánh thêm ${PAS.bolt} sát thương.`] },
+    { n: 'Trường Thương', k: 'spear', col: '#c9a36a', s: { reach: .6, atk: 8 }, p: ['far', 'Tầm Xa', `Đánh thường trúng từ xa hơn 1,9 mét thì mạnh thêm ${PAS.far * 100}%.`] },
+    { n: 'Quạt Sắt', k: 'fan', col: '#9fe0d0', s: { atk: 5, cdr: 6 }, p: ['gust', 'Gió Quạt', `Đòn thứ tư của chuỗi đánh quạt ra một lưỡi gió bay xa, gây ${PAS.gust} sát thương.`] },
+    { n: 'Lưỡi Hái', k: 'scythe', col: '#b9a0e0', s: { reach: .35, spd: -3 }, p: ['reap', 'Thu Hoạch', `Đối thủ còn dưới 35% máu thì mọi đòn của bạn mạnh thêm ${PAS.reap * 100}%.`] },
   ],
   a: [
     { n: 'Áo vải', v: 0, col: '#cfc0a5', s: { atk: 15, spd: 8, cdr: 12, def: 5 }, p: ['light', 'Nhẹ Mình', 'Lướt hồi lại nhanh gấp rưỡi.'] },
     { n: 'Áo bông', v: 1, col: '#d9b48a', s: { hp: 130 }, p: ['regen', 'Dưỡng Thương', `3 giây không trúng đòn thì hồi ${PAS.regen} máu mỗi giây.`] },
     { n: 'Giáp Gai Da', v: 2, col: '#a5643c', s: { def: 7, hp: 40 }, p: ['refl', 'Gai Nhọn', `Phản lại ${PAS.refl}% sát thương phải chịu.`] },
     { n: 'Giáp sắt', v: 3, col: '#c9d2dc', s: { def: 7, spd: -3 }, p: ['iron', 'Tường Sắt', `Còn dưới 40% máu thì hiện khiên chặn ${PAS.iron} sát thương, mỗi hiệp một lần.`] },
-    { n: 'Giáp Vảy Rồng', v: 4, col: '#ffcf4a', s: { hp: -160, spd: -5 }, p: ['undying', 'Bất Tử', `Trúng đòn chí tử vẫn còn 1 máu và bất tử ${vn(PAS.god)} giây, mỗi hiệp một lần.`] },
+    { n: 'Giáp Vảy Rồng', v: 4, col: '#ffcf4a', s: { hp: -200, spd: -6 }, p: ['undying', 'Bất Tử', `Trúng đòn chí tử vẫn còn 1 máu và bất tử ${vn(PAS.god)} giây, mỗi hiệp một lần.`] },
+    { n: 'Áo Bóng Ma', v: 1, col: '#8d86b8', s: { spd: 6, cdr: 10, def: 5, atk: 8 }, p: ['subx', 'Thoát Xác', `Thế Thân hồi nhanh hơn, chỉ còn ${vn(Math.round(PAS.sub * PAS.subx * 10) / 10)} giây.`] },
+    { n: 'Giáp Sương', v: 3, col: '#a8e4ff', s: { def: 8, hp: 65 }, p: ['frost', 'Buốt Giá', `Ai đánh cận chiến trúng bạn thì bị chậm ${vn(PAS.frost)} giây.`] },
+    { n: 'Giáp Sấm', v: 3, col: '#ffe06a', s: { def: 4, atk: 4 }, p: ['shock', 'Tích Điện', `Cứ trúng ${PAS.shock} đòn thì sét nổ quanh người, gây ${PAS.shockD} sát thương và đẩy lùi.`] },
   ],
   b: [
     { n: 'Giày cỏ', v: 0, col: '#c9b26a', s: { spd: 4, atk: 3 }, p: ['dash3', 'Ba Bước', 'Tích được 3 lần Lướt thay vì 2.'] },
@@ -87,6 +93,8 @@ export const ITEMS = {
     { n: 'Ủng da', v: 2, col: '#a5643c', s: { hp: 25 }, p: ['ram', 'Húc Vai', `Lướt xuyên qua đối thủ gây ${PAS.dash} sát thương.`] },
     { n: 'Ủng sắt', v: 3, col: '#c9d2dc', s: { def: 2, spd: -2 }, p: ['steady', 'Vững Như Đá', `Mỗi ${PAS.steady} giây, một đòn hất tung không hất được bạn.`] },
     { n: 'Ủng Gió', v: 4, col: '#8ff0d0', s: { spd: 12, atk: 3 }, p: ['wind', 'Đạp Gió', 'Nhảy được 3 lần và không bao giờ bị làm chậm.'] },
+    { n: 'Giày Lửa', v: 2, col: '#ff8a4a', s: { spd: 6, atk: 3 }, p: ['trail', 'Dấu Lửa', 'Lướt để lại vệt lửa hơn 2 giây, đối thủ đạp vào là cháy.'] },
+    { n: 'Giày Thiên Thạch', v: 3, col: '#b58ad0', s: { hp: 20, atk: 2 }, p: ['slam', 'Thiên Cân', `Rơi từ trên cao xuống thì chấn động quanh chân, gây ${PAS.slam} sát thương. Nhảy hai lần là đủ cao.`] },
   ],
   c: [
     { n: 'Bùa May', col: '#8fe388', s: { crit: 3 }, p: ['luck', 'Số Hên', `${PAS.luck}% cơ hội né hẳn một đòn, trừ tuyệt chiêu.`] },
@@ -95,6 +103,20 @@ export const ITEMS = {
     { n: 'Mắt Bão', col: '#c9a2ff', s: { cdr: 20, chi: 15, atk: 6 }, p: ['reset', 'Tâm Bão', 'Tung tuyệt chiêu xong thì mọi chiêu hồi lại ngay.'] },
     { n: 'Kim Thân', col: '#ffcf4a', s: {}, p: ['kim', 'Kim Thân', `Lần đầu tụt dưới nửa máu thì bất tử ${vn(PAS.kim)} giây, mỗi hiệp một lần.`] },
     { n: 'Hộ Mệnh', col: '#9fe8ff', s: {}, p: ['ward', 'Khiên Sáng', `Mỗi ${PAS.ward} giây có một lớp khiên chặn trọn một đòn, trừ tuyệt chiêu.`] },
+    { n: 'Ngọc Quá Tải', col: '#ff9ae0', s: { chi: 18, atk: 2 }, p: ['over', 'Quá Tải', `Khi nội lực đầy mà chưa dùng, mọi đòn mạnh thêm ${PAS.over * 100}%.`] },
+    { n: 'Cuộn Cổ Thư', col: '#e8d7a0', s: { cdr: 14, atk: 5 }, p: ['wise', 'Thông Tuệ', `Bí thuật hồi nhanh hơn ${Math.round((1 - PAS.wise) * 100)}%.`] },
+  ],
+  // Bí thuật: phép tự chọn, có nút bấm riêng. k: mã phép, cd: giây hồi
+  x: [
+    { n: 'Dịch Ảnh', k: 'step', cd: 11, col: '#b7a2ff', s: { spd: 2 }, p: ['x_step', 'Dịch Ảnh', 'Biến mất rồi hiện ra ngay sau lưng đối thủ. Không thấy đối thủ thì vọt thẳng 5 mét.'] },
+    { n: 'Thiên Thạch', k: 'met', cd: 15, col: '#ff8a4a', s: { atk: 1 }, p: ['x_met', 'Thiên Thạch', 'Gọi thiên thạch rơi xuống chỗ đối thủ đứng sau hơn một giây. Vòng đỏ dưới đất báo chỗ rơi.'] },
+    { n: 'Gọi Linh Thú', k: 'call', cd: 14, col: '#7fd8ff', s: { atk: 1 }, p: ['x_call', 'Gọi Linh Thú', 'Linh thú của bạn lao thẳng về phía trước, húc tung người trên đường.'] },
+    { n: 'Móc Câu', k: 'hook', cd: 9, col: '#c8b48a', s: { spd: 3 }, p: ['x_hook', 'Móc Câu', 'Phóng dây móc. Trúng người thì kéo họ lại gần; trúng tường, cây, mái nhà thì kéo mình tới đó.'] },
+    { n: 'Bùa Chôn', k: 'mine', cd: 10.5, col: '#ffd24a', s: { atk: 2 }, p: ['x_mine', 'Bùa Chôn', 'Chôn bùa nổ dưới đất, tối đa hai lá. Đối thủ lại gần là nổ hất tung và cháy.'] },
+    { n: 'Khói Mù', k: 'smoke', cd: 16, col: '#b9c2cc', s: { spd: 2 }, p: ['x_smoke', 'Khói Mù', `Ném bom khói ${vn(PAS.smoke)} giây. Đứng trong khói thì đối thủ mất dấu bạn, ra đòn là lộ.`] },
+    { n: 'Hồi Xuân', k: 'heal', cd: 22, col: '#8ff0ae', s: { hp: 20 }, p: ['x_heal', 'Hồi Xuân', `Hồi ${PAS.heal * 100}% máu trong 3 giây. Trúng đòn giữa chừng thì ngắt.`] },
+    { n: 'Cuồng Khí', k: 'rage', cd: 19, col: '#ff5a5a', s: { atk: 1 }, p: ['x_rage', 'Cuồng Khí', `6 giây đánh mạnh thêm ${PAS.rage * 100}% và chạy nhanh hơn, nhưng chịu đòn yếu hơn 10%.`] },
+    { n: 'Ngưng Đọng', k: 'time', cd: 14, col: '#9fb8ff', s: { cdr: 6, atk: 2 }, p: ['x_time', 'Ngưng Đọng', 'Vòng tròn 3 giây quanh chỗ bạn đứng: đối thủ trong vòng chậm như rùa và chịu thêm 20% sát thương, đạn bay vào thì tan.'] },
   ],
 };
 // Bộ đồ gửi qua mạng: 4 số thứ tự. Dữ liệu lạ thì lấy món đầu.

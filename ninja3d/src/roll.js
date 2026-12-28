@@ -1,9 +1,9 @@
 // Chơi mạng kiểu rollback: máy mình phản hồi ngay, đoán trước nút của bạn; tin thật tới mà khác thì tua lại vài khung và tính lại.
 import { input } from './sim.js';
-const MAX = 24, KEYS = ['atk', 's1', 's2', 'ult', 'dash', 'jump', 'bst'], ZERO = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ax = v => Math.round(Math.max(-1, Math.min(1, v || 0)) * 8) || 0;
+const MAX = 24, KEYS = ['atk', 's1', 's2', 'ult', 'dash', 'jump', 'bst', 'sx'], ZERO = Array(11).fill(0), ax = v => Math.round(Math.max(-1, Math.min(1, v || 0)) * 8) || 0;
 export const pack = i => [ax(i.x), ax(i.z), (i.up ? 1 : 0) | (i.guard ? 2 : 0) | (i.atk ? 4 : 0), ...KEYS.map(k => i.n[k] || 0)];
 const unpack = a => { const i = input(); i.x = a[0] / 8; i.z = a[1] / 8; i.up = a[2] & 1; i.guard = a[2] >> 1 & 1; i.atk = a[2] >> 2 & 1; KEYS.forEach((k, j) => { i.n[k] = a[j + 3]; }); return i; };
-const good = a => Array.isArray(a) && a.length === 10 && a.every(Number.isSafeInteger) && Math.abs(a[0]) <= 8 && Math.abs(a[1]) <= 8 && a[2] >= 0 && a[2] < 8;
+const good = a => Array.isArray(a) && a.length === 11 && a.every(Number.isSafeInteger) && Math.abs(a[0]) <= 8 && Math.abs(a[1]) <= 8 && a[2] >= 0 && a[2] < 8;
 // Mốc quan trọng chỉ báo ra khi đã nhận đủ nút của cả hai bên, để không hiện nhầm
 const SURE = new Set(['ko', 'time', 'over', 'round', 'go']);
 const same = (a, b) => a.every((v, i) => v === b[i]);
