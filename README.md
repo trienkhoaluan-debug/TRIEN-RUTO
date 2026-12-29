@@ -10,7 +10,7 @@
 
 **Vuốt nhầm không văng:** vuốt lùi trang phải làm hai lần liền mới thoát trận. Lỡ ra màn hình chính thì trận đấu máy tự dừng, trận solo được chờ 60 giây. Muốn iPhone khoá hẳn: Cài đặt > Trợ năng > Truy cập được hướng dẫn, bật lên, mở game rồi bấm 3 lần nút nguồn (nút *Chống văng* trong game có hướng dẫn).
 
-Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết kế, nhiều thứ lấy từ chất liệu Việt Nam (diều sáo, sen, luỹ tre, trống đồng, đèn kéo quân, pháo tết, rồng, nghê).
+Game gốc: 14 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết kế, nhiều thứ lấy từ chất liệu Việt Nam (diều sáo, sen, luỹ tre, trống đồng, đèn kéo quân, pháo tết, rồng, nghê).
 
 ![Chọn ninja](docs/img/ninja3d-menu.jpg)
 ![Đánh nhau ở Phố Đèn](docs/img/ninja3d-hit.jpg)
@@ -21,6 +21,8 @@ Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 ![Tre: Luỹ Tre](docs/img/ninja3d-tre.jpg)
 ![Tuyệt kỹ của Khang: hạc trắng trước mặt trống đồng](docs/img/ninja3d-ult1.jpg)
 ![Tuyệt kỹ của Bảo: voi thần](docs/img/ninja3d-ult2.jpg)
+![Mộng: kéo đối thủ vào cõi mộng, treo trên khung cửi](docs/img/ninja3d-mong.jpg)
+![Long: hắc long lao xuống](docs/img/ninja3d-long.jpg)
 ![Triển: ba phân thân vây quanh đối thủ](docs/img/ninja3d-clone.jpg)
 ![Triển: Trống Lửa](docs/img/ninja3d-orb.jpg)
 ![Triển bung chín đuôi, người nổi hoa văn trống đồng](docs/img/ninja3d-form.jpg)
@@ -33,9 +35,13 @@ Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 ![Vượt Tháp](docs/img/ninja3d-tower.jpg)
 ![Sổ thành tích](docs/img/ninja3d-book.jpg)
 
-**12 ninja.** Sấm (trống trận), Khang (gương), Mưa (dù), Bảo (chuông), Kha (bản sao), Than (lửa), Triển (cáo chín đuôi, dịch chuyển; đuôi mọc dần theo năng lượng), Thạch (ông nghê giữ đền), Khánh (quyền sư rồng xanh), Diều (gió và diều sáo), Sương (băng và hoa sen), Tre (măng và luỹ tre). Mỗi người hai chiêu và một tuyệt chiêu. Còn dưới 35% máu thì hoá linh thú được: hai chiêu mạnh hẳn lên. Lúc tung tuyệt chiêu, linh thú khổng lồ hiện ra sau lưng rồi lao vào đối thủ.
+**14 ninja.** Sấm (trống trận), Khang (gương), Mưa (dù), Bảo (chuông), Kha (bản sao), Than (lửa), Triển (cáo chín đuôi, dịch chuyển; đuôi mọc dần theo năng lượng), Thạch (ông nghê giữ đền), Khánh (quyền sư rồng xanh), Diều (gió và diều sáo), Sương (băng và hoa sen), Tre (măng và luỹ tre), Mộng (Kẻ Dệt Chiêm Bao: hoá bầy dơi, kéo đối thủ vào cõi mộng treo trên khung cửi, hương cháy mãi không tắt), Long (Long Đế Diệt Thế: song kiếm, giáp vảy rồng, hắc long có cánh). Mỗi người hai chiêu và một tuyệt chiêu. Còn dưới 35% máu thì hoá linh thú được: hai chiêu mạnh hẳn lên. Lúc tung tuyệt chiêu, linh thú khổng lồ hiện ra sau lưng rồi lao vào đối thủ.
 
 **5 sân.** Hoàng hôn, đêm trăng, Rừng Cổ (leo cây, leo tường, núp bụi), Phố Đèn (chạy trên mái nhà, ván bắc giữa các nhà), Đền Tuyết (ao băng trơn trượt). Ở ba sân lớn có quả: đỏ hồi máu, xanh thêm năng lượng, vàng được cả hai.
+
+**Phòng solo** có số từ 1 đến 999: gửi link, hoặc đọc số cho bạn gõ vào. Số đang có người dùng thì game tự lấy số khác. Người lạ gõ trúng số thì chủ phòng bấm *Mời ra*.
+
+**Nhạc nền** "Khói Trên Mái Đình", piano và sáo trúc, tự soạn cho game: bản chậm ở sảnh, bản dồn khi vào trận.
 
 **Trang bị** miễn phí hết, năm ô: vũ khí, áo giáp, giày, bùa, Bí thuật. Mỗi món có thuộc tính và một nội tại riêng, ví dụ bất tử 2,5 giây, sét đánh, phản đòn, khiên. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng*.
 
@@ -47,7 +53,7 @@ Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 
 Ở menu có *Hình: siêu nhẹ / nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn siêu nhẹ; game cũng tự giảm khi máy đuối) và *Camera: chậm / vừa / nhanh / rất nhanh*. Hai người solo phải cùng một phiên bản game. Trong trận online, góc phải trên hiện độ trễ: có chữ *đường vòng* là hai máy chưa nối thẳng được, đổi một bên sang Wi-Fi thường sẽ nhanh hơn. Tiếng mic chỉ đi được khi đã nối thẳng hoặc qua trạm chuyển tiếp; link mở trong Zalo, Messenger hay bị chặn mic, hãy mở bằng Chrome hoặc Safari.
 
-Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/rtc.js` + `src/relay.js` (mạng), `src/epic.js` (cảnh tuyệt kỹ), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/fox.js` (cáo chín đuôi lấy ý từ truyện cổ Hồ Tây, đuôi, mặt nạ giấy bồi), `src/gild.js` (dạng ánh trăng, dạng rồng, Cầu Kiếm, Rồng Nước), `src/spirit.js` (Hộ Thần, Trống Lửa, dây pháo), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ), `src/tower.js` (Vượt Tháp), `src/arts.js` (hình của Bí thuật), `src/trio.js` (hình của Diều, Sương, Tre), `src/feats.js` (thành tích), `src/town.js` + `src/snow.js` (Phố Đèn, Đền Tuyết).
+Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/rtc.js` + `src/relay.js` (mạng), `src/epic.js` (cảnh tuyệt kỹ), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/fox.js` (cáo chín đuôi lấy ý từ truyện cổ Hồ Tây, đuôi, mặt nạ giấy bồi), `src/gild.js` (dạng ánh trăng, dạng rồng, Cầu Kiếm, Rồng Nước), `src/spirit.js` (Hộ Thần, Trống Lửa, dây pháo), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ), `src/tower.js` (Vượt Tháp), `src/arts.js` (hình của Bí thuật), `src/trio.js` (hình của Diều, Sương, Tre), `src/duo.js` + `src/wing.js` (hình của Mộng và Long, dơi, hắc long), `src/music.js` (nhạc nền), `src/feats.js` (thành tích), `src/town.js` + `src/snow.js` (Phố Đèn, Đền Tuyết).
 
 ```bash
 npm install

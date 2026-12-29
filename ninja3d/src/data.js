@@ -24,7 +24,13 @@ export const CHARS = [
     skills: [['Gai Sương', 'Hàng gai băng mọc dài dưới đất, trúng là chậm. Đang chậm mà trúng nữa thì đóng băng'], ['Trượt Băng', 'Lướt một đường băng xuyên qua đối thủ. Đường băng nằm lại 3 giây, ai đạp vào là chậm'], ['Sen Băng', 'Đoá sen băng khổng lồ khép lại quanh đối thủ rồi vỡ tung']], cd: [4.6, 5.5], line: 'Đứng yên đó, sắp đẹp rồi.' },
   { id: 'tre', name: 'Tre', role: 'Sào dài, luỹ tre', hp: 1080, run: 6, w: 1.1, dmg: 1.09, col: '#9bd65a', beast: 'Gấu Trúc',
     skills: [['Măng Mọc', 'Ba bụi tre nhọn mọc lên nối nhau trước mặt, hất tung người đứng trên'], ['Sào Nhảy', 'Chống sào bay qua đầu đối thủ rồi đập sào xuống đất'], ['Luỹ Tre', 'Luỹ tre vây kín đối thủ, tre đâm từ mọi phía rồi cả bụi lớn hất lên trời']], cd: [4.4, 6], line: 'Tre già thì măng mọc.' },
+  { id: 'mong', name: 'Mộng', role: 'Kẻ Dệt Chiêm Bao, ảo ảnh tầm xa', hp: 960, run: 6, w: .92, dmg: 1.14, mel: .8, col: '#e0263c', beast: 'Dơi Trầm',
+    skills: [['Nguyệt Mê', 'Tan thành bầy dơi đen, bạn là một con trong đó và tự lái được. Bấm lại: hiện ra đúng chỗ con dơi của bạn, cả bầy lao vào đối thủ, trúng là đau và chậm'], ['Ảo Mộng', 'Phóng sợi tơ đỏ. Trúng thì kéo đối thủ vào cõi mộng 5 giây: treo trên khung cửi, bốn bóng Mộng thay nhau đâm. Tỉnh dậy còn say, đi ngược hướng 1,5 giây'], ['Lửa Bất Diệt', 'Hai tay đẩy ra những vòng hương lửa đen đỏ. Dính là cháy tới hết hiệp, mỗi giây mất 0,3% máu, không hồi máu, không hút máu được']], cd: [5, 10], line: 'Đừng tưởng ta hiền mà dễ bắt nạt.' },
+  { id: 'long', name: 'Long', role: 'Long Đế Diệt Thế, áp sát hồi máu', hp: 1000, run: 6.2, w: 1.12, dmg: .97, col: '#8b3dff', beast: 'Hắc Thiên Long Vương',
+    skills: [['Long Ảnh Bạo Kích', 'Lao tới cùng hai bóng rồng, hất tung đối thủ. Bấm lại: chém thêm bằng song kiếm, hồi máu bằng 10% sát thương của cả chiêu'], ['Long Hồn Bất Diệt', 'Khoác giáp rồng 3 giây, giảm 20% sát thương. Bấm lại: vòng xoáy hút đối thủ, trúng thì hồi 5% máu; hụt thì mất giáp và bị chậm 1 giây'], ['Thiên Long Diệt Thế', 'Hắc long từ trời lao xuống quét cả vùng. Trúng thì hồi 10% máu và đánh mạnh thêm 15% trong 5 giây']], cd: [6, 10], line: 'Quỳ xuống trước Long Đế.' },
 ];
+// Mộng: số dơi giả (thường, khi hoá thú), thời gian làm dơi, giây trong mộng, tỉnh sớm bao nhiêu mỗi lần bấm, sớm nhất là giây thứ mấy. Long: các mức hồi máu, thời gian giáp, tầm hút
+export const MONG = { n: [6, 9], bat: 3.4, t: 5, tap: .13, min: 2.4, dz: 1.5, und: .003 }, LONG = { s1: .1, s2: .05, ult: .1, arm: 3, r: 4.8, pow: 5, atk: 1.15 };
 // Biến thân của ba ninja: thời gian, sức đánh, phần sát thương phải chịu, tốc chạy, tốc độ hồi chiêu
 export const FORM = { chop: { t: 10, atk: 1.15, def: .8, run: 1.28, cd: 2, n: 'Chín đuôi', sk: ['Cầu Kiếm', 'Thập Kiếm'], sk2: ['Dây Pháo', 'Trống Lửa'] }, khanh: { t: 12, atk: 1.3, def: .75, run: 1.22, cd: 1.6, n: 'Hoá Rồng', sk: ['Đại Long', 'Thiên Quyền'] }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
 export const FROZEN = 1.15; // Đóng băng: giây đứng yên
@@ -51,6 +57,8 @@ export const ACTS = {
   suong1: { d: .54, h: [.2] }, suong2: { d: .44, h: [.04, .09, .14, .19, .24, .29] }, suong3: { d: 2, h: [.45, .65, .8, .95, 1.1, 1.25, 1.65] },
   tre1: { d: .66, h: [.18, .29, .4] }, tre2: { d: 1.5, h: [.1] }, tre2b: { d: .44, h: [.01] }, tre3: { d: 2, h: [.4, .65, .85, 1.05, 1.25, 1.65] },
   than1: { d: .6, h: [.3] }, than2: { d: .62, h: [.1, .22, .36] }, than3: { d: 1.95, h: [.6, .74, .88, 1.02, 1.16, 1.5] },
+  mong1: { d: 3.4, h: [.12] }, mong1b: { d: .5, h: [.06] }, mong2: { d: .5, h: [.2] }, mong2b: { d: 6, h: [] }, mong3: { d: 2, h: [.4, .6, .8, 1, 1.2, 1.6] },
+  long1: { d: .52, h: [.08, .16, .24] }, long1b: { d: .5, h: [.12, .26] }, long2: { d: .34, h: [.1] }, long2b: { d: .66, h: [.3] }, long3: { d: 2.05, h: [.45, .65, .85, 1.05, 1.25, 1.65] },
 };
 // ---------- Sân đấu ----------
 // Vật cản: hộp { x, z, w, d: nửa bề ngang, y: đáy, h: đỉnh } hoặc trụ { x, z, r, y, h }. o: 1 là sàn mỏng, nhảy từ dưới lên xuyên qua được.

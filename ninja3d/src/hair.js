@@ -5,7 +5,7 @@ const V = (x, y, z) => new T.Vector3(x, y, z), C = V(0, 1.728, -.006), R = V(.08
 function lock(pts, w, th, col, G) {
   const c = new T.CatmullRomCurve3(pts), N = 7, b0 = G.pos.length / 3, up = V(), t = V(), s = V();
   for (let i = 0; i <= N; i++) { const k = i / N, p = c.getPoint(k); c.getTangent(k, t); up.copy(p).sub(C).normalize(); s.crossVectors(t, up).normalize(); up.crossVectors(s, t).normalize(); const f = k < .3 ? .72 + k * .93 : Math.max(0, 1 - ((k - .3) / .7) ** 1.7), W = w * f, H = th * (.35 + .65 * f) * (k === 1 ? .1 : 1);
-    for (const [x, y, d] of [[-1, -.25, .55], [-.45, .75, .95], [0, 1, 1.16], [.45, .75, .95], [1, -.25, .55]]) { G.pos.push(p.x + s.x * W * x + up.x * H * y, p.y + s.y * W * x + up.y * H * y, p.z + s.z * W * x + up.z * H * y); const e = d * (.62 + .5 * k); G.col.push(col.r * e, col.g * e, col.b * e); G.up?.push(k); } }
+    for (const [x, y, d] of [[-1, -.25, .55], [-.45, .75, .95], [0, 1, 1.16], [.45, .75, .95], [1, -.25, .55]]) { G.pos.push(p.x + s.x * W * x + up.x * H * y, p.y + s.y * W * x + up.y * H * y, p.z + s.z * W * x + up.z * H * y); const e = d * (.62 + .5 * k), m = G.tip ? k * k * .8 : 0, c2 = G.tip || col; G.col.push((col.r + (c2.r - col.r) * m) * e, (col.g + (c2.g - col.g) * m) * e, (col.b + (c2.b - col.b) * m) * e); G.up?.push(k); } }
   for (let i = 0; i < N; i++) for (let q = 0; q < 4; q++) { const a = b0 + i * 5 + q, b = a + 5; G.idx.push(a, a + 1, b, b, a + 1, b + 1); }
 }
 // Tóc Triển: đen thẳng, rẽ lệch, mái dài phủ một bên trán tới lông mày, hai bên phủ nửa tai, vài sợi vểnh ở xoáy
@@ -38,4 +38,24 @@ export function rise(base = '#2a1c16') {
   const bang = (x0, x1, y1, z1, w) => lock([V(x0 * .8, 1.824, .045), V(x0 + (x1 - x0) * .2, 1.838, .092), V(x0 + (x1 - x0) * .7, 1.8, .118), V(x1, y1, z1)], w, .01, A, G);
   bang(-.02, .03, 1.752, .118, .013); bang(-.012, .05, 1.744, .108, .014); bang(0, .07, 1.74, .088, .014); bang(-.03, .008, 1.765, .12, .012); bang(.02, .084, 1.735, .06, .014);
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(G.pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(G.col, 3)); g.setAttribute('up', new T.Float32BufferAttribute(G.up, 1)); g.setIndex(G.idx); g.computeVertexNormals(); return g;
+}
+
+const done = G => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(G.pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(G.col, 3)); g.setIndex(G.idx); g.computeVertexNormals(); return g; }, seed = sd => (a, b) => { sd = (sd * 16807) % 2147483647; return a + (b - a) * (sd / 2147483647); };
+// Tóc Mộng: hai bên cạo sát (lộ lớp tóc ngắn bên dưới), phần đỉnh để dài, trắng bạc, rối, đổ ngược ra sau tới vai, vài lọn rủ trước trán
+export function wild(base = '#e9edf6') {
+  const G = { pos: [], col: [], idx: [], tip: new T.Color('#aab4d6') }, A = new T.Color(base), r = seed(77), top = (x, z, k = 1) => { const u = Math.min(.96, H2(x / R.x, z / R.z)); return V(C.x + x, C.y + Math.sqrt(1 - u * u) * R.y * k, C.z + z); }, H2 = (a, b) => Math.sqrt(a * a + b * b);
+  for (let l = 0; l < 4; l++) for (let i = 0; i < 17; i++) { const k = i / 16 * 2 - 1, x = k * (.052 + l * .003) + r(-.006, .006), z = .05 - l * .035 + r(-.01, .01), s = k * r(.7, 1.25), q = top(x, z), up = r(.012, .06) * (1.15 - l * .14) * (1 - .62 * k * k), end = r(1.44, 1.6) + Math.abs(k) * .05 + (l < 1 ? .07 : 0), w = r(-.02, .02);
+    lock([q, V(q.x * 1.25 + w * .4, 1.832 + up, -.05 - l * .01), V(s * .06 + w, 1.8 + up * .5, -.128 - r(0, .02)), V(s * .07 - w, 1.7 + r(-.02, .02), -.152 - r(0, .02)), V(s * .076 + w * 1.4, (1.7 + end) / 2 - .01, -.146 - r(0, .035)), V(s * .1 + r(-.045, .045), end, -.13 - r(0, .06))], r(.014, .023), .011, A, G); }
+  for (let i = 0; i < 12; i++) { const k = i / 11 * 2 - 1, x = k * .046, q = top(x, .045), side = k < -.1 ? -1 : 1, long = i % 3 === 0; lock([q, V(x * 1.2 + side * .008, 1.842 + r(0, .014), .082), V(x * 1.16 + side * .008, 1.796 + r(-.008, .01), .103 - Math.abs(k) * .022), V(x * 1.12 + side * r(.006, .03), long ? r(1.7, 1.72) : r(1.74, 1.764), .098 - Math.abs(k) * .034)], r(.005, .0135), .006, A, G); } // mái lưa thưa, chừa hai mắt
+  for (const s of [1, -1]) for (let i = 0; i < 1; i++) { const q = top(s * .05, .028 - i * .018); lock([q, V(s * .094, 1.822 - i * .004, .036 - i * .02), V(s * (.108 + i * .004), 1.74, .03 - i * .024), V(s * (.098 + r(-.006, .008)), r(1.585, 1.65), .026 - i * .026)], r(.006, .01), .006, A, G); }
+  for (let i = 0; i < 9; i++) { const a = r(0, 6.28), q = top(r(-.03, .03), r(-.05, .03)); lock([q, V(q.x + Math.sin(a) * .02, q.y + .035, q.z - .01), V(q.x + Math.sin(a) * .05, q.y + r(.03, .06), q.z - .035)], .0035, .003, A, G); }
+  return done(G);
+}
+// Tóc Long: đen ánh tím, dày, rẽ giữa, xoã dài qua lưng; hai lọn dài rủ trước vai
+export function mane(base = '#0d0a14') {
+  const G = { pos: [], col: [], idx: [], tip: new T.Color('#2c1378') }, A = new T.Color(base), r = seed(41), X0 = 0, Z0 = -.01, sf = (a, g, h) => { const t = g * 1.6, o = Math.sin(t), y = Math.cos(t); return V(C.x + X0 + Math.sin(a) * o * (R.x + h), C.y + y * (R.y + h), C.z + Z0 * (1 - Math.min(1, g)) + Math.cos(a) * o * (R.z + h)); };
+  for (let l = 0; l < 3; l++) { const n = [30, 28, 22][l]; for (let i = 0; i < n; i++) { const a = .98 + (i + l * .4) / n * (6.283 - 1.96), back = Math.max(0, -Math.cos(a)), h = [.009, .02, .032][l], s = Math.sin(a), len = 1.5 - back * .32 + (1 - back) * .02 + l * .05 + r(-.05, .05), q = sf(a, .96, h + .006); lock([sf(a, .06, h), sf(a, .42, h + .006), q, V(q.x * (1.02 + back * .12) + r(-.008, .008), 1.6, q.z - .018 - back * .02), V(q.x * (1.0 + back * .35) + r(-.014, .014), (1.6 + len) / 2, q.z - .04 - back * .045), V(q.x * (.92 + back * .5) + r(-.02, .02), len, q.z - .035 - back * .06 + r(-.02, .02))], r(.012, .025) * (1 + .3 * back), r(.008, .014), A, G); void s; } }
+  for (const s of [1, -1]) { for (let i = 0; i < 5; i++) { const k = i / 4; lock([V(s * .006, 1.834, .028 - k * .03), V(s * (.042 + k * .012), 1.838 + k * .004, .062 - k * .03), V(s * (.082 + k * .01), 1.782, .066 - k * .03), V(s * (.096 + k * .006), 1.7, .036 - k * .026), V(s * (.098 + r(-.004, .008)), 1.6 + r(-.02, .02), .05 - k * .03), V(s * (.108 + r(-.01, .014)), r(1.34, 1.44) + k * .06, .078 - k * .04)], r(.007, .011), .007, A, G); }
+    lock([V(s * .004, 1.834, .035), V(s * .02, 1.842, .09), V(s * .056, 1.79, .106), V(s * .074, 1.715, .088), V(s * .078, 1.655, .078)], .005, .005, A, G); }
+  return done(G);
 }

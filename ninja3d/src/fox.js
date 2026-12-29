@@ -1,8 +1,8 @@
 // Cáo chín đuôi lấy ý từ truyện cổ Hồ Tây: cáo trắng ngồi chầu như con nghê ở đình làng, sét tím chạy ở chóp đuôi. Hình dáng tự tạc bằng hàm khoảng cách, không theo nhân vật có sẵn nào.
 import * as T from 'three'; import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const PI = Math.PI, H = Math.hypot, V = (x, y, z) => new T.Vector3(x, y, z), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const sm = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; }, el = (x, y, z, a, b, c) => (H(x / a, y / b, z / c) - 1) * Math.min(a, b, c);
-const cap = (x, y, z, a, b, c, d, e, f, r, s) => { const u = d - a, v = e - b, w = f - c, h = cl(((x - a) * u + (y - b) * v + (z - c) * w) / (u * u + v * v + w * w)); return H(x - a - u * h, y - b - v * h, z - c - w * h) - r - (s - r) * h; };
+export const sm = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; }, el = (x, y, z, a, b, c) => (H(x / a, y / b, z / c) - 1) * Math.min(a, b, c);
+export const cap = (x, y, z, a, b, c, d, e, f, r, s) => { const u = d - a, v = e - b, w = f - c, h = cl(((x - a) * u + (y - b) * v + (z - c) * w) / (u * u + v * v + w * w)); return H(x - a - u * h, y - b - v * h, z - c - w * h) - r - (s - r) * h; };
 // Thân cáo ngồi chầu, mặt nhìn +Z
 function body(X, y, z) {
   const x = Math.abs(X); let d = cap(x, y, z, 0, -.56, -.27, 0, .02, .02, .36, .25); d = sm(d, el(x, y - .04, z - .1, .25, .3, .23), .16); d = sm(d, el(x - .23, y + .68, z + .13, .19, .28, .33), .1); d = sm(d, el(x - .3, y + .955, z - .1, .085, .06, .2), .07);
@@ -12,7 +12,7 @@ function body(X, y, z) {
   return Math.max(d, -el((x - .098) * .9 + (y - .7) * .42, (y - .7) * .9 - (x - .098) * .42, z - .345, .05, .017, .05)); // khe mắt xếch
 }
 // Lưới bề mặt từ hàm khoảng cách (surface nets)
-function skinOf(f, lo, hi, s) {
+export function skinOf(f, lo, hi, s) {
   const n = lo.map((a, i) => Math.ceil((hi[i] - a) / s) + 1), [A, B, C] = n, D = new Float32Array(A * B * C), id = (i, j, k) => i + A * (j + B * k), at = new Int32Array(A * B * C).fill(-1), P = [], N = [], I = [];
   for (let k = 0; k < C; k++) for (let j = 0; j < B; j++) for (let i = 0; i < A; i++) D[id(i, j, k)] = f(lo[0] + i * s, lo[1] + j * s, lo[2] + k * s);
   for (let k = 0; k < C - 1; k++) for (let j = 0; j < B - 1; j++) for (let i = 0; i < A - 1; i++) {

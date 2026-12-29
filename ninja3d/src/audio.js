@@ -1,14 +1,16 @@
-// Âm thanh & nhạc sinh bằng Web Audio. Giai điệu ngũ cung được chọn ngẫu nhiên mỗi lần chơi.
-let ac, out, mus, noise, timer, on = { sfx: true, music: true };
+// Tiếng đánh sinh bằng Web Audio. Nhạc nền ở music.js.
+import { Music } from './music.js';
+let ac, out, mus, noise, song, now = 'calm', on = { sfx: true, music: true };
 export function unlock() {
   if (ac) { if (ac.state !== 'running') ac.resume().catch(() => {}); return; }
   const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
   ac = new C(); const cp = ac.createDynamicsCompressor(); cp.connect(ac.destination);
-  out = ac.createGain(); out.gain.value = on.sfx ? .5 : 0; out.connect(cp); mus = ac.createGain(); mus.gain.value = on.music ? .11 : 0; mus.connect(cp);
+  out = ac.createGain(); out.gain.value = on.sfx ? .5 : 0; out.connect(cp); mus = ac.createGain(); mus.gain.value = on.music ? .34 : 0; mus.connect(cp);
   noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  loop();
+  song = new Music(ac, mus, noise); song.make(); song.play(now); setInterval(() => { if (ac.state === 'running' && !document.hidden && on.music) song.tick(); }, 150);
 }
-export function setAudio(o) { Object.assign(on, o); if (ac) { out.gain.value = on.sfx ? .5 : 0; mus.gain.value = on.music ? .11 : 0; } }
+export const mood = m => { now = m; song?.play(m); }; // 'calm' ở sảnh, 'fight' trong trận
+export function setAudio(o) { Object.assign(on, o); if (ac) { out.gain.value = on.sfx ? .5 : 0; mus.gain.value = on.music ? .34 : 0; } }
 function tone(f0, f1, d, type = 'sine', v = .4, t = ac.currentTime, to = out) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(to); o.start(t); o.stop(t + d + .02); }
 function hiss(f0, f1, d, v = .4, q = 1, t = ac.currentTime, to = out) { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; b.type = 'bandpass'; b.Q.value = q; b.frequency.setValueAtTime(f0, t); b.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(b).connect(g).connect(to); s.start(t, Math.random() * .5); s.stop(t + d); }
 const S = {
@@ -18,16 +20,10 @@ const S = {
   fire: () => { hiss(300, 1500, .5, .8, .7); tone(150, 60, .45, 'sawtooth', .2); }, puff: () => hiss(1400, 300, .2, .45, .8), beast: () => { tone(70, 240, .35, 'sawtooth', .4); tone(240, 50, .9, 'sawtooth', .35, ac.currentTime + .3); hiss(200, 1600, .9, .6); },
   slash: () => { hiss(2600, 7200, .12, .3, 1.6); hiss(700, 1900, .14, .22, 1); }, cut: () => { hiss(5200, 900, .13, .6, .8); tone(150, 52, .14, 'sine', .5); }, clang: () => { [1720, 2590, 3870, 5210].forEach((f, i) => tone(f, f * .992, .5 - i * .08, 'triangle', .13 - i * .02)); hiss(6000, 3000, .06, .5); }, guard: () => { tone(230, 90, .12, 'square', .14); hiss(1500, 500, .1, .45); }, step: () => hiss(420, 160, .06, .16, .8), coin: () => { tone(1320, 1320, .07, 'triangle', .2); tone(1980, 1980, .28, 'triangle', .2, ac.currentTime + .07); },
   heal: () => [523, 659, 784].forEach((f, i) => tone(f, f, .22, 'sine', .22, ac.currentTime + i * .07)), kill: () => { tone(98, 49, .7, 'triangle', .8); [392, 587].forEach((f, i) => tone(f, f, .3, 'triangle', .22, ac.currentTime + .08 + i * .1)); },
+  // Mộng: cánh dơi, khung cửi, thoi, hương cháy, tỉnh mộng ; Long: tiếng rồng, chém chéo, giáp vảy, vòng xoáy
+  bats: () => { for (let i = 0; i < 9; i++) hiss(900 + 500 * Math.random(), 2400, .05, .3, 1.5, ac.currentTime + i * .045); [3100, 3600, 2900].forEach((f, i) => tone(f, f * 1.25, .06, 'sine', .07, ac.currentTime + .05 + i * .11)); },
+  dream: () => { [146.8, 220, 293.7, 440].forEach((f, i) => tone(f * 1.04, f * .97, 2.2 - i * .3, 'triangle', .22 - i * .035, ac.currentTime + i * .1)); hiss(220, 900, 1.5, .3, 3); }, loom: () => { tone(420, 210, .07, 'square', .12); hiss(3200, 900, .1, .4, 1.2); tone(1180, 1160, .16, 'triangle', .12, ac.currentTime + .03); }, wake: () => { [880, 698, 523, 392].forEach((f, i) => tone(f, f * .9, .3, 'triangle', .2, ac.currentTime + i * .06)); hiss(3000, 300, .5, .4); },
+  smoulder: () => { hiss(260, 1100, .42, .55, .8); tone(96, 44, .4, 'sine', .55); }, wyrm: () => { tone(82, 190, .22, 'sawtooth', .3); tone(190, 58, .5, 'sawtooth', .28, ac.currentTime + .2); hiss(300, 1300, .55, .4, .9); }, cross: () => { for (const d of [0, .07]) { hiss(2400, 7600, .13, .32, 1.5, ac.currentTime + d); tone(1500, 620, .1, 'triangle', .08, ac.currentTime + d); } }, scale: () => [520, 780, 1170, 1560].forEach((f, i) => tone(f, f * .995, .4, 'triangle', .12, ac.currentTime + i * .035)), vortex: () => { hiss(180, 1500, .75, .6, 2.2); tone(55, 130, .7, 'sawtooth', .22); },
   tick: () => tone(660, 660, .1, 'triangle', .3), go: () => { tone(120, 50, .6, 'sine', .9); tone(880, 880, .4, 'triangle', .3); }, ui: () => tone(500, 700, .06, 'triangle', .2), over: () => [392, 440, 587, 784].forEach((f, i) => tone(f, f, .5, 'triangle', .25, ac.currentTime + i * .14)),
 };
 export const sfx = (k, vol = 1) => { if (ac && on.sfx && vol > .05) { try { out.gain.value = .5 * Math.min(1, .35 + vol * .65); S[k]?.(); } catch { /* bỏ qua lỗi âm thanh */ } } };
-function loop() {
-  const sc = [0, 2, 5, 7, 9, 12, 14, 17], beat = .27; let next = ac.currentTime + .2, n = 0, at = 3, ph = [];
-  const mk = () => Array.from({ length: 16 }, (_, i) => { if (Math.random() < (i % 2 ? .55 : .15)) return -1; at = Math.max(0, Math.min(7, at + (Math.random() * 5 | 0) - 2)); return at; });
-  let A = mk(), B = mk(); clearInterval(timer);
-  timer = setInterval(() => { if (ac.state !== 'running' || document.hidden) { next = ac.currentTime + .2; return; }
-    while (next < ac.currentTime + .4) { const s = n % 16, bar = (n / 16 | 0); if (s === 0) { if (bar % 16 === 15) { A = mk(); B = mk(); } ph = bar % 4 < 2 ? A : B; }
-      if (on.music) { const root = [0, 0, 5, 7][bar % 4]; if (s % 8 === 0) tone(73.4 * 2 ** (root / 12), 73.4 * 2 ** (root / 12), beat * 5, 'triangle', .6, next, mus); if ([0, 6, 8, 14].includes(s)) tone(120, 48, .2, 'sine', .9, next, mus); if (s % 4 === 2) hiss(5000, 7000, .05, .22, 1, next, mus);
-        if (ph[s] >= 0) { const f = 293.7 * 2 ** (sc[ph[s]] / 12); tone(f * 1.02, f, .5, 'triangle', .42, next, mus); tone(f * 2, f * 2, .18, 'sine', .15, next, mus); } }
-      n++; next += beat; } }, 120);
-}
