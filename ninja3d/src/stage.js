@@ -72,4 +72,4 @@ export function stage(scene, id) {
   return { S, G, dome, sun, L, wind, tick(t, focus) { wind.value = t; for (const f of tick) f(t); L.target.position.copy(focus); L.position.copy(focus).addScaledVector(sun, 28); }, free() { scene.remove(G); G.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); L.shadow.map?.dispose(); } };
 }
 // Ánh sáng môi trường lấy từ ảnh trời
-export function env(gl, st) { const s = new T.Scene(), d = new T.Mesh(st.dome.geometry, st.dome.material); const k = d.material.uniforms.k, o = k.value; k.value = 1; d.material.toneMapped = false; s.add(d); const p = new T.PMREMGenerator(gl), r = p.fromScene(s, 0, .1, 200); p.dispose(); k.value = o; return r.texture; }
+export function env(gl, st) { const s = new T.Scene(), d = new T.Mesh(st.dome.geometry, st.dome.material); const k = d.material.uniforms.k, o = k.value; k.value = 1; d.material.toneMapped = false; s.add(d); const p = new T.PMREMGenerator(gl), r = p.fromScene(s, 0, .1, 200); p.dispose(); k.value = o; return r; }
