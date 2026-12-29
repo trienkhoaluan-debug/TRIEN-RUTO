@@ -31,6 +31,8 @@ export const FROZEN = 1.15; // Đóng băng: giây đứng yên
 // Linh thú: còn dưới 35% máu thì hoá được, mỗi hiệp một lần.
 // Cầu Kiếm: thời gian nghiền, bán kính nổ. Thập Kiếm: số kiếm, lúc bắt đầu lướt, thời gian mỗi chặng, bán kính vòng kiếm. Long Chưởng: tầm và nửa bề rộng (thường, khi hoá xanh)
 export const SAW = { t: 3, r: 4.2 }, TEN = { n: 10, t0: .36, leg: .15, r: 3.7 }, BEAM = { l: [13, 17], r: [.5, .95] };
+// Cảnh tung chiêu (giây): u tuyệt kỹ, f hoá dạng, b hoá thú
+export const CINE = { u: .8, f: .85, b: .95 };
 export const AWAKE = .35, BEAST_T = 9, R = 13.5, STEP = 1 / 60, ROUND = 75;
 // d: thời lượng, h: các mốc ra đòn
 export const ACTS = {

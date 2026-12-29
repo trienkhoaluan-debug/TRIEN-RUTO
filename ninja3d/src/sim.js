@@ -1,5 +1,5 @@
 // Luật đấu 3D thuần số, không dính tới hình ảnh. Chỉ dùng + - * / và căn bậc hai để hai máy tính ra kết quả giống hệt nhau.
-import { CHARS, R, STEP, ROUND, ACTS, AWAKE, BEAST_T, total, clean, passives, PAS, MAPS, FORM, WALL, FRUIT, SAW, TEN, BEAM, ITEMS, FROZEN } from './data.js';
+import { CHARS, R, STEP, ROUND, ACTS, AWAKE, BEAST_T, CINE, total, clean, passives, PAS, MAPS, FORM, WALL, FRUIT, SAW, TEN, BEAM, ITEMS, FROZEN } from './data.js';
 export const input = () => ({ x: 0, z: 0, guard: 0, atk: 0, up: 0, n: { atk: 0, s1: 0, s2: 0, ult: 0, dash: 0, jump: 0, bst: 0, sx: 0 } });
 const F9 = .8607079764250578, F7 = .8898932534834811, G = 24, KEYS = ['bst', 'ult', 'sx', 's2', 's1', 'dash', 'jump', 'atk'], FIX = new Set(['ch', 'in', 'st', 'gear', 'max', 'pas', 'art', 'ex']), sq = Math.sqrt;
 const CLIMB = 1.7;
@@ -246,14 +246,14 @@ export class Sim {
   }
   awaken(p) {
     const q = this.foe(p); if (p.used || p.hp <= 0 || p.hp > p.max * AWAKE || p.down > 0 || /3$/.test(q.act?.id || '') || /3$/.test(p.act?.id || '')) return false;
-    p.used = 1; p.beast = BEAST_T; p.stun = p.block = p.air = p.burn = p.vx = p.vy = p.vz = 0; p.act = null; p.inv = .7; this.gain(p, 35); p.calm = 3; this.cine = { p: p.i, t: 1.3, b: 1 }; this.emit('beast', { p: p.i, x: p.x, y: p.y, z: p.z }); this.near(p, p, 4, { dmg: 40, kb: 8, vy: 4.4, big: 1 }); return true;
+    p.used = 1; p.beast = BEAST_T; p.stun = p.block = p.air = p.burn = p.vx = p.vy = p.vz = 0; p.act = null; p.inv = .7; this.gain(p, 35); p.calm = 3; this.cine = { p: p.i, t: CINE.b, b: 1 }; this.emit('beast', { p: p.i, x: p.x, y: p.y, z: p.z }); this.near(p, p, 4, { dmg: 40, kb: 8, vy: 4.4, big: 1 }); return true;
   }
   // Ra lệnh từ nút bấm; trả về true nếu dùng được
   use(p, k) {
     const c = p.ch.id, A = p.act, ground = p.y <= p.gy, basic = A && /^[aj]\d/.test(A.id), chop = c === 'chop', can = !A || (basic && A.i > 0) || (basic && k === 'dash' && A.t < .08), cd = 1 - Math.min(.4, p.st.cdr / 100), q = this.foe(p);
     if (k === 'ult') { if (p.meter < 100 || !ground || !can) return false;
-      if (FORM[c]) { p.meter = 0; if (p.pas.reset) p.cd1 = p.cd2 = 0; this.start(p, c + '3'); this.cine = { p: p.i, t: 1.1, f: 1 }; p.inv = .9; p.form = FORM[c].t; if (c !== 'thach') p.cd1 = p.cd2 = 0; this.emit('ult', { p: p.i, x: p.x, z: p.z }); this.emit('form', { p: p.i, x: p.x, y: p.y, z: p.z }); return true; }
-      if (this.so.length && (!this.sees(p) || this.to(p, q)[2] > 15)) { this.emit('far', { p: p.i }); return false; } p.meter = 0; if (p.pas.reset) p.cd1 = p.cd2 = 0; this.start(p, c + '3'); this.cine = { p: p.i, t: 1.15 }; p.inv = 2.1; this.emit('ult', { p: p.i, x: p.x, z: p.z }); return true; }
+      if (FORM[c]) { p.meter = 0; if (p.pas.reset) p.cd1 = p.cd2 = 0; this.start(p, c + '3'); this.cine = { p: p.i, t: CINE.f, f: 1 }; p.inv = .9; p.form = FORM[c].t; if (c !== 'thach') p.cd1 = p.cd2 = 0; this.emit('ult', { p: p.i, x: p.x, z: p.z }); this.emit('form', { p: p.i, x: p.x, y: p.y, z: p.z }); return true; }
+      if (this.so.length && (!this.sees(p) || this.to(p, q)[2] > 15)) { this.emit('far', { p: p.i }); return false; } p.meter = 0; if (p.pas.reset) p.cd1 = p.cd2 = 0; this.start(p, c + '3'); this.cine = { p: p.i, t: CINE.u }; p.inv = 2.1; this.emit('ult', { p: p.i, x: p.x, z: p.z }); return true; }
     if (k === 's1') {
       if (c === 'trien' && A?.id === 'trien1' && A.t > .34 && A.t < .58) { this.start(p, 'trien1b'); this.emit('beat', { p: p.i }); return true; }
       if (c === 'khang' && p.mirror && can) { this.start(p, 'khang1b'); return true; }
