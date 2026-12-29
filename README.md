@@ -6,6 +6,8 @@
 
 **Tải cho Android:** https://raw.githubusercontent.com/trienkhoaluan-debug/TRIEN-RUTO/main/dist/NinjaVongAm3D.apk
 
+**iPhone chơi toàn màn hình:** mở link web bằng Safari, vào game rồi bấm nút Chia sẻ > *Thêm vào MH chính*, từ đó mở bằng biểu tượng Ninja Vọng Âm. Game tự khoá khung hình, chụm hai ngón hay chạm đúp không phóng to.
+
 Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết kế, nhiều thứ lấy từ chất liệu Việt Nam (diều sáo, sen, luỹ tre, trống đồng, đèn kéo quân, pháo tết, rồng, nghê).
 
 ![Chọn ninja](docs/img/ninja3d-menu.jpg)
