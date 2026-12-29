@@ -2,8 +2,12 @@ package vn.ninjavongam3d;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.Display;
 import android.view.View;
 import android.view.Window;
@@ -73,7 +77,13 @@ public class Main extends Activity {
 
   @Override public void onRequestPermissionsResult(int code, String[] p, int[] g) {
     if (waiting == null) return;
-    if (g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED) waiting.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE }); else waiting.deny();
+    if (g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED) waiting.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE }); else {
+      waiting.deny();
+      // Đã bấm "Không hỏi lại": máy không hiện bảng xin quyền nữa, phải mở trang cài đặt của app
+      if (!shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO))
+        new AlertDialog.Builder(this).setTitle("Mic đang bị chặn").setMessage("Bấm Mở cài đặt, chọn Quyền > Micrô > Cho phép, rồi quay lại game và bấm Bật mic.").setNegativeButton("Để sau", null)
+          .setPositiveButton("Mở cài đặt", new android.content.DialogInterface.OnClickListener() { @Override public void onClick(android.content.DialogInterface d, int w) { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null))); } }).show();
+    }
     waiting = null;
   }
 

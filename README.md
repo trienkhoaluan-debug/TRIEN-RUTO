@@ -15,7 +15,9 @@ Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 ![Diều: Bão Sáo Diều](docs/img/ninja3d-dieu.jpg)
 ![Sương: Sen Băng](docs/img/ninja3d-suong.jpg)
 ![Tre: Luỹ Tre](docs/img/ninja3d-tre.jpg)
-![Chớp: ba bóng đèn kéo quân](docs/img/ninja3d-clone.jpg)
+![Tuyệt kỹ của Khang: hạc trắng trước mặt trống đồng](docs/img/ninja3d-ult1.jpg)
+![Tuyệt kỹ của Bảo: voi thần](docs/img/ninja3d-ult2.jpg)
+![Chớp: ba phân thân vây quanh đối thủ](docs/img/ninja3d-clone.jpg)
 ![Chớp: Trống Lửa](docs/img/ninja3d-orb.jpg)
 ![Chớp hoá vàng, người nổi hoa văn trống đồng](docs/img/ninja3d-form.jpg)
 ![Chớp: Cầu Kiếm](docs/img/ninja3d-saw.jpg)
@@ -39,9 +41,9 @@ Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 
 **Thế Thân:** đang bị đánh mà nút *Lướt* sáng vàng thì bấm ngay: để lại khúc gỗ, hiện ra sau lưng đối thủ (14 giây hồi). **Bí thuật:** ô trang bị thứ năm, chọn một trong chín phép có nút bấm riêng (Dịch Ảnh, Thiên Thạch, Gọi Linh Thú, Móc Câu, Bùa Chôn, Khói Mù, Hồi Xuân, Cuồng Khí, Ngưng Đọng). **Vượt Tháp:** leo từng tầng đánh với máy, thắng thì chọn một trong ba ấn để mạnh lên, mỗi bốn tầng có trùm, qua tầng 12 vẫn leo tiếp được để phá kỷ lục.
 
-Ở menu có *Hình: nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn nhẹ) và *Camera: chậm / vừa / nhanh / rất nhanh*. Hai người solo phải cùng một phiên bản game.
+Ở menu có *Hình: siêu nhẹ / nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn siêu nhẹ; game cũng tự giảm khi máy đuối) và *Camera: chậm / vừa / nhanh / rất nhanh*. Hai người solo phải cùng một phiên bản game. Trong trận online, góc phải trên hiện độ trễ: có chữ *đường vòng* là hai máy chưa nối thẳng được, đổi một bên sang Wi-Fi thường sẽ nhanh hơn. Tiếng mic chỉ đi được khi đã nối thẳng hoặc qua trạm chuyển tiếp; link mở trong Zalo, Messenger hay bị chặn mic, hãy mở bằng Chrome hoặc Safari.
 
-Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/relay.js` (mạng), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/gild.js` (dạng vàng, dạng rồng, Cầu Kiếm, Rồng Nước), `src/spirit.js` (Hộ Thần, Trống Lửa, dây pháo, đèn kéo quân), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ), `src/tower.js` (Vượt Tháp), `src/arts.js` (hình của Bí thuật), `src/trio.js` (hình của Diều, Sương, Tre), `src/feats.js` (thành tích), `src/town.js` + `src/snow.js` (Phố Đèn, Đền Tuyết).
+Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/rtc.js` + `src/relay.js` (mạng), `src/epic.js` (cảnh tuyệt kỹ), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/gild.js` (dạng vàng, dạng rồng, Cầu Kiếm, Rồng Nước), `src/spirit.js` (Hộ Thần, Trống Lửa, dây pháo), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ), `src/tower.js` (Vượt Tháp), `src/arts.js` (hình của Bí thuật), `src/trio.js` (hình của Diều, Sương, Tre), `src/feats.js` (thành tích), `src/town.js` + `src/snow.js` (Phố Đèn, Đền Tuyết).
 
 ```bash
 npm install

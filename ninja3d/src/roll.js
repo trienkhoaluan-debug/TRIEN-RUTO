@@ -1,6 +1,6 @@
 // Chơi mạng kiểu rollback: máy mình phản hồi ngay, đoán trước nút của bạn; tin thật tới mà khác thì tua lại vài khung và tính lại.
 import { input } from './sim.js';
-const MAX = 24, KEYS = ['atk', 's1', 's2', 'ult', 'dash', 'jump', 'bst', 'sx'], ZERO = Array(11).fill(0), ax = v => Math.round(Math.max(-1, Math.min(1, v || 0)) * 8) || 0;
+const MAX = 24, FAR = 40, KEYS = ['atk', 's1', 's2', 'ult', 'dash', 'jump', 'bst', 'sx'], ZERO = Array(11).fill(0), ax = v => Math.round(Math.max(-1, Math.min(1, v || 0)) * 8) || 0;
 export const pack = i => [ax(i.x), ax(i.z), (i.up ? 1 : 0) | (i.guard ? 2 : 0) | (i.atk ? 4 : 0), ...KEYS.map(k => i.n[k] || 0)];
 const unpack = a => { const i = input(); i.x = a[0] / 8; i.z = a[1] / 8; i.up = a[2] & 1; i.guard = a[2] >> 1 & 1; i.atk = a[2] >> 2 & 1; KEYS.forEach((k, j) => { i.n[k] = a[j + 3]; }); return i; };
 const good = a => Array.isArray(a) && a.length === 11 && a.every(Number.isSafeInteger) && Math.abs(a[0]) <= 8 && Math.abs(a[1]) <= 8 && a[2] >= 0 && a[2] < 8;
@@ -24,10 +24,14 @@ export class Roll {
     const D = this.D;
     this.n++; if (!this.loc[this.f + D]) this.loc[this.f + D] = pack(IN);
     if (this.rb < this.f) { const g = this.rb; this.S.load(this.snaps.get(g)); this.resims += this.f - g; for (let i = g; i < this.f; i++) this.sim(i); } this.rb = Infinity;
-    const adv = this.f - this.rf; let ok = true;
-    if (this.f - this.last > MAX) { ok = false; this.wait++; }
-    else if (this.n % 10 === 0 && adv - this.radv > 2) { /* mình chạy nhanh hơn bạn: nhường một khung */ this.wait = 0; }
-    else { this.sim(this.f++); this.wait = 0; }
+    // lead: mình đang đi trước bạn bao nhiêu khung (đã bù độ trễ mạng). Đi trước nhiều thì nhường dày hơn; tụt lại phía sau (máy yếu, vừa khựng) thì chạy đuổi vài khung một lượt.
+    const lead = (this.f - this.rf - this.radv) / 2, skip = lead > 8 ? 2 : lead > 4 ? 3 : lead > 1.5 ? 8 : 0; let ok = true;
+    if (this.f - this.last > (D > 2 ? FAR : MAX)) { ok = false; this.wait++; }
+    else if (skip && this.n % skip === 0) this.wait = 0;
+    else {
+      this.sim(this.f++); this.wait = 0;
+      for (let k = Math.min(4, this.last - this.f - D >> 1); k > 0; k--) { this.loc[this.f + D] ||= pack(IN); this.sim(this.f++); }
+    }
     for (const [fr, l] of this.late) if (fr <= this.last && fr < this.f) { this.out.push(...l); this.late.delete(fr); }
     const c = Math.min(this.last, this.f - 1) - Math.min(this.last, this.f - 1) % 60; // khung đã chắc chắn, dùng để đối chiếu hai máy
     if (c > 0 && !this.sums.has(c) && this.snaps.has(c)) { const T = JSON.parse(this.snaps.get(c)); this.sums.set(c, T.p.map(p => [p.x, p.y, p.z, p.hp, p.meter].map(v => v.toFixed(3)).join()).join('|') + '|' + T.rs); this.chk = [c, this.sums.get(c)]; }

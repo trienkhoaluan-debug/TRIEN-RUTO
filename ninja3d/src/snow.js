@@ -12,7 +12,7 @@ export function snow(ctx) {
   const leafAt = [], rocks = [], pines = [], small = [], glowG = [];
   const cap = (x, y, z, w, d, h = .12) => { const g = new T.BoxGeometry(w * 2, h, d * 2, Math.max(2, Math.round(w * 2)), 1, Math.max(2, Math.round(d * 2))), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setY(i, p.getY(i) - .05 * (.5 + .5 * Math.sin((x + p.getX(i)) * 5 + (z + p.getZ(i)) * 4))); g.computeVertexNormals(); add('snow', g.translate(x, y, z)); };
   // Tán thông: ba tầng nón lá phủ tuyết ở mép trên
-  const cone = (r, h, y, n = 11) => { const g = new T.ConeGeometry(r, h, n * 2, 3, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), a = Math.atan2(Z, X), k = .5 - Y / h, w = 1 + (Math.round(a / PI * n) & 1 ? -.16 : .1) * k; p.setXYZ(i, X * w, Y - k * k * .22, Z * w); } g.computeVertexNormals(); return g.translate(0, y, 0); };
+  const cone = (r, h, y, n = 8) => { const g = new T.ConeGeometry(r, h, n * 2, 3, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), a = Math.atan2(Z, X), k = .5 - Y / h, w = 1 + (Math.round(a / PI * n) & 1 ? -.16 : .1) * k; p.setXYZ(i, X * w, Y - k * k * .22, Z * w); } g.computeVertexNormals(); return g.translate(0, y, 0); };
   for (const s of M.solid) {
     if (s.k === 'terr') { add('wall', boxUV(box(s.w * 2, s.h - .1, s.d * 2), 2).translate(s.x, (s.h - .1) / 2, s.z)); add('stone', box(s.w * 2 + .18, .16, s.d * 2 + .18).translate(s.x, s.h - .08, s.z)); }
     else if (s.k === 'step') { add('stone', box(s.w * 2, s.h, s.d * 2).translate(s.x, s.h / 2 - .02, s.z)); }

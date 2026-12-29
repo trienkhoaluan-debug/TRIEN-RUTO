@@ -6,7 +6,7 @@ let slot = 0; // tủ đồ: đang xem loại nào
 
 // ---------- Hồ sơ lưu trong máy ----------
 const int = (v, a, b, d) => (Number.isInteger(v) && v >= a && v <= b ? v : d), K = 'ninjava3d';
-const cfg = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch { /* dữ liệu hỏng thì làm mới */ } const nw = o.v >= 3, v4 = o.v >= 4; /* bản mới: mở lần đầu thì giới thiệu ninja và sân mới */ return { v: 5, me: nw ? int(o.me, 0, CHARS.length - 1, 6) : 6, foe: nw ? int(o.foe, 0, CHARS.length - 1, 7) : 7, lvl: v4 ? int(o.lvl, 0, 3, 1) : int(o.lvl, 0, 2, 0) + 1, /* 0 là tập */ sens: o.v === 5 ? int(o.sens, 0, 3, 2) : 2, gfx: int(o.gfx, 0, 2, 1), stage: nw ? int(o.stage, 0, MAPS.length - 1, 2) : 2, name: String(o.name || '').slice(0, 12), snd: o.snd !== false, eq: o.eq !== false, on: clean(o.on || [3, 4, 0, 5]), hint: v4 && !!o.hint, run: okRun(o.run), best: int(o.best, 0, 999, 0), bk: book(o.bk) }; })(); let rec = fresh();
+const cfg = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch { /* dữ liệu hỏng thì làm mới */ } const nw = o.v >= 3, v4 = o.v >= 4; /* bản mới: mở lần đầu thì giới thiệu ninja và sân mới */ return { v: 5, me: nw ? int(o.me, 0, CHARS.length - 1, 6) : 6, foe: nw ? int(o.foe, 0, CHARS.length - 1, 7) : 7, lvl: v4 ? int(o.lvl, 0, 3, 1) : int(o.lvl, 0, 2, 0) + 1, /* 0 là tập */ sens: o.v === 5 ? int(o.sens, 0, 3, 2) : 2, gq: int(o.gq, 0, 3, Number.isInteger(o.gfx) ? Math.min(3, o.gfx + 1) : (navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4 && !/iPhone|iPad/.test(navigator.userAgent) ? 1 : 2), stage: nw ? int(o.stage, 0, MAPS.length - 1, 2) : 2, name: String(o.name || '').slice(0, 12), snd: o.snd !== false, eq: o.eq !== false, on: clean(o.on || [3, 4, 0, 5]), hint: v4 && !!o.hint, run: okRun(o.run), best: int(o.best, 0, 999, 0), bk: book(o.bk) }; })(); let rec = fresh();
 const save = () => { try { localStorage.setItem(K, JSON.stringify(cfg)); } catch { /* chế độ riêng tư */ } }, esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), nm = () => cfg.name || (L && !L.host ? 'Khách' : 'Chủ phòng');
 const gear = () => cfg.on.slice(), rndGear = () => SLOTS.map(([k]) => Math.random() * ITEMS[k].length | 0), item = (g, i) => ITEMS[SLOTS[i][0]][g[i]]; let botG = rndGear();
 // Luôn chơi ngang: màn hình đang dọc thì xoay cả game 90 độ
@@ -40,7 +40,7 @@ function showBook() { const b = cfg.bk, n = b.w[cfg.me], s = stars(n), nx = STAR
 function menu() {
   const c = CHARS[cfg.me]; const w = view === 'bot' ? cfg.foe : cfg.me; $('pick').setAttribute('aria-label', view === 'bot' ? 'Chọn đối thủ' : 'Chọn ninja'); if (!$('pick').firstChild) $('pick').innerHTML = CHARS.map((c, i) => `<button data-i="${i}" style="--c:${c.col}"><img src="${FACE[i] || ''}" alt=""><span>${c.name}</span><u></u></button>`).join(''); [...$('pick').children].forEach((b, i) => { b.setAttribute('aria-pressed', i === w); b.lastChild.textContent = '★'.repeat(stars(cfg.bk.w[i])); });
   $('who').style.setProperty('--c', c.col); $('who').innerHTML = `<h2>${c.name}<button id="toBook">Thành tích ${cfg.bk.d.length}/${FEATS.length}</button></h2><p>${c.role}. Linh thú: ${c.beast}, hoá thú thì hai chiêu mạnh hẳn lên</p><ul>${c.skills.map((s, i) => `<li>${icon(c.id + (i + 1))}<span><b>${s[0]}:</b> ${s[1]}</span></li>`).join('')}</ul>`;
-  $('foe').textContent = CHARS[cfg.foe].name; seg('lvl', ['Tập', 'Dễ', 'Vừa', 'Khó'], cfg.lvl); seg('stg', MAPS.map(m => m.n), cfg.stage); seg('eqb', ['Có trang bị', 'Tay trắng'], cfg.eq ? 0 : 1); $('sens').textContent = 'Camera: ' + ['chậm', 'vừa', 'nhanh', 'rất nhanh'][cfg.sens]; $('gfx').textContent = 'Hình: ' + ['nhẹ', 'vừa', 'đẹp'][cfg.gfx]; $('bn').textContent = !cfg.lvl ? 'Đối thủ đứng yên cho bạn tập, có chỉ từng bước. Không tính giờ, không thua.' : cfg.eq ? 'Đối thủ mang ' + botG.map((_, i) => item(botG, i).n).join(', ') + '.' : 'Cả hai không mang gì, chỉ hơn nhau ở tay nghề.';
+  $('foe').textContent = CHARS[cfg.foe].name; seg('lvl', ['Tập', 'Dễ', 'Vừa', 'Khó'], cfg.lvl); seg('stg', MAPS.map(m => m.n), cfg.stage); seg('eqb', ['Có trang bị', 'Tay trắng'], cfg.eq ? 0 : 1); $('sens').textContent = 'Camera: ' + ['chậm', 'vừa', 'nhanh', 'rất nhanh'][cfg.sens]; $('gfx').textContent = 'Hình: ' + ['siêu nhẹ', 'nhẹ', 'vừa', 'đẹp'][cfg.gq]; $('bn').textContent = !cfg.lvl ? 'Đối thủ đứng yên cho bạn tập, có chỉ từng bước. Không tính giờ, không thua.' : cfg.eq ? 'Đối thủ mang ' + botG.map((_, i) => item(botG, i).n).join(', ') + '.' : 'Cả hai không mang gì, chỉ hơn nhau ở tay nghề.';
   $('snd').textContent = cfg.snd ? 'Tắt tiếng' : 'Bật tiếng'; if (view === 'shop') shop(); $('pick').hidden = !/main|lobby|tower|bot|book/.test(view) || view === 'tower' && !!cfg.run; if (view === 'tower') tower(); if (view === 'book') showBook(); if (L) lobby(); const lf = $('pick').hidden ? 0 : ($('pick').offsetWidth + 22) / (W || 844); room = Math.max(.2, 1 - lf - ($('side').offsetWidth + 28) / (W || 844)); free = room + lf * 2;
 }
 const fmt = (k, v) => `${STAT[k][0]} ${v > 0 ? '+' : ''}${String(v).replace('.', ',')}${STAT[k][1]}`;
@@ -62,7 +62,7 @@ $('stgL').onclick = e => { const b = e.target.closest('button'); if (!b || !L?.h
 $('eqs').onclick = e => { const b = e.target.closest('button'); if (!b || !L?.host) return; cfg.eq = b.dataset.i === '0'; L.rdy = 0; save(); sfx('ui'); lobby(); gossip(); };
 $('who').onclick = e => { if (e.target.closest('#toBook')) { sfx('ui'); go('book'); } };
 $('sens').onclick = () => { cfg.sens = (cfg.sens + 1) % 4; save(); sfx('ui'); menu(); };
-$('gfx').onclick = () => { cfg.gfx = (cfg.gfx + 1) % 3; save(); sfx('ui'); V.level(cfg.gfx); menu(); };
+$('gfx').onclick = () => { cfg.gq = (cfg.gq + 1) % 4; save(); sfx('ui'); V.level(cfg.gq); menu(); };
 $('snd').onclick = () => { cfg.snd = !cfg.snd; setAudio({ sfx: cfg.snd, music: cfg.snd }); save(); menu(); };
 $('toBot').onclick = () => { sfx('ui'); go('bot'); }; $('toNet').onclick = () => { sfx('ui'); go('net'); }; $('toTower').onclick = () => { sfx('ui'); go('tower'); }; $('toShop').onclick = $('gearL').onclick = () => { sfx('ui'); slot = 0; go('shop'); }; $('back').onclick = () => { sfx('ui'); if (view === 'shop' && L) return go('lobby'); if (net) leave(); go('main'); };
 for (const n of ['name', 'name2']) { $(n).value = cfg.name; $(n).oninput = e => { cfg.name = e.target.value.trim().slice(0, 12); $(n === 'name' ? 'name2' : 'name').value = cfg.name; save(); if (L) { lobby(); gossip(); } }; }
@@ -70,35 +70,40 @@ for (const n of ['name', 'name2']) { $(n).value = cfg.name; $(n).oninput = e => 
 
 // ---------- Chơi mạng ----------
 async function open(code) {
-  if (net) return; const b = [$('mk'), $('jn')]; b.forEach(x => { x.disabled = true; }); $(code ? 'jn' : 'mk').textContent = code ? 'Đang tìm…' : 'Đang nối…'; const N = net = new Net({ data, leave: gone, path: () => { if (L && view === 'lobby') path(); }, voice: (id, on) => { if (on) toast((L?.foe?.name || 'Bạn của bạn') + ' đã bật mic.'); } });
+  if (net) return; const b = [$('mk'), $('jn')]; b.forEach(x => { x.disabled = true; }); $(code ? 'jn' : 'mk').textContent = code ? 'Đang tìm…' : 'Đang nối…'; const N = net = new Net({ data, leave: gone, path: () => { if (L && view === 'lobby') path(); } });
   try { if (code) await N.join(code); else await N.host(); if (net === N) { L = { host: !code, m: 0, rdy: 0, foe: null, go: null, id: code ? 'host' : null }; go('lobby'); gossip(); } } catch (e) { N.close(); if (net === N) { net = null; toast(e.message); } }
   b.forEach(x => { x.disabled = false; }); $('mk').textContent = 'Tạo phòng'; $('jn').textContent = 'Vào phòng';
 }
-function path() { const r = net?.rtt.get(L?.id); $('ln').textContent = L.foe ? (net.isDirect(L.id) ? 'Đã nối trực tiếp' : 'Đã nối qua đường vòng') + (r ? `, trễ ${Math.round(r / 2)} ms. ` : '. ') + 'Cả hai bấm Sẵn sàng là đấu.' : L.host ? 'Gửi link hoặc mã cho bạn của bạn, rồi quay lại đây chờ.' : 'Đang chờ chủ phòng…'; }
+function path() { const r = net?.rtt.get(L?.id); $('ln').textContent = L.foe ? (net.way(L.id) ? (net.way(L.id) === 'trực tiếp' ? 'Đã nối trực tiếp' : 'Đã nối qua trạm chuyển tiếp') : 'Đang đi đường vòng, chờ vài giây để nối thẳng') + (r ? `, trễ ${Math.round(r / 2)} ms. ` : '. ') + 'Cả hai bấm Sẵn sàng là đấu.' : L.host ? 'Gửi link hoặc mã cho bạn của bạn, rồi quay lại đây chờ.' : 'Đang chờ chủ phòng…'; }
 $('mk').onclick = () => { sfx('ui'); open(); }; $('jn').onclick = () => { const c = $('jc').value.trim().toUpperCase(); if (!/^[A-Z0-9]{5}$/.test(c)) return toast('Mã phòng gồm 5 chữ hoặc số.'); sfx('ui'); open(c); };
-function leave() { net?.close(); net = null; L = null; R = null; mic = false; drawMic(); }
+function leave() { foeMic = 0; net?.close(); net = null; L = null; R = null; mic = false; drawMic(); }
 const lobbyView = () => { S = null; tr = null; R = null; V.clear(); $('hud').hidden = $('end').hidden = true; $('menu').hidden = false; };
-function gone(id) { if (!L || (L.host && id !== L.id)) return; toast((L.foe?.name || 'Bạn kia') + ' đã rời phòng.'); L.foe = null; L.go = null; L.rdy = 0; L.id = null; net.roster([]); const h = L.host; if (S && R) lobbyView(); if (!h) { leave(); go('net'); } else go('lobby'); }
-function gossip() { if (L && net) net.send({ k: 'me', name: nm(), ch: cfg.me, g: gear(), rdy: L.rdy, m: L.m, eq: L.host ? cfg.eq : undefined, st: L.host ? cfg.stage : undefined, go: L.host ? L.go : null }, L.id || undefined); }
+function gone(id) { if (!L || (L.host && id !== L.id)) return; toast((L.foe?.name || 'Bạn kia') + ' đã rời phòng.'); L.foe = null; L.go = null; L.rdy = 0; L.id = null; heardMic(0); const h = L.host; if (S && R) lobbyView(); if (!h) { leave(); go('net'); } else go('lobby'); }
+function gossip() { if (L && net) net.send({ k: 'me', name: nm(), ch: cfg.me, g: gear(), rdy: L.rdy, m: L.m, v: mic ? 1 : 0, eq: L.host ? cfg.eq : undefined, st: L.host ? cfg.stage : undefined, go: L.host ? L.go : null }, L.id || undefined); }
 setInterval(gossip, 350);
 function data(id, d) {
   if (!L) return; if (L.host && L.id && id !== L.id) { if (d.k === 'me') net.send({ k: 'no' }, id); return; }
   heardAt = performance.now();
   if (d.k === 'no') { toast('Phòng này đã đủ hai người.'); leave(); go('net'); }
   else if (d.k === 'me') {
-    const first = !L.foe, f = { name: String(d.name || 'Bạn').slice(0, 12), ch: CHARS[d.ch] ? d.ch : 0, g: clean(d.g), rdy: Number.isInteger(d.rdy) ? d.rdy : 0 }; if (first) { L.id = id; heardAt = performance.now(); net.roster([id]); sfx('go'); if (navigator.vibrate) navigator.vibrate(60); }
+    const first = !L.foe, f = { name: String(d.name || 'Bạn').slice(0, 12), ch: CHARS[d.ch] ? d.ch : 0, g: clean(d.g), rdy: Number.isInteger(d.rdy) ? d.rdy : 0 }; if (first) { L.id = id; heardAt = performance.now(); sfx('go'); if (navigator.vibrate) navigator.vibrate(60); }
+    heardMic(d.v === 1 ? 1 : 0);
     let chg = first || JSON.stringify(f) !== JSON.stringify(L.foe); L.foe = f; if (!L.host && typeof d.eq === 'boolean' && d.eq !== L.eq) { L.eq = d.eq; chg = true; } if (!L.host && MAPS[d.st] && d.st !== L.st) { L.st = d.st; chg = true; }
     if (!L.host && !d.go && Number.isInteger(d.m) && !S) L.m = d.m;
-    const G = d.go; if (!L.host && G && Number.isInteger(G.m) && G.m > L.m && Array.isArray(G.c) && G.c.length === 2 && G.c.every(c => CHARS[c?.c])) { L.m = G.m; return fight(G.c.map(c => ({ c: c.c, g: c.g ? clean(c.g) : null })), MAPS[G.st] ? G.st : 0, 1, G.d === 5 ? 5 : 2, G.s | 0); }
-    if (L.host && !building && (!S || S.phase === 'over') && L.rdy > L.m && f.rdy > L.m) { L.m++; L.go = { m: L.m, c: [{ c: cfg.me, g: cfg.eq ? gear() : null }, { c: f.ch, g: cfg.eq ? f.g : null }], st: cfg.stage, s: Math.random() * 1e9 | 0, d: net.isDirect(id) ? 2 : 5 }; gossip(); return fight(L.go.c, L.go.st, 0, L.go.d, L.go.s); }
+    const G = d.go; if (!L.host && G && Number.isInteger(G.m) && G.m > L.m && Array.isArray(G.c) && G.c.length === 2 && G.c.every(c => CHARS[c?.c])) { L.m = G.m; return fight(G.c.map(c => ({ c: c.c, g: c.g ? clean(c.g) : null })), MAPS[G.st] ? G.st : 0, 1, Number.isInteger(G.d) && G.d >= 2 && G.d <= 5 ? G.d : 5, G.s | 0); }
+    if (L.host && !building && (!S || S.phase === 'over') && L.rdy > L.m && f.rdy > L.m) { L.m++; L.go = { m: L.m, c: [{ c: cfg.me, g: cfg.eq ? gear() : null }, { c: f.ch, g: cfg.eq ? f.g : null }], st: cfg.stage, s: Math.random() * 1e9 | 0, d: ahead(id) }; gossip(); return fight(L.go.c, L.go.st, 0, L.go.d, L.go.s); }
     if (chg) { if (view === 'lobby') lobby(); if (!$('end').hidden) endNote(); }
   } else R?.recv(d);
 }
+// Số khung đệm nút bấm: mạng càng xa càng đệm nhiều cho đỡ giật
+const ahead = id => Math.min(5, Math.max(net.isDirect(id) ? 2 : 4, 1 + Math.round((net.rtt.get(id) || 0) / 2 / 16.7 * .35)));
+let foeMic = 0; const heardMic = v => { if (v === foeMic) return; foeMic = v; net?.speak(!!v); if (v) toast((L?.foe?.name || 'Bạn của bạn') + ' đã bật mic.'); };
 function fight(c, st, who, D, seed) { L.rdy = 0; TW = null; const m = L.m; start(c[0], c[1], st, who, seed, () => { if (!L || L.m !== m) return; R = new Roll(S, who, m, d => net?.send(d, L?.id || undefined), D); names = who ? [L.foe?.name || '', nm()] : [nm(), L.foe?.name || '']; bars(); }); }
 $('rdy').onclick = () => { sfx('ui'); L.rdy = L.rdy > L.m ? 0 : L.m + 1; lobby(); gossip(); };
 $('share').onclick = async () => { const web = /^https?:$/.test(location.protocol) && !/androidplatform/.test(location.host), url = `${web ? location.origin + location.pathname : WEB}#${net.code}`, text = `Solo Ninja Vọng Âm 3D với tao! Mã phòng: ${net.code}`; try { if (navigator.share) return await navigator.share({ text, url }); } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Đã chép link mời. Dán vào Zalo hoặc Messenger để gửi.'); } catch { toast('Máy không cho chép. Hãy gửi mã phòng: ' + net.code); } };
+setInterval(() => { const e = $('png'), r = net?.rtt.get(L?.id), on = !!(R && S && r); e.hidden = !on; if (!on) return; const m = Math.round(r / 2); e.textContent = `${m} ms${net.way(L.id) === 'trực tiếp' ? '' : net.way(L.id) ? ' (chuyển tiếp)' : ' (đường vòng)'}`; e.className = m < 90 ? '' : m < 180 ? 'mid' : 'bad'; }, 1000);
 function drawMic() { for (const i of ['micL', 'mic']) { $(i).textContent = mic ? 'Tắt mic' : 'Bật mic'; $(i).classList.toggle('on', mic); } $('mic').hidden = !net; }
-$('micL').onclick = $('mic').onclick = async () => { if (!net) return; const N = net; try { const v = await N.mic(!mic); if (net === N) { mic = v; if (v) setTimeout(() => { if (net === N && mic && L?.foe && !N.isDirect(L.id)) toast('Mạng này chặn tiếng mic. Vẫn đấu được; muốn nói chuyện thì gọi Zalo song song nhé.'); }, 14000); } } catch (e) { mic = false; toast(e.message); } drawMic(); };
+$('micL').onclick = $('mic').onclick = async () => { if (!net) return; const N = net; try { if (!mic) toast('Đang mở mic, bấm Cho phép nếu máy hỏi.'); const v = await N.mic(!mic); if (v) toast('Mic đã bật.'); if (net === N) { mic = v; if (v) setTimeout(() => { if (net === N && mic && L?.foe && !N.isDirect(L.id)) toast('Hai máy chưa nối thẳng được nên chưa truyền được tiếng. Thử một bên đổi sang Wi-Fi; vẫn đấu được bình thường.'); }, 16000); } } catch (e) { mic = false; toast(e.message); } drawMic(); };
 
 // ---------- Trận đấu ----------
 const PAD = [['atk', 'Đánh', 0, 0, 88], ['jump', 'Nhảy', 98, 0, 62], ['dash', 'Lướt', 86, 70, 60], ['grd', 'Đỡ', 6, 98, 60], ['s1', '', 170, 0, 70], ['s2', '', 156, 76, 70], ['ult', '', 88, 142, 80], ['bst', 'Hoá thú', 2, 168, 68], ['sx', '', 232, 62, 58]];
@@ -110,7 +115,7 @@ function lessons() {
     ['Lại gần, bấm Đánh liên tục', 'Trúng 4 đòn liền thì hất tung đối thủ', () => tr.combo >= 4], [`Dùng ${n[0][0]}`, n[0][1], () => did(id + 1) && (id !== 'chop' || did('chop1b')) || did('chopA')], [`Dùng ${n[1][0]}`, n[1][1], () => did(id + 2) && (id !== 'chop' || did('chop2c')) || did('chopB')],
     ['Giữ Đỡ', 'Đỡ đúng lúc sắp trúng đòn thì đối thủ choáng', () => tr.grd > .5], ['Lướt để né', 'Có số lần giới hạn, tự hồi', () => did('dash')]];
   if (S.map.X) L.push([...S.map.up, () => S.p[me].gy > 4 && S.p[me].y <= S.p[me].gy], ['Ăn một quả phát sáng', 'Đỏ hồi máu, xanh thêm năng lượng. Vàng ở trên cao giữa sân', () => tr.pick > 0]);
-  if (id === 'chop') { L[3][0] = `${n[0][0]}: bấm, đợi ba bóng vây quanh, bấm lần nữa`; L[4][0] = `${n[1][0]}: ném, rồi bấm lần nữa`; }
+  if (id === 'chop') { L[3][0] = `${n[0][0]}: bấm, đợi ba phân thân vây quanh, bấm lần nữa`; L[4][0] = `${n[1][0]}: ném, rồi bấm lần nữa`; }
   L.push([`Tung ${n[2][0]}`, 'Nút sáng rực là dùng được. Phải thấy đối thủ', () => did(id + 3)]); if (id === 'chop') L.push(['Đang vàng, bấm chiêu 1: Cầu Kiếm', 'Trúng là nghiền 3 giây rồi nổ. Hết vàng thì bấm Kim Lôi lại', () => did('chopA')], ['Đang vàng, bấm chiêu 2: Thập Kiếm', 'Mười kiếm cắm quanh đối thủ, lướt chém qua từng thanh', () => did('chopB')]); return L;
 }
 function train(dt) {
@@ -120,6 +125,7 @@ function train(dt) {
 }
 function tipBox() { const l = tr?.l[tr.i]; $('tip').hidden = !tr; if (!tr) return; $('tip').className = ''; $('tip').innerHTML = l ? `${tr.i + 1}/${tr.l.length}. ${l[0]}<small>${l[1]}</small>` : 'Biết hết rồi đó! Cứ tập thoải mái<small>Bấm dấu X để ra, rồi chọn Dễ, Vừa hoặc Khó</small>'; }
 function start(a, b, st, who, seed, then) {
+  if (V.weak > 1 && cfg.gq) { cfg.gq--; save(); V.level(cfg.gq); toast('Máy hơi đuối nên game tự chuyển sang hình ' + ['siêu nhẹ', 'nhẹ', 'vừa'][cfg.gq] + '. Đổi lại được ở menu.'); }
   document.activeElement?.blur?.(); building = true; S = null; R = null; $('load').className = 'dim'; $('lt').textContent = 'Hai bên đang vào sân'; $('load').hidden = false; $('menu').hidden = $('end').hidden = $('wait').hidden = true; const L0 = L;
   setTimeout(() => { // chờ một nhịp cho màn chờ hiện ra rồi mới dựng nhân vật
     building = false; $('load').hidden = true; if (L0 !== L) { $('menu').hidden = false; return; }
@@ -153,6 +159,7 @@ function finish() { const a = S.p[me], b = S.p[1 - me], w = a.wins >= b.wins ? a
 const pasState = (p, k) => ((k.startsWith('x_') ? p.cdx > 0 && 'off' : { sub: S.canSub(p) ? 'hot' : p.sub > 0 && 'off', over: p.meter >= 100 && 'hot', reap: S.foe(p).hp < S.foe(p).max * .35 && 'hot', ward: p.wT > 0 && 'off', daze: p.dzT > 0 && 'off', steady: p.stT > 0 && 'off', undying: p.god > 0 && p.saved ? 'hot' : p.saved && 'off', kim: p.god > 0 && p.kimU ? 'hot' : p.kimU && 'off', iron: p.sp > 0 ? 'hot' : p.ironU && 'off', shadow: p.nx && 'hot', regen: p.calm > 3 && p.hp < p.max && 'hot', fang: p.hp < p.max * .35 && 'hot' }[k]) || '');
 let hn = 0, hdt = 0;
 function hud(dt) { // thanh máu, nút: cập nhật cách khung cho nhẹ máy; dấu chỉ đối thủ thì khung nào cũng vẽ
+  $('hud').classList.toggle('cine', !!S.cine);
   marks(S.p[me]); hdt += dt; if (hn ^= 1) return; dt = hdt; hdt = 0;
   S.p.forEach((p, i) => { const h = p.hp / p.max, e = $('h' + i); if (p.stun <= 0 || h > lag[i]) lag[i] += (h - lag[i]) * Math.min(1, dt * 6); e.children[1].style.transform = `scaleX(${h})`; e.children[0].style.transform = `scaleX(${Math.max(h, lag[i])})`; e.classList.toggle('low', h < AWAKE); $('g' + i).firstChild.style.transform = `scaleX(${Math.max(0, p.gp / 100)})`; const m = $('m' + i); m.firstChild.style.transform = `scaleX(${p.meter / 100})`; m.classList.toggle('full', p.meter >= 100); e.parentNode.querySelector('.sta').textContent = p.god > 0 ? 'Bất tử ' + p.god.toFixed(1).replace('.', ',') : p.form > 0 ? FORM[p.ch.id].n + ' ' + p.form.toFixed(1).replace('.', ',') : p.sp > 0 ? 'Khiên ' + Math.ceil(p.sp) : p.rage > 0 ? 'Cuồng Khí ' + Math.ceil(p.rage) : p.hot > 0 ? 'Đang hồi máu' : p.deep > 0 ? 'Bị ngưng đọng' : S.hidden(p) ? (i === me ? 'Đang núp ' + Math.ceil(9 - p.hid) : 'Mất dấu') : p.burn > 0 && p.slow > .2 ? 'Cháy, chậm' : ''; e.parentNode.querySelectorAll('.ps span').forEach(x => { const c = pasState(p, x.dataset.p); if (x.className !== c) x.className = c; }); [...e.parentNode.querySelectorAll('.pip')].forEach((x, k) => x.classList.toggle('on', p.wins > k)); const c = $('c' + i), t = p.combo > 1 ? p.combo + '' : ''; if (c.dataset.v !== t + p.comboDmg) { c.dataset.v = t + p.comboDmg; c.innerHTML = t ? `${t} đòn<small>${p.comboDmg} sát thương</small>` : ''; } });
   $('clk').textContent = tr ? '∞' : Math.max(0, Math.ceil(S.left)); const p = S.p[me], cd = 1 - Math.min(.4, p.st.cdr / 100), fk = p.form > 0 ? FORM[p.ch.id].cd : 1, out = p.blade || S.shots.some(s => s.k === 'blade' && s.o === me), again = { s1: p.ch.id === 'khang' ? p.mirror : p.ch.id === 'chop' && S.minis.some(m => m.k === 'orb' && m.o === me && !m.s), s2: p.ch.id === 'chop' && out };
@@ -172,19 +179,19 @@ function marks(p) {
 }
 let gateT = 0;
 function pump(dt) { // tính trận; tách khỏi phần vẽ
-  read(); acc = Math.min(.2, acc + dt); let ok = true;
+  read(); acc = Math.min(.25, acc + dt); let ok = true;
   while (acc >= STEP) { acc -= STEP; if (R) ok = R.tick(IN); else { S.p[0].in = IN; S.p[1].in = tr ? bot.o : bot.think(S, S.p[1], STEP); if (tr) train(STEP); S.step(); } }
   events(R ? R.out : S.ev); if (S.phase === 'over') { if ((shownSt += dt) > 1 && $('end').hidden) finish(); } else shownSt = 0;
   if (R) { const q = performance.now() - heardAt, w = (!ok && R.wait > 24) || q > 1500; gateT = w ? gateT + dt : 0; $('wait').hidden = !w || S.phase === 'over'; if (w) $('wait').textContent = `Đang chờ ${names[1 - me]}…`; if (q > 20000 && !document.hidden) gone(L.id); }
 }
 function shown() { const m = { c: cfg.me, g: gear() }; if (view === 'tower' && cfg.run) { const F = floor(cfg.run.seed, cfg.run.f, cfg.run.me), a = { c: cfg.run.me, g: gear() }; return cfg.run.ask ? [a] : [a, { c: F.c, g: F.g, alt: 0 }]; } if (view === 'lobby' && L?.foe) return [m, { c: L.foe.ch, g: L.foe.g, alt: L.foe.ch === cfg.me ? 1 : 0 }]; if (view === 'bot') return [cfg.eq ? m : { ...m, g: null }, { c: cfg.foe, g: cfg.eq ? botG : null, alt: cfg.foe === cfg.me ? 1 : 0 }]; return [m]; }
 let odd = 0;
-function loop(t) { requestAnimationFrame(loop); if (V.half && (odd ^= 1)) return; const dt = Math.min(.05, Math.max(.001, (t - prev) / 1000)); prev = t; if (building) return; if (!S) return V.menu(shown(), dt, free, spin, room); pump(dt); if (S) { V.frame(S, dt); hud(dt); } }
+function loop(t) { requestAnimationFrame(loop); if (V.half && (odd ^= 1)) return; const real = Math.max(.001, (t - prev) / 1000), dt = Math.min(.05, real); prev = t; if (building) return; if (!S) return V.menu(shown(), dt, free, spin, room); pump(Math.min(.25, real)); /* máy vẽ chậm vẫn phải tính trận đúng giờ, nếu không cả hai máy cùng bị kéo chậm */ if (S) { V.frame(S, dt); hud(dt); } }
 
 (async () => {
   try { V = new View($('c')); } catch { $('lt').textContent = 'Máy này không mở được đồ hoạ 3D. Hãy cập nhật trình duyệt rồi thử lại.'; return; }
   for (let i = 0; ; i++) { try { await load(globalThis.NVA_DATA || 'data.bin', p => { $('lb').style.width = p * 85 + '%'; }); break; } catch { if (i > 2) { $('lt').innerHTML = 'Mạng yếu nên chưa tải xong. <button class="go s" onclick="location.reload()">Tải lại</button>'; return; } await new Promise(r => setTimeout(r, 900)); } }
-  $('lt').textContent = 'Đang dựng nhân vật'; V.setStage(0); await Promise.all(wait); $('lb').style.width = '100%'; V.layer = $('nums'); V.level(cfg.gfx); layout(); await new Promise(r => setTimeout(r, 30));
+  $('lt').textContent = 'Đang dựng nhân vật'; V.setStage(0); await Promise.all(wait); $('lb').style.width = '100%'; V.layer = $('nums'); V.level(cfg.gq); layout(); await new Promise(r => setTimeout(r, 30));
   if (globalThis.__T) globalThis.__T = { get S() { return S; }, V, IN, tap, held, cfg, menu, get bot() { return bot; }, get R() { return R; }, get net() { return net; }, get L() { return L; } };
   setAudio({ sfx: cfg.snd, music: cfg.snd }); $('menu').hidden = false; go('main'); prev = performance.now(); requestAnimationFrame(loop); requestAnimationFrame(() => requestAnimationFrame(() => { $('load').hidden = true; })); const h = location.hash.slice(1).toUpperCase(); if (/^[A-Z0-9]{5}$/.test(h)) { $('jc').value = h; go('net'); open(h); }
 })();

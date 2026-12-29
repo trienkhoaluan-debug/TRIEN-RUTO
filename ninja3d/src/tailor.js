@@ -2,6 +2,16 @@
 import * as T from 'three'; import { H, mesh } from './pack.js';
 const J = n => H.joints.indexOf(n), key = (p, i) => `${Math.round(p[i * 3] * 5e3)},${Math.round(p[i * 3 + 1] * 5e3)},${Math.round(p[i * 3 + 2] * 5e3)}`;
 const info = new Map();
+// Mặt của Chớp: má và quai hàm đầy, cằm tròn, mũi rộng đầu tròn, môi dày, mắt hẹp hiền. Dùng chung cho da, lông mày.
+export function visage(x, y, z, brow = 0) {
+  if (y < 1.555 || y > 1.83 || Math.abs(x) > .125) return [x, y, z]; const a = Math.abs(x), g = (v, c, w) => Math.exp(-(((v - c) / w) ** 2)), S = (p, q, v) => { const k = Math.max(0, Math.min(1, (v - p) / (q - p))); return k * k * (3 - 2 * k); }, f = S(-.03, .03, z), nose = g(y, 1.652, .017) * S(.026, .012, a) * S(.082, .094, z), mouth = g(y, 1.624, .013) * S(.04, .024, a) * S(.06, .075, z);
+  let X = x * (1 + f * (.085 * g(y, 1.6, .026) + .085 * g(y, 1.645, .034)) * S(.004, .03, a)), Y = y, Z = z;
+  X *= 1 + .56 * nose; Z -= .0095 * nose + .006 * g(y, 1.685, .016) * S(.016, .004, a) * S(.07, .085, z); Y += .0018 * nose; // mũi
+  X *= 1 - .1 * mouth; Y += (y - 1.6235) * .2 * mouth; Z -= .0022 * mouth * g(a, 0, .022); // môi
+  Z -= .003 * g(y, 1.588, .014) * S(.05, .075, z); Y -= .009 * S(1.625, 1.575, y) * f; // cằm tròn, dài hơn một chút
+  if (brow) { Y = 1.7135 + (y - 1.7135) * .86 + .0056 * (1 - a / .062) + .0022 * g(a, .042, .014) - .003 * S(.048, .064, a); Z += .0012; } else { const e = Math.hypot((a - .032) / .021, (y - 1.6985) / .017); if (z > .05) { const k = Math.exp(-(e ** 4)); Y += (1.6975 - y) * .24 * k; Z += .0016 * k; } }
+  return [X, Y, Z];
+}
 // 's' là nam trẻ mảnh khảnh, 'm' là nam dáng gọn, 'b' là nam vạm vỡ, 'f' là nữ
 function shape(sex) {
   const m = mesh('body_' + (sex === 'b' || sex === 's' ? 'm' : sex)); if (sex !== 'm' && sex !== 's') return m; const pos = m.pos.slice(), S = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
@@ -12,7 +22,7 @@ function shape(sex) {
     if (y > .96 && y < 1.5 && a < .26) { const k = S(.96, 1.12, y) * (1 - S(1.44, 1.5, y)), t = 1 - S(.16, .26, a); x *= 1 - .1 * k * t; z = -.03 + (z + .03) * (1 - .2 * k * t); }
     if (y < .97 && y > .1) { const c = Math.sign(x) * .1, k = 1 - .15 * S(.97, .82, y) * S(.1, .24, y); x = c + (x - c) * k; z = -.02 + (z + .02) * k; }
     if (y > 1.46 && y < 1.62 && a < .12) { const k = 1 - .13 * S(1.46, 1.53, y) * (1 - S(1.58, 1.62, y)); x *= k; z = -.04 + (z + .04) * k; }
-    if (hd && z > -.02) { const k = S(1.69, 1.62, y) * S(1.56, 1.6, y); x *= 1 - .13 * k; if (z > .06) z -= .006 * k; }
+    if (hd && z > -.02) { const k = S(1.69, 1.62, y) * S(1.56, 1.6, y); x *= 1 - .03 * k; [x, y, z] = visage(x, y, z); }
     pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; }
   return { ...m, pos };
 }
