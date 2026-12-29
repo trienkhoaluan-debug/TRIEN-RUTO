@@ -37,7 +37,8 @@ export class Roll {
     for (const [fr, l] of this.late) if (fr <= this.last && fr < this.f) { this.out.push(...l); this.late.delete(fr); }
     const c = Math.min(this.last, this.f - 1) - Math.min(this.last, this.f - 1) % 60; // khung đã chắc chắn, dùng để đối chiếu hai máy
     if (c > 0 && !this.sums.has(c) && this.snaps.has(c)) { const T = JSON.parse(this.snaps.get(c)); this.sums.set(c, T.p.map(p => [p.x, p.y, p.z, p.hp, p.meter].map(v => v.toFixed(3)).join()).join('|') + '|' + T.rs); this.chk = [c, this.sums.get(c)]; }
-    const s = Math.max(D, this.ack + 1, this.f + D - 70); this.send({ k: 'i', m: this.m, s, d: rle(this.loc.slice(s, this.f + D)), h: same(this.loc[this.f + D - 1], this.loc[this.f + D - 2] || ZERO) ? 0 : 1, a: this.last, f: this.f, v: this.f - this.rf, c: this.chk });
+    // Gửi từ khung cũ nhất bạn chưa nhận. Sau lúc đứt mạng có thể thiếu hơn 100 khung: gửi 78 khung đầu, bạn báo đã nhận rồi gửi tiếp; không được nhảy cóc, thiếu một khung là hai máy chờ nhau mãi
+    const s = Math.max(D, this.ack + 1), to = Math.min(this.f + D, s + 78); this.send({ k: 'i', m: this.m, s, d: rle(this.loc.slice(s, to)), h: same(this.loc[this.f + D - 1], this.loc[this.f + D - 2] || ZERO) ? 0 : 1, a: this.last, f: this.f, v: this.f - this.rf, c: this.chk });
     const old = this.f - 400; if (old > 0) { this.snaps.delete(old); delete this.loc[old]; delete this.rem[old]; delete this.used[old]; } if (this.sums.size > 8) this.sums.delete(this.sums.keys().next().value); if (this.shown.size > 300) this.shown.clear();
     return ok;
   }

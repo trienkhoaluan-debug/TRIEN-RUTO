@@ -1,6 +1,6 @@
 // Chơi mạng 2 người. Ba ngả chạy song song: nối thẳng (rtc.js: nhanh nhất, có mic), nối qua PeerJS (dự phòng khi MQTT bị chặn), và đường vòng (relay.js) khi mạng chặn mọi kiểu nối thẳng.
 import { Peer } from 'peerjs'; import { Mqtt, BROKERS } from './relay.js'; import { Rtc, servers } from './rtc.js'; import { Lock, Ear, Mouth, squeeze, expand, seal, unseal } from './voice.js'; import { ctx } from './audio.js';
-const PRE = 'ninjava3d-v17-', NVA = 'nva19/', ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', Q = new URLSearchParams(location.search), rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ABC[b % ABC.length]).join('');
+const PRE = 'ninjava3d-v18-', NVA = 'nva20/', ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', Q = new URLSearchParams(location.search), rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ABC[b % ABC.length]).join('');
 const opts = async () => { const q = Q.get('peer'); if (!q) return { debug: 0, config: { iceServers: await servers() } }; const [host, port] = q.split(':'); return { host, port: +port || 443, path: '/', secure: !port || port === '443', debug: 0 }; }; // ?peer= và ?mq= dùng khi kiểm thử
 const now = () => performance.now(), TAPS = ['pointerup', 'touchend', 'click', 'keydown']; // Safari chỉ nhận vài kiểu chạm là được phép phát tiếng
 
@@ -10,7 +10,7 @@ export class Net {
   async open(id) {
     const o = await opts(); if (this.dead) return; return new Promise((ok, no) => {
       const p = this.peer = id ? new Peer(id, o) : new Peer(o); let done = false; const end = (f, v) => { if (!done) { done = true; clearTimeout(to); f(v); } }, to = setTimeout(() => end(no, new Error('timeout')), 12000);
-      p.on('open', i => { this.id = i; end(ok, i); }); p.on('error', e => end(no, Object.assign(new Error(e.type), { type: e.type })));
+      p.on('open', i => { this.id = i; end(ok, i); }); p.on('error', e => { if (e.type === 'peer-unavailable') this.none = now(); end(no, Object.assign(new Error(e.type), { type: e.type })); });
       p.on('disconnected', () => { if (!p.destroyed && done) setTimeout(() => { if (!p.destroyed && p.disconnected) p.reconnect(); }, 1500); });
       if (this.isHost) p.on('connection', c => this.wire(c, String(c.metadata?.u || c.peer).slice(0, 60)));
     });
@@ -32,10 +32,12 @@ export class Net {
   // Hai máy cùng muốn một số phòng: ai có trước thì giữ; cùng lúc thì so mã máy
   claim(m, q) { const u = String(m.u); if (u === this.uid) return; if (m.d.k === '_mine') { if (!this.sure) this.taken = true; } else if (this.sure || this.uid < u) this.pub(q, 'host', { k: '_mine' }); else this.taken = true; }
   async join(code) {
-    this.code = code; this.relay(); this.run(); this.link('host'); this.open().then(() => setTimeout(() => this.direct(), this.mq.some(q => q.up) ? 7000 : 500)).catch(() => {});
-    if (!await this.wait(() => this.linked('host'), 45000) && !this.dead) throw new Error(this.mq.some(q => q.up) || this.id ? `Không thấy phòng ${code}. Nhờ chủ phòng mở lại game, đừng để game chạy ngầm, rồi bấm Vào phòng lần nữa.` : 'Không nối được mạng. Kiểm tra 4G hoặc Wi-Fi rồi thử lại.');
+    this.code = code; this.relay(); this.run(); this.link('host'); this.open().then(() => { setTimeout(() => { if (!this.linked('host')) this.direct(); }, this.mq.some(q => q.up) ? 2500 : 500); setTimeout(() => this.direct(), 7000); }).catch(() => {});
+    // Hỏi hai nơi cùng lúc: máy chủ trung gian (chủ phòng tự trả lời) và PeerJS (biết số phòng có ai giữ không). Cả hai đều không thấy thì báo ngay, khoảng 10 giây, chậm nhất 14 giây
+    const t0 = now(); let up = 0, told = 0; const v = await this.wait(() => { if (this.linked('host')) return 1; const t = now(), w = t - t0; if (!up && this.mq.some(q => q.up)) up = t; if (this.none && w > 8000 && (!up || t - up > 6000)) return 2; if (w < 14000) return 0; if (!this.trial || this.none || t - this.tryT < 6500) return 2; if (!told) { told = 1; this.on.note?.(`Có phòng ${code} rồi, nhưng máy chủ phòng đang tắt màn hình hoặc ở app khác. Đang chờ…`); } return 0; }, 45000);
+    if (v !== 1 && !this.linked('host') && !this.dead) throw new Error(up || this.id ? told ? `Chủ phòng ${code} chưa mở lại game. Nhờ bạn ấy mở game lên, đừng để chạy ngầm, rồi bấm Vào phòng lần nữa.` : `Không có phòng ${code}. Xem lại số phòng, hoặc nhờ chủ phòng mở game lên rồi bấm Vào phòng lần nữa.` : 'Không nối được mạng. Kiểm tra 4G hoặc Wi-Fi rồi thử lại.');
   }
-  wait(f, ms) { return new Promise(r => { const t = now(), i = setInterval(() => { const v = f(); if (v || this.dead || now() - t > ms) { clearInterval(i); r(!!v); } }, 60); }); }
+  wait(f, ms) { return new Promise(r => { const t = now(), i = setInterval(() => { const v = f(); if (v || this.dead || now() - t > ms) { clearInterval(i); r(v); } }, 60); }); }
   linked(u) { return this.conns.get(u)?.open || this.via.has(u); }
   isDirect(u) { return !!this.links.get(u)?.live || !!this.conns.get(u)?.open && now() - (this.dseen.get(u) || 0) < 2500; }
   // Tên đường đang dùng, để hiện cho người chơi
@@ -49,10 +51,11 @@ export class Net {
       this.n++; const ids = this.isHost ? [...new Set([...this.conns.keys(), ...this.via.keys()])] : ['host'];
       for (const u of ids) { const m = { k: '_p', t: now() }, c = this.conns.get(u); if (c?.open) c.send(m); this.links.get(u)?.put(m); if (!this.isHost) for (const q of this.mq) if (this.n < 12 || this.n % 5 === 0 || q === this.via.get(u)?.q) this.pub(q, u, { ...m, r: 1 }); if (this.isHost && !this.isDirect(u) && this.via.has(u)) this.pub(this.via.get(u).q, u, { ...m, r: 1 }); if (this.seen.has(u) && now() - this.seen.get(u) > 90000) this.drop(u); }
       for (const q of this.mq) if (q.up && now() - q.heard > 6500) q.check(); // máy chủ trung gian im lâu: hỏi thử, chết thì nối lại
+      { const u = this.mate, s = u && now() - this.seen.get(u); if (s > 2500 && s < 60000 && this.n % 3 === 0) this.wake(); } // bạn im bặt: có khi chính máy mình vừa đổi Wi-Fi sang 4G, hỏi lại mọi đường
       if (this.stream && this.mate && !this.keys.get(this.mate)) this.hello(1);
       if (!this.isHost && !this.isDirect('host') && this.tries && this.tries < 5 && now() - this.tryT > 13000) this.direct();
     }, 1000);
-    this.wakeF = () => { if (!document.hidden) this.wake(); }; document.addEventListener('visibilitychange', this.wakeF); this.byeF = () => this.bye(); addEventListener('pagehide', this.byeF);
+    this.wakeF = () => { if (!document.hidden) this.wake(); }; document.addEventListener('visibilitychange', this.wakeF); this.netF = () => this.wake(); addEventListener('online', this.netF); this.byeF = () => this.bye(); addEventListener('pagehide', this.byeF);
   }
   wake() { this.mq.forEach(q => q.check()); if (this.peer?.disconnected && !this.peer.destroyed) this.peer.reconnect(); }
   drop(u) { this.conns.get(u)?.close(); this.links.get(u)?.close(); this.links.delete(u); this.unhear(u); for (const m of [this.conns, this.via, this.seen, this.dseen, this.rtt, this.keys]) m.delete(u); this.on.leave(u); }
@@ -105,7 +108,7 @@ export class Net {
   speak(on) { this.talk = on; for (const a of this.voices?.values() || []) if (on) a.play().catch(() => { if (this.tap) return; this.tap = () => { this.untap(); if (this.talk && !this.dead) this.speak(true); }; for (const k of TAPS) addEventListener(k, this.tap, true); }); else a.pause(); }
   untap() { if (this.tap) for (const k of TAPS) removeEventListener(k, this.tap, true); this.tap = null; }
   unhear(u) { this.mouths.get(u)?.close(); this.mouths.delete(u); if (!u.endsWith('~')) this.unhear(u + '~'); const a = this.voices?.get(u); if (a) { a.pause(); a.srcObject = null; this.voices.delete(u); } }
-  close() { if (this.dead) return; this.bye(); this.dead = true; this.mic(false); clearInterval(this.iv); document.removeEventListener('visibilitychange', this.wakeF); removeEventListener('pagehide', this.byeF); for (const u of [...this.voices?.keys() || []]) this.unhear(u); this.untap(); const { peer, mq, links } = this; setTimeout(() => { links.forEach(l => l.close()); peer?.destroy(); mq.forEach(q => q.close()); }, 250); }
+  close() { if (this.dead) return; this.bye(); this.dead = true; this.mic(false); clearInterval(this.iv); document.removeEventListener('visibilitychange', this.wakeF); removeEventListener('pagehide', this.byeF); removeEventListener('online', this.netF); for (const u of [...this.voices?.keys() || []]) this.unhear(u); this.untap(); const { peer, mq, links } = this; setTimeout(() => { links.forEach(l => l.close()); peer?.destroy(); mq.forEach(q => q.close()); }, 250); }
 }
 
 // Xin mic. Mỗi kiểu hỏng báo một câu riêng để người chơi biết phải bấm gì.

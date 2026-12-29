@@ -1,9 +1,9 @@
 // Hình chiêu của tám ninja đợt ba. Mọi hình tự vẽ: cành cây hoá bóng, bàn tay dệt bằng sét xanh, cú đấm rắc gạo nếp xẻ mây, pháo hơi nước của rối gỗ.
 import * as T from 'three'; import { cloth } from './people.js'; import { glow, ghostMat, rr, V, N3, drop } from './fx.js'; import { taper, merge } from './wing.js'; import { crack } from './epic.js'; import { pillar } from './gild.js'; import { palm } from './spirit.js'; import { ACTS } from './data.js';
-const PI = Math.PI, TAU = PI * 2, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), out = k => 1 - (1 - cl(k)) ** 3, ease = k => k * k * (3 - 2 * k), memo = new Map(), once = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k); }, keep = m => { m.userData.keep = true; return m; }, END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
+export const PI = Math.PI, TAU = PI * 2, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), out = k => 1 - (1 - cl(k)) ** 3, ease = k => k * k * (3 - 2 * k), memo = new Map(), once = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k); }, keep = m => { m.userData.keep = true; return m; }, END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
 export const BLUE = '#2f8bff', RICE = '#ffd76a', RED = '#ff5140', NEW = /^(blue|teo|roi|muc|cu|khe|can|gai)$/;
-const VS = 'varying vec3 P,N,E;varying vec2 U;void main(){P=position;U=uv;vec4 v=modelViewMatrix*vec4(position,1.);N=normalize(normalMatrix*normal);E=normalize(-v.xyz);gl_Position=projectionMatrix*v;}';
-const shade = (u, fs, o = {}) => new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: u, vertexShader: o.vs || VS, fragmentShader: `varying vec3 P,N,E;varying vec2 U;${N3}${fs.replace(/END/, END)}`, ...o.m });
+export const VS = 'varying vec3 P,N,E;varying vec2 U;void main(){P=position;U=uv;vec4 v=modelViewMatrix*vec4(position,1.);N=normalize(normalMatrix*normal);E=normalize(-v.xyz);gl_Position=projectionMatrix*v;}';
+export const shade = (u, fs, o = {}) => new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: u, vertexShader: o.vs || VS, fragmentShader: `varying vec3 P,N,E;varying vec2 U;${N3}${fs.replace(/END/, END)}`, ...o.m });
 
 // ----- Tia sét gãy khúc: mỗi tia nối hai điểm, một lượt vẽ cho cả chùm -----
 export class Arcs {
@@ -50,8 +50,8 @@ export function jet() {
 }
 // Cụm hơi nước bung tròn
 export function puffball(c = '#ffffff') { const u = { t: { value: 0 }, o: { value: 1 }, k: { value: 0 }, c: { value: new T.Color(c) } }, m = keep(new T.Mesh(once('pb', () => new T.IcosahedronGeometry(1, 5)), shade(u, `uniform float t,o,k;uniform vec3 c;${STEAM}void main(){float n=st(P*2.1+vec3(0.,-t*2.,t)),f=abs(dot(normalize(N),normalize(E)));float a=smoothstep(k,k+.3,n+.28*f);gl_FragColor=vec4(c*(.16+1.2*n*n+.25*N.y)+vec3(1.4,.3,.15)*pow(1.-f,3.)*(1.-k),a*o);END}`))); m.userData.u = u; return m; }
-const boom = (F, x, y, z, r, t, c) => { const m = puffball(c), u = m.material.uniforms; m.position.set(x, y, z); m.rotation.set(rr(0, 6), rr(0, 6), 0); F.temp(m, t, k => { m.scale.setScalar(r * (.25 + .75 * out(k * 1.5))); u.k.value = .34 + k * .6; u.t.value = k * 1.4; u.o.value = .8 * (1 - k * k); }); for (let i = 0; i < 9; i++) { const b = i * .7 + rr(0, .4), s = r * rr(1.6, 2.6); steam(F, x + Math.cos(b) * r * .3, y - r * .2, z + Math.sin(b) * r * .3, 1, r * .42, Math.cos(b) * s, rr(.3, 1.6) * r * .5, Math.sin(b) * s, .2); } };
-const steam = (F, x, y, z, n, s, vx = 0, vy = .8, vz = 0, sp = .6) => { for (let i = 0; i < n; i++) F.mix.put({ x: x + rr(-.08, .08), y: y + rr(-.08, .08), z: z + rr(-.08, .08), vx: vx + rr(-sp, sp), vy: vy + rr(-.2, sp), vz: vz + rr(-sp, sp), dr: 1.8, l: rr(.45, .95), s: s * .5, e: s * rr(1.5, 2.4), c: i % 3 ? '#f4f1ee' : '#d9d2cf', a: .5, t: 2, w: rr(-1.5, 1.5) }); };
+export const boom = (F, x, y, z, r, t, c) => { const m = puffball(c), u = m.material.uniforms; m.position.set(x, y, z); m.rotation.set(rr(0, 6), rr(0, 6), 0); F.temp(m, t, k => { m.scale.setScalar(r * (.25 + .75 * out(k * 1.5))); u.k.value = .34 + k * .6; u.t.value = k * 1.4; u.o.value = .8 * (1 - k * k); }); for (let i = 0; i < 9; i++) { const b = i * .7 + rr(0, .4), s = r * rr(1.6, 2.6); steam(F, x + Math.cos(b) * r * .3, y - r * .2, z + Math.sin(b) * r * .3, 1, r * .42, Math.cos(b) * s, rr(.3, 1.6) * r * .5, Math.sin(b) * s, .2); } };
+export const steam = (F, x, y, z, n, s, vx = 0, vy = .8, vz = 0, sp = .6) => { for (let i = 0; i < n; i++) F.mix.put({ x: x + rr(-.08, .08), y: y + rr(-.08, .08), z: z + rr(-.08, .08), vx: vx + rr(-sp, sp), vy: vy + rr(-.2, sp), vz: vz + rr(-sp, sp), dr: 1.8, l: rr(.45, .95), s: s * .5, e: s * rr(1.5, 2.4), c: i % 3 ? '#f4f1ee' : '#d9d2cf', a: .5, t: 2, w: rr(-1.5, 1.5) }); };
 
 // ----- Đồng bộ từng khung hình -----
 export class Octo {
@@ -95,7 +95,7 @@ export class Octo {
     const E = m.clone().addScaledVector(D, Math.min(L, L0)); F.flash(E.x, E.y, E.z, '#ffb090', 26 * o, .07); steam(F, E.x, E.y, E.z, 2, .7, D.x * 4, 1.2, D.z * 4, 3); if (Math.random() < .7) F.add.put({ ...E, vx: rr(-6, 6), vy: rr(0, 6), vz: rr(-6, 6), g: 9, l: .4, s: .06, c: '#ff8a4a', k: 2.6, t: 1 }); if (Math.random() < dt * 20) F.dust(m.x + D.x * rr(1, L), m.z + D.z * rr(1, L), 1, 2.6); this.v.shake = Math.max(this.v.shake, .34 * o); return 0;
   }
 }
-const v3 = a => V(a.x, a.y, a.z);
+export const v3 = a => V(a.x, a.y, a.z);
 
 // ----- Đạn -----
 export const shot = {
