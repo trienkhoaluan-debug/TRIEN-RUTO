@@ -5,12 +5,15 @@ export function unlock() {
   if (ac) { if (ac.state !== 'running') ac.resume().catch(() => {}); return; }
   const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
   ac = new C(); const cp = ac.createDynamicsCompressor(); cp.connect(ac.destination);
-  out = ac.createGain(); out.gain.value = on.sfx ? .5 : 0; out.connect(cp); mus = ac.createGain(); mus.gain.value = on.music ? .34 : 0; mus.connect(cp);
+  out = ac.createGain(); out.gain.value = on.sfx ? .5 : 0; out.connect(cp); mus = ac.createGain(); mus.gain.value = on.music ? .34 * soft : 0; mus.connect(cp);
   noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   song = new Music(ac, mus, noise); song.make(); song.play(now); setInterval(() => { if (ac.state === 'running' && !document.hidden && on.music) song.tick(); }, 150);
 }
+export const ctx = () => { unlock(); return ac; }; // dùng chung cho tiếng nói đi đường vòng
 export const mood = m => { now = m; song?.play(m); }; // 'calm' ở sảnh, 'fight' trong trận
-export function setAudio(o) { Object.assign(on, o); if (ac) { out.gain.value = on.sfx ? .5 : 0; mus.gain.value = on.music ? .34 : 0; } }
+let soft = 1; const vol = () => { if (ac) { out.gain.value = on.sfx ? .5 : 0; mus.gain.value = on.music ? .34 * soft : 0; } };
+export function setAudio(o) { Object.assign(on, o); vol(); }
+export const hush = v => { const s = v ? .4 : 1; if (s !== soft) { soft = s; if (ac) mus.gain.setTargetAtTime(on.music ? .34 * soft : 0, ac.currentTime, .15); } }; // bạn đang nói thì nhạc nhỏ lại cho dễ nghe
 function tone(f0, f1, d, type = 'sine', v = .4, t = ac.currentTime, to = out) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(to); o.start(t); o.stop(t + d + .02); }
 function hiss(f0, f1, d, v = .4, q = 1, t = ac.currentTime, to = out) { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; b.type = 'bandpass'; b.Q.value = q; b.frequency.setValueAtTime(f0, t); b.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(b).connect(g).connect(to); s.start(t, Math.random() * .5); s.stop(t + d); }
 const S = {

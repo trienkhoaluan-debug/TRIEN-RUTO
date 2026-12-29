@@ -72,7 +72,7 @@ Tài nguyên, đều là CC0: người và cử động của [Quaternius](https
 
 Game đối kháng 2D với 6 ninja gốc: Triển (trống sấm), Khang (gương), Mưa (dù), Bảo (chuông), Kha (phân thân), Than (hoả cầu). Còn dưới 35% máu thì hoá linh thú được một lần mỗi hiệp.
 
-**Solo với bạn:** *Solo bạn bè* > *Tạo phòng* > *Gửi link mời*. Bạn kia bấm link là vào phòng, cả hai bấm *Sẵn sàng*. Có mic. Android và iPhone chơi chung được.
+**Solo với bạn:** *Solo bạn bè* > *Tạo phòng* > *Gửi link mời*. Bạn kia bấm link là vào phòng, cả hai bấm *Sẵn sàng*. Có mic, dùng được cả khi hai máy không nối thẳng được. Android và iPhone chơi chung được.
 
 Mã nguồn ở `ninja/`: `src/data.js` (số liệu), `src/sim.js` (luật), `src/roll.js` (mạng rollback), `src/rig.js` (vẽ nhân vật, linh thú), `src/stage.js` (sân), `src/view.js` (hiệu ứng), `src/main.js` (menu, phòng chờ).
 
@@ -122,4 +122,4 @@ Giữ kỹ `android/game.keystore`: mất file này thì không cập nhật đ�
 ## Thư viện mã nguồn mở
 three.js, PeerJS, esbuild (MIT); phông Bungee, Be Vietnam Pro (OFL).
 Mặc định game dùng máy chủ ghép phòng công cộng miễn phí của PeerJS.
-Ninja Vọng Âm có thêm đường vòng qua máy chủ MQTT công cộng (EMQX, HiveMQ, Eclipse) khi hai máy không nối trực tiếp được; chỉ gửi nút bấm, tên và ninja đã chọn, không gửi tiếng mic.
+Ninja Vọng Âm có thêm đường vòng qua máy chủ MQTT công cộng (EMQX, HiveMQ, Eclipse) khi hai máy không nối trực tiếp được; gửi nút bấm, tên, ninja đã chọn và tiếng mic. Tiếng mic luôn được mã hoá đầu cuối (ECDH P-256 + AES-GCM) nên máy chủ trung gian không nghe được; máy nào không mã hoá được thì không gửi tiếng.

@@ -10,7 +10,7 @@ let ice; export const servers = () => ice ||= (async () => {
 
 export class Rtc {
   // call: bên gọi trước; post(m): gửi lời chào sang bên kia; on: { data, up, voice }
-  constructor(call, post, on) { Object.assign(this, { call, post, on, track: null, seen: 0, rtt: 0, tries: 0, open: false, dead: false, q: Promise.resolve() }); if (call) this.dial(); this.iv = setInterval(() => this.beat(), 700); }
+  constructor(call, post, on) { Object.assign(this, { call, post, on, track: null, fresh: 0, his: '', seen: 0, rtt: 0, tries: 0, open: false, dead: false, q: Promise.resolve() }); if (call) this.dial(); this.iv = setInterval(() => this.beat(), 700); }
   get live() { return this.open && performance.now() - this.seen < 2500; }
   do(f) { return this.q = this.q.then(() => this.dead ? 0 : f()).catch(() => {}); }
   make(sid) {
@@ -26,15 +26,20 @@ export class Rtc {
     });
   }
   dial() { const sid = Date.now(); this.do(async () => { await this.make(sid); this.tx = this.pc.addTransceiver('audio', { direction: 'sendrecv' }); await this.voice(); await this.pc.setLocalDescription(); this.mine = this.pc.localDescription; this.say(); }); }
+  // Vừa được phép dùng mic: trình duyệt mới chịu đưa địa chỉ thật trong nhà (trước đó chỉ đưa tên giả), nên chưa nối được thì thử lại từ đầu ngay
+  again() { if (this.dead || this.live || this.fresh) return; this.fresh = 1; if (this.call) { this.tries = 0; this.dial(); } else this.post({ re: 1 }); }
+  // Các loại địa chỉ hai bên tìm được: trong nhà (n), ngoài mạng (m), trạm chuyển tiếp (t). Hiện ở phòng chờ để biết vì sao chưa nối thẳng
+  get note() { const f = l => { let n = 0, m = 0, t = 0; for (const c of l || []) { const s = c[0]; / typ host/.test(s) ? n++ : / typ relay/.test(s) ? t++ : m++; } return `n${n}m${m}t${t}`; }; return `${f(this.cs)}-${f(this.rc)}`; }
   // Gửi nguyên trạng thái của mình: lời mời hoặc lời đáp, cùng mọi địa chỉ đã tìm được
   say() { if (!this.dead && this.mine) this.post({ i: this.sid, o: this.call ? 1 : 0, d: [this.mine.type, this.mine.sdp], c: this.cs }); }
   hear(m) {
+    if (m?.re && this.call && !this.live && !this.dead) { if (performance.now() - this.t0 > 2500) { this.tries = 0; this.dial(); } return; }
     if (this.dead || !Number.isSafeInteger(m?.i) || !Array.isArray(m.d) || !Array.isArray(m.c) || !!m.o === this.call) return;
     this.do(async () => {
       if (!this.call && m.i > (this.sid || 0)) await this.make(m.i); // bên gọi làm lại từ đầu; lời mời cũ tới muộn thì bỏ qua
       if (m.i !== this.sid || !this.pc) return; const pc = this.pc;
       if (!this.hasDesc) { this.hasDesc = true; await pc.setRemoteDescription({ type: m.d[0], sdp: m.d[1] }); if (!this.call) { this.tx = pc.getTransceivers()[0]; if (this.tx) this.tx.direction = 'sendrecv'; await this.voice(); await pc.setLocalDescription(); this.mine = pc.localDescription; this.say(); } }
-      while (this.got < m.c.length && this.got < 60) { const [candidate, sdpMid, sdpMLineIndex] = m.c[this.got++]; await pc.addIceCandidate({ candidate, sdpMid, sdpMLineIndex }).catch(() => {}); }
+      this.rc = m.c; while (this.got < m.c.length && this.got < 60) { const [candidate, sdpMid, sdpMLineIndex] = m.c[this.got++]; await pc.addIceCandidate({ candidate, sdpMid, sdpMLineIndex }).catch(() => {}); }
     });
   }
   beat() {
