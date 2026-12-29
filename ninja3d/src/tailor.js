@@ -2,7 +2,7 @@
 import * as T from 'three'; import { H, mesh } from './pack.js';
 const J = n => H.joints.indexOf(n), key = (p, i) => `${Math.round(p[i * 3] * 5e3)},${Math.round(p[i * 3 + 1] * 5e3)},${Math.round(p[i * 3 + 2] * 5e3)}`;
 const info = new Map();
-// Mặt của Chớp: má và quai hàm đầy, cằm tròn, mũi rộng đầu tròn, môi dày, mắt hẹp hiền. Dùng chung cho da, lông mày.
+// Mặt của Triển: má và quai hàm đầy, cằm tròn, mũi rộng đầu tròn, môi dày, mắt hẹp hiền. Dùng chung cho da, lông mày.
 export function visage(x, y, z, brow = 0) {
   if (y < 1.555 || y > 1.83 || Math.abs(x) > .125) return [x, y, z]; const a = Math.abs(x), g = (v, c, w) => Math.exp(-(((v - c) / w) ** 2)), S = (p, q, v) => { const k = Math.max(0, Math.min(1, (v - p) / (q - p))); return k * k * (3 - 2 * k); }, f = S(-.03, .03, z), nose = g(y, 1.652, .017) * S(.026, .012, a) * S(.082, .094, z), mouth = g(y, 1.624, .013) * S(.04, .024, a) * S(.06, .075, z);
   let X = x * (1 + f * (.085 * g(y, 1.6, .026) + .085 * g(y, 1.645, .034)) * S(.004, .03, a)), Y = y, Z = z;

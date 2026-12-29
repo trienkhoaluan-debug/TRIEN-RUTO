@@ -226,7 +226,7 @@ export class Sim {
   // Bắn một phát giữa; bản mạnh thì thêm hai phát chếch hai bên
   fan(p, g, k, sp, life, dmg, side = dmg, kind = k) { this.look(p); for (const [c, s] of g ? [[1, 0], [.9205, .3907], [.9205, -.3907]] : [[1, 0]]) { this.shoot(p, s ? kind : k, sp, life, s ? side : dmg); const m = this.shots[this.shots.length - 1], x = m.nx * c - m.nz * s; m.nz = m.nz * c + m.nx * s; m.nx = x; m.n += s * .5; } }
   mini(p, k, x, z, y = p.gy) { const m = { k, y, n: Math.round(this.t * 60) * 16 + this.minis.length, o: p.i, x, z, fx: p.fx, fz: p.fz, t: 0, s: 0, h: 0 }; this.keep(m); this.minis.push(m); this.emit('puff', { p: p.i, x: m.x, y: m.y, z: m.z, n: m.n, up: 1 }); return m; }
-  // Phân thân của Chớp: chạy vòng quanh đối thủ (không thấy đối thủ thì quanh chủ), chờ lệnh rồi cùng ném bùa nổ
+  // Phân thân của Triển: chạy vòng quanh đối thủ (không thấy đối thủ thì quanh chủ), chờ lệnh rồi cùng ném bùa nổ
   orbit(m, dt) {
     const p = this.p[m.o], q = this.foe(p); m.t += dt; if (p.hp <= 0 || m.t > 8 && !m.s) m.dead = 1;
     if (!m.s) {

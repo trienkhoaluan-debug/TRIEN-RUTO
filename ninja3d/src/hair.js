@@ -1,4 +1,4 @@
-// Tóc của Chớp (đen thẳng, mái lệch) và của Khánh (vuốt sóng ra sau, buộc bờm dài). Toạ độ thế giới lúc đứng dang tay.
+// Tóc của Triển (đen thẳng, mái lệch) và của Khánh (vuốt sóng ra sau, buộc bờm dài). Toạ độ thế giới lúc đứng dang tay.
 import * as T from 'three';
 const V = (x, y, z) => new T.Vector3(x, y, z), C = V(0, 1.728, -.006), R = V(.086, .1, .106);
 // Một lọn: bản dẹt, gốc rộng, ngọn nhọn, bám theo đường cong
@@ -8,7 +8,7 @@ function lock(pts, w, th, col, G) {
     for (const [x, y, d] of [[-1, -.25, .55], [-.45, .75, .95], [0, 1, 1.16], [.45, .75, .95], [1, -.25, .55]]) { G.pos.push(p.x + s.x * W * x + up.x * H * y, p.y + s.y * W * x + up.y * H * y, p.z + s.z * W * x + up.z * H * y); const e = d * (.62 + .5 * k); G.col.push(col.r * e, col.g * e, col.b * e); G.up?.push(k); } }
   for (let i = 0; i < N; i++) for (let q = 0; q < 4; q++) { const a = b0 + i * 5 + q, b = a + 5; G.idx.push(a, a + 1, b, b, a + 1, b + 1); }
 }
-// Tóc Chớp: đen thẳng, rẽ lệch, mái dài phủ một bên trán tới lông mày, hai bên phủ nửa tai, vài sợi vểnh ở xoáy
+// Tóc Triển: đen thẳng, rẽ lệch, mái dài phủ một bên trán tới lông mày, hai bên phủ nửa tai, vài sợi vểnh ở xoáy
 export function fringe(base = '#121013') {
   const G = { pos: [], col: [], idx: [] }, A = new T.Color(base); let sd = 31; const r = (a, b) => { sd = (sd * 16807) % 2147483647; return a + (b - a) * (sd / 2147483647); };
   // sf: điểm trên đầu tính từ xoáy; a là hướng rủ xuống (0 = trước mặt, dương = bên trái nhân vật), g đi từ 0 (xoáy) tới 1 (ngang tai), h là độ phồng

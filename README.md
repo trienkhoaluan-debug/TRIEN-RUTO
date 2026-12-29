@@ -21,11 +21,11 @@ Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 ![Tre: Luỹ Tre](docs/img/ninja3d-tre.jpg)
 ![Tuyệt kỹ của Khang: hạc trắng trước mặt trống đồng](docs/img/ninja3d-ult1.jpg)
 ![Tuyệt kỹ của Bảo: voi thần](docs/img/ninja3d-ult2.jpg)
-![Chớp: ba phân thân vây quanh đối thủ](docs/img/ninja3d-clone.jpg)
-![Chớp: Trống Lửa](docs/img/ninja3d-orb.jpg)
-![Chớp hoá vàng, người nổi hoa văn trống đồng](docs/img/ninja3d-form.jpg)
-![Chớp: Cầu Kiếm](docs/img/ninja3d-saw.jpg)
-![Chớp: Thập Kiếm](docs/img/ninja3d-ten.jpg)
+![Triển: ba phân thân vây quanh đối thủ](docs/img/ninja3d-clone.jpg)
+![Triển: Trống Lửa](docs/img/ninja3d-orb.jpg)
+![Triển bung chín đuôi, người nổi hoa văn trống đồng](docs/img/ninja3d-form.jpg)
+![Triển: Cầu Kiếm](docs/img/ninja3d-saw.jpg)
+![Triển: Thập Kiếm](docs/img/ninja3d-ten.jpg)
 ![Khánh hoá rồng](docs/img/ninja3d-khanh.jpg)
 ![Khánh: Long Chưởng](docs/img/ninja3d-beam.jpg)
 ![Hộ Thần đầu nghê của Thạch](docs/img/ninja3d-giant.jpg)
@@ -33,7 +33,7 @@ Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 ![Vượt Tháp](docs/img/ninja3d-tower.jpg)
 ![Sổ thành tích](docs/img/ninja3d-book.jpg)
 
-**12 ninja.** Triển (trống sấm), Khang (gương), Mưa (dù), Bảo (chuông), Kha (bản sao), Than (lửa), Chớp (kiếm sét, dịch chuyển), Thạch (ông nghê giữ đền), Khánh (quyền sư rồng xanh), Diều (gió và diều sáo), Sương (băng và hoa sen), Tre (măng và luỹ tre). Mỗi người hai chiêu và một tuyệt chiêu. Còn dưới 35% máu thì hoá linh thú được: hai chiêu mạnh hẳn lên. Lúc tung tuyệt chiêu, linh thú khổng lồ hiện ra sau lưng rồi lao vào đối thủ.
+**12 ninja.** Sấm (trống trận), Khang (gương), Mưa (dù), Bảo (chuông), Kha (bản sao), Than (lửa), Triển (cáo chín đuôi, dịch chuyển; đuôi mọc dần theo năng lượng), Thạch (ông nghê giữ đền), Khánh (quyền sư rồng xanh), Diều (gió và diều sáo), Sương (băng và hoa sen), Tre (măng và luỹ tre). Mỗi người hai chiêu và một tuyệt chiêu. Còn dưới 35% máu thì hoá linh thú được: hai chiêu mạnh hẳn lên. Lúc tung tuyệt chiêu, linh thú khổng lồ hiện ra sau lưng rồi lao vào đối thủ.
 
 **5 sân.** Hoàng hôn, đêm trăng, Rừng Cổ (leo cây, leo tường, núp bụi), Phố Đèn (chạy trên mái nhà, ván bắc giữa các nhà), Đền Tuyết (ao băng trơn trượt). Ở ba sân lớn có quả: đỏ hồi máu, xanh thêm năng lượng, vàng được cả hai.
 
@@ -47,7 +47,7 @@ Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 
 Ở menu có *Hình: siêu nhẹ / nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn siêu nhẹ; game cũng tự giảm khi máy đuối) và *Camera: chậm / vừa / nhanh / rất nhanh*. Hai người solo phải cùng một phiên bản game. Trong trận online, góc phải trên hiện độ trễ: có chữ *đường vòng* là hai máy chưa nối thẳng được, đổi một bên sang Wi-Fi thường sẽ nhanh hơn. Tiếng mic chỉ đi được khi đã nối thẳng hoặc qua trạm chuyển tiếp; link mở trong Zalo, Messenger hay bị chặn mic, hãy mở bằng Chrome hoặc Safari.
 
-Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/rtc.js` + `src/relay.js` (mạng), `src/epic.js` (cảnh tuyệt kỹ), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/gild.js` (dạng vàng, dạng rồng, Cầu Kiếm, Rồng Nước), `src/spirit.js` (Hộ Thần, Trống Lửa, dây pháo), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ), `src/tower.js` (Vượt Tháp), `src/arts.js` (hình của Bí thuật), `src/trio.js` (hình của Diều, Sương, Tre), `src/feats.js` (thành tích), `src/town.js` + `src/snow.js` (Phố Đèn, Đền Tuyết).
+Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/rtc.js` + `src/relay.js` (mạng), `src/epic.js` (cảnh tuyệt kỹ), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/fox.js` (cáo chín đuôi lấy ý từ truyện cổ Hồ Tây, đuôi, mặt nạ giấy bồi), `src/gild.js` (dạng ánh trăng, dạng rồng, Cầu Kiếm, Rồng Nước), `src/spirit.js` (Hộ Thần, Trống Lửa, dây pháo), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ), `src/tower.js` (Vượt Tháp), `src/arts.js` (hình của Bí thuật), `src/trio.js` (hình của Diều, Sương, Tre), `src/feats.js` (thành tích), `src/town.js` + `src/snow.js` (Phố Đèn, Đền Tuyết).
 
 ```bash
 npm install

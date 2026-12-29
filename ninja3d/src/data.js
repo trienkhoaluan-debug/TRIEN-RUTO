@@ -1,6 +1,6 @@
 // Số liệu: chỉnh mạnh/yếu ở đây. Khoảng cách tính bằng mét, thời gian bằng giây.
 export const CHARS = [
-  { id: 'trien', name: 'Triển', role: 'Sấm trống, tốc độ', hp: 1040, run: 6.4, w: 1, dmg: 1.085, col: '#e8b23a', beast: 'Trâu Sấm',
+  { id: 'trien', name: 'Sấm', role: 'Trống trận, tốc độ', hp: 1040, run: 6.4, w: 1, dmg: 1.085, col: '#e8b23a', beast: 'Trâu Sấm',
     skills: [['Nhịp Đôi', 'Hai cú đấm sấm. Bấm lại đúng nhịp để nổ cú thứ ba'], ['Bước Trống', 'Lướt xuyên qua đối thủ. Bấm lại đúng nhịp để lướt tiếp'], ['Trống Hội', 'Mặt trống khổng lồ hiện dưới sân, sét đánh theo từng tiếng gõ']], cd: [3.4, 4.4], line: 'Nghe nhịp đi, tới lượt tao!' },
   { id: 'khang', name: 'Khang', role: 'Gương, phản đòn', hp: 970, run: 6, w: .95, dmg: 1.05, col: '#8fd3f0', beast: 'Hạc Gương',
     skills: [['Gửi Gương', 'Phóng một mảnh gương. Bấm lại để đổi chỗ với gương và chém'], ['Soi Lại', 'Giơ gương đón đòn. Bị đánh trúng thì hiện ra sau lưng đối thủ'], ['Phòng Gương', 'Nhốt đối thủ trong vòng gương, chém từ mọi phía']], cd: [4, 5], line: 'Mày đang đánh cái bóng thôi.' },
@@ -12,8 +12,8 @@ export const CHARS = [
     skills: [['Phân Thân', 'Hoá ra hai bản sao, tự lao vào đánh'], ['Đánh Úp', 'Một phân thân hiện ra sau lưng đối thủ và hất tung lên'], ['Trăm Mình', 'Cả đàn phân thân ùa ra đánh hội đồng']], cd: [5, 5.5], line: 'Đoán xem đứa nào là thật?' },
   { id: 'than', name: 'Than', role: 'Hoả thuật', hp: 1040, run: 5.8, w: 1.05, dmg: 1.03, col: '#ff7a1f', beast: 'Cọp Lửa',
     skills: [['Hoả Cầu', 'Phun quả cầu lửa lớn đuổi theo đối thủ, trúng là cháy rút máu'], ['Vòng Lửa', 'Xoay người bốc lửa, quét sạch xung quanh'], ['Mặt Trời Than', 'Hít sâu rồi thổi ra một mặt trời lửa']], cd: [4, 5], line: 'Lùi lại, chỗ này sắp nóng lắm.' },
-  { id: 'chop', name: 'Chớp', role: 'Kiếm sét, dịch chuyển', hp: 1010, run: 6.5, w: .97, dmg: 1.01, col: '#ffc928', beast: 'Ưng Sét',
-    skills: [['Kéo Quân', 'Ba phân thân giống hệt người thật chạy vòng quanh đối thủ. Bấm lại: cả bốn cùng ném phi tiêu buộc dây pháo, trúng là cháy và chậm'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại: hiện trên trời, tay nâng Trống Lửa đỏ rực xoay tít giáng xuống'], ['Kim Lôi', 'Rực vàng 10 giây. Chiêu 1 thành Cầu Kiếm khổng lồ: nghiền 3 giây rồi nổ loá mắt. Chiêu 2 thành Thập Kiếm: lướt chém qua mười thanh kiếm']], cd: [8, 5.5], line: 'Kiếm tới đâu, tao tới đó.' },
+  { id: 'chop', name: 'Triển', role: 'Cáo chín đuôi, dịch chuyển', hp: 1010, run: 6.5, w: .97, dmg: 1.01, col: '#a06bff', beast: 'Cáo Chín Đuôi',
+    skills: [['Kéo Quân', 'Ba phân thân giống hệt người thật chạy vòng quanh đối thủ. Bấm lại: cả bốn cùng ném phi tiêu buộc dây pháo, trúng là cháy và chậm'], ['Phi Kiếm', 'Ném kiếm theo hướng cần gạt. Bấm lại: hiện trên trời, tay nâng Trống Lửa đỏ rực xoay tít giáng xuống'], ['Cửu Vĩ', 'Bung đủ chín đuôi, người rực ánh trăng 10 giây. Chiêu 1 thành Cầu Kiếm khổng lồ: nghiền 3 giây rồi nổ loá mắt. Chiêu 2 thành Thập Kiếm: lướt chém qua mười thanh kiếm']], cd: [8, 5.5], line: 'Kiếm tới đâu, tao tới đó.' },
   { id: 'thach', name: 'Thạch', role: 'Hộ thần khổng lồ', hp: 1060, run: 5.4, w: 1.15, dmg: 0.85, col: '#2fe0a8', beast: 'Rùa Đá',
     skills: [['Chưởng Thần', 'Bàn tay thần quét ngang một vùng rộng phía trước'], ['Vách Ngọc', 'Dựng lớp ngọc chặn 100 sát thương trong 4 giây, đẩy lùi người đứng gần'], ['Hộ Thần', 'Gọi ông nghê giữ đền cao gấp ba, 9 giây: đại đao chém xa, chịu đòn tốt, không bị khựng']], cd: [5, 9], line: 'Sau lưng tao có thần đứng.' },
   { id: 'khanh', name: 'Khánh', role: 'Quyền sư rồng xanh', hp: 1040, run: 6.2, w: 1.02, dmg: 1.12, col: '#3f8cff', beast: 'Rồng Xanh',
@@ -26,7 +26,7 @@ export const CHARS = [
     skills: [['Măng Mọc', 'Ba bụi tre nhọn mọc lên nối nhau trước mặt, hất tung người đứng trên'], ['Sào Nhảy', 'Chống sào bay qua đầu đối thủ rồi đập sào xuống đất'], ['Luỹ Tre', 'Luỹ tre vây kín đối thủ, tre đâm từ mọi phía rồi cả bụi lớn hất lên trời']], cd: [4.4, 6], line: 'Tre già thì măng mọc.' },
 ];
 // Biến thân của ba ninja: thời gian, sức đánh, phần sát thương phải chịu, tốc chạy, tốc độ hồi chiêu
-export const FORM = { chop: { t: 10, atk: 1.15, def: .8, run: 1.28, cd: 2, n: 'Hoá vàng', sk: ['Cầu Kiếm', 'Thập Kiếm'], sk2: ['Dây Pháo', 'Trống Lửa'] }, khanh: { t: 12, atk: 1.3, def: .75, run: 1.22, cd: 1.6, n: 'Hoá Rồng', sk: ['Đại Long', 'Thiên Quyền'] }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
+export const FORM = { chop: { t: 10, atk: 1.15, def: .8, run: 1.28, cd: 2, n: 'Chín đuôi', sk: ['Cầu Kiếm', 'Thập Kiếm'], sk2: ['Dây Pháo', 'Trống Lửa'] }, khanh: { t: 12, atk: 1.3, def: .75, run: 1.22, cd: 1.6, n: 'Hoá Rồng', sk: ['Đại Long', 'Thiên Quyền'] }, thach: { t: 9, atk: 1.05, def: .72, run: .86, cd: 1.2, n: 'Hộ Thần' } }, WALL = 100;
 export const FROZEN = 1.15; // Đóng băng: giây đứng yên
 // Linh thú: còn dưới 35% máu thì hoá được, mỗi hiệp một lần.
 // Cầu Kiếm: thời gian nghiền, bán kính nổ. Thập Kiếm: số kiếm, lúc bắt đầu lướt, thời gian mỗi chặng, bán kính vòng kiếm. Long Chưởng: tầm và nửa bề rộng (thường, khi hoá xanh)
