@@ -39,7 +39,7 @@ export const FROZEN = 1.15; // Đóng băng: giây đứng yên
 export const SAW = { t: 3, r: 4.2 }, TEN = { n: 10, t0: .36, leg: .15, r: 3.7 }, BEAM = { l: [13, 17], r: [.5, .95] };
 // Cảnh tung chiêu (giây): u tuyệt kỹ, f hoá dạng, b hoá thú
 export const CINE = { u: .8, f: .85, b: .95 };
-export const AWAKE = .35, BEAST_T = 9, R = 13.5, STEP = 1 / 60, ROUND = 75;
+export const AWAKE = .35, BEAST_T = 9, R = 13.5, STEP = 1 / 60;
 // d: thời lượng, h: các mốc ra đòn
 export const ACTS = {
   a0: { d: .34, h: [.12] }, a1: { d: .34, h: [.12] }, a2: { d: .4, h: [.15] }, a3: { d: .56, h: [.22] },
@@ -90,7 +90,7 @@ const snow = [{ k: 'pagoda', x: 0, z: 0, r: .95, y: 0, h: 3.2 },
 const snowHide = [...bush([[-4.8, 12.6, 1.8], [16.6, 12.6, 2.1], [5.2, 20.2, 1.9], [-20.6, 9.4, 1.9]]), ...snow.filter(s => s.k === 'deck').map(s => ({ k: 'leaf', x: s.x, z: s.z, r: 2.1, y: s.h - .3, h: s.h + 2.5 }))];
 const snowFruit = [...pair([{ k: 'hp', x: -12, y: 5.2, z: 8, tx: -8.4, tz: 10.6 }, { k: 'chi', x: 10.3, y: 5, z: 14.5, tx: 9, tz: 14.5 }]), { k: 'gold', x: 0, y: 3.2, z: 0, tx: 0, tz: 0 }];
 // up: chỗ leo trong bài tập; ice: bán kính hồ băng trơn ở giữa sân
-export const MAPS = [{ n: 'Hoàng hôn', at: 4.5 }, { n: 'Đêm trăng', at: 4.5 }, { n: 'Rừng cổ', at: 11, X: 28, Z: 24, time: 99, solid, hide, fruit, up: ['Leo lên chòi trên cây', 'Cứ đẩy cần thẳng vào thân cây'] }, { n: 'Phố đèn', at: 11, X: 23, Z: 21.5, time: 99, solid: town, hide: townHide, fruit: townFruit, up: ['Leo lên mái nhà', 'Cứ đẩy cần thẳng vào tường nhà'] }, { n: 'Đền tuyết', at: 11, X: 25, Z: 22, time: 99, solid: snow, hide: snowHide, fruit: snowFruit, ice: 6.2, up: ['Leo lên cây thông hoặc mái điện', 'Cứ đẩy cần thẳng vào thân cây hoặc cột'] }];
+export const MAPS = [{ n: 'Hoàng hôn', at: 4.5 }, { n: 'Đêm trăng', at: 4.5 }, { n: 'Rừng cổ', at: 11, X: 28, Z: 24, solid, hide, fruit, up: ['Leo lên chòi trên cây', 'Cứ đẩy cần thẳng vào thân cây'] }, { n: 'Phố đèn', at: 11, X: 23, Z: 21.5, solid: town, hide: townHide, fruit: townFruit, up: ['Leo lên mái nhà', 'Cứ đẩy cần thẳng vào tường nhà'] }, { n: 'Đền tuyết', at: 11, X: 25, Z: 22, solid: snow, hide: snowHide, fruit: snowFruit, ice: 6.2, up: ['Leo lên cây thông hoặc mái điện', 'Cứ đẩy cần thẳng vào thân cây hoặc cột'] }];
 
 // ---------- Trang bị: tất cả miễn phí, khác nhau ở thuộc tính và nội tại ----------
 // atk: công %, def: thủ %, hp: máu, spd: tốc chạy %, crit: chí mạng %, cdr: hồi chiêu %, vamp: hút máu %, chi: nội lực %, reach: tầm đánh (m)

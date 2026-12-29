@@ -1,5 +1,5 @@
 // Luật đấu 3D thuần số, không dính tới hình ảnh. Chỉ dùng + - * / và căn bậc hai để hai máy tính ra kết quả giống hệt nhau.
-import { CHARS, R, STEP, ROUND, ACTS, AWAKE, BEAST_T, CINE, total, clean, passives, PAS, MAPS, FORM, WALL, FRUIT, SAW, TEN, BEAM, ITEMS, FROZEN, MONG, LONG } from './data.js';
+import { CHARS, R, STEP, ACTS, AWAKE, BEAST_T, CINE, total, clean, passives, PAS, MAPS, FORM, WALL, FRUIT, SAW, TEN, BEAM, ITEMS, FROZEN, MONG, LONG } from './data.js';
 export const input = () => ({ x: 0, z: 0, guard: 0, atk: 0, up: 0, n: { atk: 0, s1: 0, s2: 0, ult: 0, dash: 0, jump: 0, bst: 0, sx: 0 } });
 const F9 = .8607079764250578, F7 = .8898932534834811, G = 24, KEYS = ['bst', 'ult', 'sx', 's2', 's1', 'dash', 'jump', 'atk'], FIX = new Set(['ch', 'in', 'st', 'gear', 'max', 'pas', 'art', 'ex']), sq = Math.sqrt;
 const CLIMB = 1.7;
@@ -8,14 +8,14 @@ export class Sim {
     this.win = win; this.map = MAPS[map] || MAPS[0]; this.so = this.map.solid || []; this.p = [a, b].map((e, i) => { const ch = CHARS[e.c], gear = e.g ? clean(e.g) : null, st = total(gear), x = e.x || {}; for (const k in x.st || {}) st[k] += x.st[k]; const pas = passives(gear); for (const k of x.pas || []) pas[k] = 1; return { i, ex: x, c: e.c, ch, gear, st, pas, art: gear ? ITEMS.x[gear[4]] : null, max: Math.max(1, Math.round((ch.hp + st.hp) * (x.mul || 1))), wins: 0, meter: 0, in: input() }; }); this.t = 0; this.ev = []; this.round = 0; this.rs = (seed | 0) & 0x7fffffff || 1; this.next();
   }
   next() {
-    this.round++; this.left = this.map.time || ROUND; this.phase = 'intro'; this.pt = 2.2; this.shots = []; this.zones = []; this.minis = []; this.stop = 0; this.cine = null; this.fr = (this.map.fruit || []).map(() => FRUIT.first); // giây còn lại tới khi quả chín, 0 là ăn được
+    this.round++; this.phase = 'intro'; this.pt = 2.2; this.shots = []; this.zones = []; this.minis = []; this.stop = 0; this.cine = null; this.fr = (this.map.fruit || []).map(() => FRUIT.first); // giây còn lại tới khi quả chín, 0 là ăn được
     this.p.forEach((p, i) => Object.assign(p, { x: 0, z: i ? -this.map.at : this.map.at, y: 0, gy: 0, cl: 0, cx: 0, cz: 0, stam: CLIMB, psh: 0, lip: 0, hid: 0, show: 0, bsh: 0, form: 0, spT: 0, blade: null, vx: 0, vy: 0, vz: 0, fx: 0, fz: i ? 1 : -1, hp: p.max, act: null, stun: 0, down: 0, inv: 0, guard: false, gT: 0, gp: 100, gw: 0, cd1: 0, cd2: 0, slow: 0, combo: 0, comboDmg: 0, air: 0, hurtN: 0, seen: { ...p.in.n }, buf: null, bufT: 0, dashes: 2, dr: 0, jumps: 0, mirror: null, tag: 0, block: 0, airA: 0, burn: 0, beast: 0, used: 0, ptc: 0, run: 0, god: 0, saved: 0, kimU: 0, ironU: 0, sp: 0, wT: 0, dzT: 0, stT: 0, nx: 0, hn: 0, calm: 0, sub: 0, ns: 0, cdx: 0, hot: 0, rage: 0, deep: 0, zip: null, shk: 0, slT: 0, drm: 0, drE: 0, drT: 0, drN: 0, dz: 0, und: 0, arm: 0, pow: 0, l1: 0, l1T: 0, frz: 0, fzT: 0, dm: p.pas.dash3 ? 3 : 2 })); for (const p of this.p) { p.dashes = p.dm; if (p.pas.store) p.meter = Math.max(p.meter, PAS.meter); if (p.ex.full) p.meter = 100; if (p.ex.hp) p.hp = Math.max(1, Math.round(p.max * p.ex.hp)); }
     this.emit('round', { n: this.round });
   }
   emit(k, o = {}) { this.ev.push({ k, ...o }); }
   foe(p) { return this.p[1 - p.i]; }
   rnd() { this.rs = (Math.imul(this.rs, 1103515245) + 12345) & 0x7fffffff; return (this.rs >>> 8) / 8388608; }
-  save() { const { t, round, left, phase, pt, shots, zones, minis, stop, cine, rs, fr } = this; return JSON.stringify({ t, round, left, phase, pt, shots, zones, minis, stop, cine, rs, fr, p: this.p.map(p => { const o = {}; for (const k in p) if (!FIX.has(k)) o[k] = p[k]; return o; }) }); }
+  save() { const { t, round, phase, pt, shots, zones, minis, stop, cine, rs, fr } = this; return JSON.stringify({ t, round, phase, pt, shots, zones, minis, stop, cine, rs, fr, p: this.p.map(p => { const o = {}; for (const k in p) if (!FIX.has(k)) o[k] = p[k]; return o; }) }); }
   load(j) { const { p, ...o } = JSON.parse(j); Object.assign(this, o); p.forEach((q, i) => { const d = this.p[i]; for (const k in d) if (!(k in q) && !FIX.has(k)) delete d[k]; for (const k in q) if (!FIX.has(k)) d[k] = q[k]; }); this.ev = []; }
   busy(p) { return p.stun > 0 || p.down > 0 || p.hp <= 0; }
   // Hướng và khoảng cách từ (x,z) tới q
@@ -324,7 +324,6 @@ export class Sim {
     if (this.stop > 0) { this.stop -= dt; this.read(); return; }
     if (this.phase === 'intro') { if ((this.pt -= dt) <= 0) { this.phase = 'fight'; this.emit('go'); } }
     else if (this.phase === 'ko') { if ((this.pt -= dt) <= 0) { if (this.p.some(p => p.wins >= this.win)) { this.phase = 'over'; this.emit('over'); } else { this.next(); return; } } }
-    else if (this.phase === 'fight') { this.left -= dt; if (this.left <= 0) { const [a, b] = this.p, ra = a.hp / a.max, rb = b.hp / b.max; this.phase = 'ko'; this.pt = 2; if (ra >= rb) a.wins++; if (rb >= ra) b.wins++; this.emit('time'); } }
     this.read(this.phase !== 'fight'); this.cover(dt); for (const p of this.p) this.move(p, dt);
     const [a, b] = this.p, w = .36 * (a.ch.w + b.ch.w), [x, z, d] = this.to(a, b), pass = p => /^(dash|trien2|suong2|mong1|long1)$/.test(p.act?.id || '');
     if (d < w && Math.abs(a.y - b.y) < 1.2 && !pass(a) && !pass(b) && !a.down && !b.down) { const s = (w - d) / 2; a.x -= x * s; a.z -= z * s; b.x += x * s; b.z += z * s; this.keep(a); this.keep(b); }

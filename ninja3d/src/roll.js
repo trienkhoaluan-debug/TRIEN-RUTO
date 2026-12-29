@@ -5,7 +5,7 @@ export const pack = i => [ax(i.x), ax(i.z), (i.up ? 1 : 0) | (i.guard ? 2 : 0) |
 const unpack = a => { const i = input(); i.x = a[0] / 8; i.z = a[1] / 8; i.up = a[2] & 1; i.guard = a[2] >> 1 & 1; i.atk = a[2] >> 2 & 1; KEYS.forEach((k, j) => { i.n[k] = a[j + 3]; }); return i; };
 const good = a => Array.isArray(a) && a.length === 11 && a.every(Number.isSafeInteger) && Math.abs(a[0]) <= 8 && Math.abs(a[1]) <= 8 && a[2] >= 0 && a[2] < 8;
 // Mốc quan trọng chỉ báo ra khi đã nhận đủ nút của cả hai bên, để không hiện nhầm
-const SURE = new Set(['ko', 'time', 'over', 'round', 'go']);
+const SURE = new Set(['ko', 'over', 'round', 'go']);
 const same = (a, b) => a.every((v, i) => v === b[i]);
 
 // Gộp các khung có nút giống nhau: [số khung, nút]
