@@ -1,5 +1,5 @@
 // Khoá khung hình trên trình duyệt điện thoại. Safari của iPhone bỏ qua "user-scalable=no", nên chặn thẳng các cử chỉ phóng to: chụm hai ngón, chạm đúp, giữ lâu hiện kính lúp, vuốt mép để lùi trang.
-const vv = window.visualViewport, QUIET = '#zone,#pad,#joy,#spin,#c', SCROLL = '#side,#items,.fts', no = e => { if (e.cancelable) e.preventDefault(); };
+const vv = window.visualViewport, QUIET = '#zone,#pad,#joy,#spin,#c', SCROLL = '#side,#items,.fts,#pick', no = e => { if (e.cancelable) e.preventDefault(); };
 const canScroll = t => { for (let b = t.closest?.(SCROLL); b; b = b.parentElement?.closest(SCROLL)) if (b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1) return true; return false; };
 
 export function lock() {

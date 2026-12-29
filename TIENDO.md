@@ -18,8 +18,11 @@
 ## Đã xong
 - Luật đánh tám ninja (`src/eight.js`), dáng người và quần áo (`src/kit.js`, `people.js`, `hair.js`, `tailor.js`), tám linh thú (`src/zoo.js`).
 
+- Bản thử 2.4.0-thu (versionCode 22, giao thức v17/nva19): Multi Blue, Tèo, Rối đủ hiệu ứng, icon, tiếng, hướng dẫn, chân dung; menu 17 người cuộn được.
+- Cân bằng 17 người (30 lượt): 47-54%, đã chỉnh Kha, Triển, Thạch, Khang, Bảo, Long, Tèo.
+
 ## Đang dở
-- Hiệu ứng chiêu: tệp mới `src/octo.js`, nối vào `src/view.js`.
+- Năm người Mực, Cù, Khe, Cân, Gai: luật và dáng xong, còn hiệu ứng chiêu (viết tiếp trong `src/octo.js`), chân dung, thử online. Đang khoá bằng `SOON = CHARS.splice(17)` trong `src/data.js`; xong thì bỏ dòng đó.
 
 ## Phân vân, đã chọn cách an toàn
 - Multi Blue: ô "trúng thì địch bị gì" để trống, tao chọn cháy nhẹ + chậm + loá xanh.

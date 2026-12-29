@@ -10,7 +10,7 @@
 
 **Vuốt nhầm không văng:** vuốt lùi trang phải làm hai lần liền mới thoát trận. Lỡ ra màn hình chính thì trận đấu máy tự dừng, trận solo được chờ 60 giây. Muốn iPhone khoá hẳn: Cài đặt > Trợ năng > Truy cập được hướng dẫn, bật lên, mở game rồi bấm 3 lần nút nguồn (nút *Chống văng* trong game có hướng dẫn).
 
-Game gốc: 14 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết kế, nhiều thứ lấy từ chất liệu Việt Nam (diều sáo, sen, luỹ tre, trống đồng, đèn kéo quân, pháo tết, rồng, nghê).
+Game gốc: 17 ninja (thêm 5 người nữa đang vẽ), 5 sân, chiêu thức và hình ảnh đều tự thiết kế, nhiều thứ lấy từ chất liệu Việt Nam (diều sáo, sen, luỹ tre, trống đồng, đèn kéo quân, pháo tết, rồng, nghê).
 
 ![Chọn ninja](docs/img/ninja3d-menu.jpg)
 ![Đánh nhau ở Phố Đèn](docs/img/ninja3d-hit.jpg)
@@ -35,7 +35,7 @@ Game gốc: 14 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 ![Vượt Tháp](docs/img/ninja3d-tower.jpg)
 ![Sổ thành tích](docs/img/ninja3d-book.jpg)
 
-**14 ninja.** Sấm (trống trận), Khang (gương), Mưa (dù), Bảo (chuông), Kha (bản sao), Than (lửa), Triển (cáo chín đuôi, dịch chuyển; đuôi mọc dần theo năng lượng), Thạch (ông nghê giữ đền), Khánh (quyền sư rồng xanh), Diều (gió và diều sáo), Sương (băng và hoa sen), Tre (măng và luỹ tre), Mộng (Kẻ Dệt Chiêm Bao: hoá bầy dơi, kéo đối thủ vào cõi mộng treo trên khung cửi, hương cháy mãi không tắt), Long (Long Đế Diệt Thế: song kiếm, giáp vảy rồng, hắc long có cánh). Mỗi người hai chiêu và một tuyệt chiêu. Trận đấu không giới hạn thời gian: hết máu mới xong hiệp. Còn dưới 35% máu thì hoá linh thú được: hai chiêu mạnh hẳn lên. Lúc tung tuyệt chiêu, linh thú khổng lồ hiện ra sau lưng rồi lao vào đối thủ.
+**17 ninja.** Sấm (trống trận), Khang (gương), Mưa (dù), Bảo (chuông), Kha (bản sao), Than (lửa), Triển (cáo chín đuôi, dịch chuyển; đuôi mọc dần theo năng lượng), Thạch (ông nghê giữ đền), Khánh (quyền sư rồng xanh), Diều (gió và diều sáo), Sương (băng và hoa sen), Tre (măng và luỹ tre), Mộng (Kẻ Dệt Chiêm Bao: hoá bầy dơi, kéo đối thủ vào cõi mộng treo trên khung cửi, hương cháy mãi không tắt), Long (Long Đế Diệt Thế: song kiếm, giáp vảy rồng, hắc long có cánh). Mỗi người hai chiêu và một tuyệt chiêu. Trận đấu không giới hạn thời gian: hết máu mới xong hiệp. Còn dưới 35% máu thì hoá linh thú được: hai chiêu mạnh hẳn lên. Lúc tung tuyệt chiêu, linh thú khổng lồ hiện ra sau lưng rồi lao vào đối thủ. Mới trong bản thử 2.4.0: Multi Blue (thế thân bằng cành cây, chục phân thân, lôi chưởng xanh), Tèo (bán xôi, chậm mà nặng, tuyệt kỹ chỉ đúng một đấm), Rối (rối nước máy hơi, bắn xa, dùng nhiều quá thì quá nhiệt).
 
 **5 sân.** Hoàng hôn, đêm trăng, Rừng Cổ (leo cây, leo tường, núp bụi), Phố Đèn (chạy trên mái nhà, ván bắc giữa các nhà), Đền Tuyết (ao băng trơn trượt). Ở ba sân lớn có quả: đỏ hồi máu, xanh thêm năng lượng, vàng được cả hai.
 
