@@ -1,0 +1,25 @@
+// Lời của từng ninja: [tung tuyệt kỹ, thắng, thua]. Câu vào trận là câu cửa miệng ở data.js
+export const SAY = {
+  trien: ['Trống hội, nổi lên!', 'Nhịp này tao nhắm mắt đánh cũng trúng.', 'Lỡ một nhịp rồi…'],
+  khang: ['Bao nhiêu tấm gương, bấy nhiêu tao!', 'Soi lại đi, mày thua từ đầu rồi.', 'Gương vỡ mất rồi…'],
+  mua: ['Trời sập nè, che dù đi!', 'Tạnh rồi. Về thôi.', 'Ướt hết cả người…'],
+  bao: ['Chuông trời, giáng!', 'Ổn rồi, không ai sao hết.', 'Xin lỗi, tao đỡ không nổi…'],
+  kha: ['Trăm đứa tụi tao lên một lượt!', 'Đứa đứng đây mới là thật nè.', 'Ủa, trúng ngay đứa thật hả?'],
+  than: ['Cháy sáng lên nào!', 'Thành tro hết rồi. Nghỉ thôi.', 'Lửa… tắt rồi.'],
+  chop: ['Chín đuôi, ra đây!', 'Kiếm còn chưa kịp nguội.', 'Lần sau tao tới nhanh hơn…'],
+  thach: ['Hộ Thần, đứng dậy!', 'Thần còn chưa đổ mồ hôi.', 'Thần ơi, con mệt rồi…'],
+  khanh: ['Thở ra. Rồi hoá rồng!', 'Một hơi là đủ.', 'Hết hơi rồi…'],
+  dieu: ['Đứt dây rồi, bay hết đi!', 'Gió đứng về phía tao.', 'Gió đổi chiều mất rồi…'],
+  suong: ['Nở đi, sen băng!', 'Đẹp chưa? Đừng chạm vào.', 'Tan mất rồi…'],
+  tre: ['Dựng luỹ!', 'Bẻ một cây thì được, bẻ cả bụi thì không.', 'Gãy rồi. Mai mọc lại…'],
+  mong: ['Ngủ đi, để lửa canh cho.', 'Tỉnh chưa? Hết mộng rồi đó.', 'Hoá ra ta mới là người mơ…'],
+  long: ['Thiên Long, nuốt hết cho trẫm!', 'Quỳ sớm thì đỡ đau.', 'Rồng cũng có lúc xuống nước…'],
+  blue: ['Mười đứa, tính sổ một lần!', 'Đoán sai rồi nha.', 'Trời, trúng ngay đứa thật!'],
+  teo: ['Một đấm thôi nha.', 'Xong. Còn kịp nồi xôi sáng.', 'Thôi, nay nghỉ bán…'],
+  roi: ['Xả van!', 'Áp suất ổn định.', 'Hết hơi nước…'],
+  muc: ['Tuyệt bút!', 'Đóng dấu. Xong bức này.', 'Lem mất rồi…'],
+  cu: ['Đại Cù, quay đi con!', 'Tui còn chưa chóng mặt nữa.', 'Ui, trời quay quá…'],
+  khe: ['Mời khách xuống đò.', 'Đã thu đủ tiền đò.', 'Chuyến này, ta chở ta vậy…'],
+  can: ['Phán quyết đã định!', 'Cân đã thăng bằng.', 'Ta… nhẹ hơn rồi sao?'],
+  gai: ['Mít rụng nè, né đi!', 'Ôm cái cuối nha!', 'Gai gãy hết trơn…']
+};

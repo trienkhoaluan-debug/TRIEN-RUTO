@@ -45,11 +45,15 @@ Game gốc: 22 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 
 **Trang bị** miễn phí hết, năm ô: vũ khí, áo giáp, giày, bùa, Bí thuật. Mỗi món có thuộc tính và một nội tại riêng, ví dụ bất tử 2,5 giây, sét đánh, phản đòn, khiên. Chủ phòng chọn được *Có trang bị* hoặc *Tay trắng*.
 
+Sáu món đổi hẳn cách chơi: **Ná Thun** (đứng xa bắn sỏi liên tục), **Áo Khất Nợ** (đau trả góp, đánh trúng thì xoá nợ), **Guốc Mộc** (lướt xong bấm lại để quay về chỗ cũ), **Khế Ước Máu** (chiêu chưa hồi vẫn ra được, trả bằng máu), **Chuông Hoà Âm** (trúng ba kiểu đòn khác nhau thì nổ), **Hoán Vị** (đổi chỗ với đối thủ, đạn của họ quay lại đuổi họ).
+
+**Tiếng hô và lời thoại:** mỗi ninja có giọng riêng khi vào trận, tung tuyệt kỹ, trúng đòn, thắng, thua, kèm phụ đề. Tiếng hô do game tự tổng hợp (`src/shout.js`), không dùng bản thu hay giọng của ai. Nút *Giọng* ở menu: bật, chỉ phụ đề, hoặc tắt.
+
 **Sổ thành tích** có 21 mục. Thắng nhiều bằng ninja nào thì ninja đó được thêm sao. Mới chơi thì chọn *Đấu máy* > *Tập*, game chỉ từng bước. Màn hình luôn ngang.
 
 Điều khiển: nửa trái để di chuyển, kéo nửa phải để xoay camera trọn vòng, lên và xuống (chạm hai lần để về giữa; đang giữ *Đánh* hoặc *Đỡ* thì trượt hẳn ngón cũng xoay được). Buông tay thì camera tự êm êm quay về phía đối thủ, giữ *Đánh* để tự ra hết chuỗi đòn, nút sáng là chiêu dùng được, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
 
-**Thế Thân:** đang bị đánh mà nút *Lướt* sáng vàng thì bấm ngay: để lại khúc gỗ, hiện ra sau lưng đối thủ (14 giây hồi). **Bí thuật:** ô trang bị thứ năm, chọn một trong chín phép có nút bấm riêng (Dịch Ảnh, Thiên Thạch, Gọi Linh Thú, Móc Câu, Bùa Chôn, Khói Mù, Hồi Xuân, Cuồng Khí, Ngưng Đọng). **Vượt Tháp:** leo từng tầng đánh với máy, thắng thì chọn một trong ba ấn để mạnh lên, mỗi bốn tầng có trùm, qua tầng 12 vẫn leo tiếp được để phá kỷ lục.
+**Thế Thân:** đang bị đánh mà nút *Lướt* sáng vàng thì bấm ngay: để lại khúc gỗ, hiện ra sau lưng đối thủ (14 giây hồi). **Bí thuật:** ô trang bị thứ năm, chọn một trong mười phép có nút bấm riêng (Hoán Vị, Dịch Ảnh, Thiên Thạch, Gọi Linh Thú, Móc Câu, Bùa Chôn, Khói Mù, Hồi Xuân, Cuồng Khí, Ngưng Đọng). **Vượt Tháp:** leo từng tầng đánh với máy, thắng thì chọn một trong ba ấn để mạnh lên, mỗi bốn tầng có trùm, qua tầng 12 vẫn leo tiếp được để phá kỷ lục.
 
 Ở menu có *Hình: siêu nhẹ / nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn siêu nhẹ; game giữ đúng mức đã chọn, không tự hạ) và *Camera: chậm / vừa / nhanh / rất nhanh*. Hai người solo phải cùng một phiên bản game. Trong trận online, góc phải trên hiện độ trễ: có chữ *đường vòng* là hai máy chưa nối thẳng được, đổi một bên sang Wi-Fi thường sẽ nhanh hơn. Tiếng mic chỉ đi được khi đã nối thẳng hoặc qua trạm chuyển tiếp; link mở trong Zalo, Messenger hay bị chặn mic, hãy mở bằng Chrome hoặc Safari.
 

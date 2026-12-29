@@ -1,5 +1,5 @@
 // Chín ninja 3D: dáng, quần áo, tóc, vũ khí và giáp đang mặc, cộng bộ chuyển động.
-import * as T from 'three'; import { pack as bagOf } from './trio.js'; import { H, view, mesh, buffer, img } from './pack.js'; import { fringe, rise, wild, mane } from './hair.js'; import { censer, horns, lordSword, glyphs } from './duo.js'; import { mask } from './fox.js'; import * as KIT from './kit.js'; import { spike, messy, knot, tuft, wet } from './hair.js'; import { visage } from './tailor.js'; import { hems, body, shell, skirt, shoes, rigid, join, pack } from './tailor.js';
+import * as T from 'three'; import { sling } from './bagart.js'; import { pack as bagOf } from './trio.js'; import { H, view, mesh, buffer, img } from './pack.js'; import { fringe, rise, wild, mane } from './hair.js'; import { censer, horns, lordSword, glyphs } from './duo.js'; import { mask } from './fox.js'; import * as KIT from './kit.js'; import { spike, messy, knot, tuft, wet } from './hair.js'; import { visage } from './tailor.js'; import { hems, body, shell, skirt, shoes, rigid, join, pack } from './tailor.js';
 const J = n => H.joints.indexOf(n), V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), lerp = (a, b, k) => a + (b - a) * k, st = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 // top: áo chính, trim: viền, pant: quần, skin: màu da, hair: [kiểu, màu], sleeve: tay áo tới đâu (m tính từ giữa thân)
 export const LOOK = {
@@ -133,6 +133,7 @@ export function weapon(kind, glow) {
     for (let i = 0; i <= n; i++) { const a = (i / n - .5) * W, b = new T.Mesh(new T.BoxGeometry(.013, R1 + .03, .007).translate(0, (R1 + .03) / 2, -.006), cloth(i % n ? '#aab2bd' : '#d8a63a', i % n ? 'metal' : 'gold')); b.rotation.z = -a; G.add(b); } const c = new T.Mesh(new T.CylinderGeometry(.02, .02, .03, 10).rotateX(Math.PI / 2), cloth('#d8a63a', 'gold')); G.add(c); len = .62; }
   else if (kind === 'scythe') { // lưỡi hái: cán dài, lưỡi cong
     const a = new T.Mesh(new T.CylinderGeometry(.014, .017, 1.55, 8), cloth('#2b2438', 'leather')), s = new T.Shape(); s.moveTo(-.03, .02); s.quadraticCurveTo(.3, .2, .62, -.16); s.quadraticCurveTo(.3, .06, .02, -.06); s.closePath(); const h = new T.Mesh(new T.ExtrudeGeometry(s, { depth: .004, bevelEnabled: true, bevelThickness: .008, bevelSize: .004, bevelSegments: 1 }), cloth('#c9c2dc', 'metal')), r = new T.Mesh(new T.CylinderGeometry(.026, .026, .1, 10), cloth('#8f6fd0', 'gold')); a.position.y = .32; h.position.set(0, 1.08, 0); h.rotation.y = -Math.PI / 2; r.position.y = 1.08; G.add(a, h, r); len = 1.15; }
+  else if (kind === 'sling') { G.add(sling()); len = .36; }
   else return null; G.traverse(m => { m.castShadow = true; }); G.userData.len = len; return G;
 }
 // ----- Đồ đeo lưng -----

@@ -3,7 +3,7 @@
 Đọc tệp này trước khi làm tiếp. Dừng khi xong hết hoặc quá 10h sáng 30/12.
 
 - Nhánh làm việc: `claude/ninja-2.4.0`. Chỉ phát hành lên `main` khi mọi test qua và đã xem ảnh chụp màn hình.
-- Bản đang chạy trên `main`: 2.4.1 (versionCode 24, giao thức vẫn v18/nva20). Chỗ quay về nếu bản mới hỏng: 2.4.0 `4b7851b`, rồi 2.3.2 `1b7e2d1`.
+- Bản đang chạy trên `main`: 2.5.0 (versionCode 25, giao thức v19/nva21, không chơi chung được với bản cũ). Chỗ quay về nếu bản mới hỏng: 2.4.1 `e199111`, rồi 2.4.0 `4b7851b`.
 - Không xoá hay nới test, không xoá tính năng cũ. Lỗi sửa 3 lần không được thì ghi vào "Lỗi còn lại" rồi sang việc khác.
 - Đổi luật hoặc thêm ninja: chạy `node test/balance.mjs 30`, chỉnh về 47-53%.
 
@@ -11,9 +11,9 @@
 1. [xong] 2.4.0: tám ninja mới, hiệu ứng, linh thú, menu, âm thanh.
 2. [xong] Solo bạn bè và mic.
 3. [xong] Giảm lag, có số đo trước và sau.
-4. [đang làm] Trang bị: đo từng món, sửa, thêm 4-6 món đổi cách chơi.
-5. [chưa] Giọng nói, hoặc phụ đề và tiếng hô ngắn nếu giọng nghe dở.
-6. [chưa] Thêm ninja gốc, tối đa 3, chỉ khi còn giờ.
+4. [xong] Trang bị: đo từng món, sửa, thêm 6 món đổi cách chơi.
+5. [xong] Phụ đề và tiếng hô ngắn tự tổng hợp (không dùng giọng đọc, lý do ở phần Phân vân).
+6. [đang làm] Thêm ninja gốc, tối đa 3, chỉ khi còn giờ.
 
 ## Đã xong
 - Luật đánh tám ninja (`src/eight.js`), dáng người và quần áo (`src/kit.js`, `people.js`, `hair.js`, `tailor.js`), tám linh thú (`src/zoo.js`).
@@ -33,13 +33,22 @@
   - Khựng khi ra chiêu 1 lần đầu (ninja 6, 17, 20): 87, 26, 18 → 9, 22, 11 ms; biên dịch giữa trận 1 → 0.
   - Vào trận: 256 → 219 ms trận đầu, 21 → 3 ms trận sau.
 
+- Trang bị (`src/data.js`, luật món mới ở `src/bag.js`, hình ở `src/bagart.js`, test ở `test/bag.test.mjs`). Đo bằng `node test/gear.mjs` (cả bộ) và `node test/item.mjs "Tên món"` (đo kỹ một món):
+  - Tỉ lệ thắng từng món: trước 42-58%, thêm món mới lúc đầu 31-62%, sau khi chỉnh 44-56%.
+  - Món cũ đã sửa: Dịch Ảnh 39 → 51, Khói Mù 41 → 52, Bùa Chôn 58 → 53, Kiếm Sét 58 → 50, Búa sắt 56 → 49, Quạt Sắt 45 → 49, Ủng Gió 44 → 53, và chỉnh nhẹ Ngọc Nội Lực, Ngọc Quá Tải, Cuộn Cổ Thư, Giáp Sấm, Hộ Mệnh, Áo Bóng Ma, Kiếm Lửa Đêm, Thiên Thạch, Gọi Linh Thú, Hồi Xuân, Ngưng Đọng.
+  - Sáu món mới: Ná Thun 55, Áo Khất Nợ 47, Guốc Mộc 51, Khế Ước Máu 52, Chuông Hoà Âm 54, Hoán Vị 50.
+  - Sai số một lượt đo khoảng 4%. Cân bằng 22 ninja 30 lượt sau khi sửa: 47-53%.
+- Tiếng hô (`src/shout.js`), lời thoại (`src/say.js`): 22 người, mỗi người 7 tiếng hô và 4 câu phụ đề. Dựng trong máy 3,5 ms một câu, không tải thêm. Nút Giọng ở menu: bật, phụ đề, tắt.
+- Vào trận: mấy khung đầu chỉ vẽ sân và người, mẫu hiệu ứng dời sang các khung sau (cặp có Triển trước đây chậm quá 6 giây trên máy thử khi mở hai trang cùng lúc).
+
 ## Đang dở
-- Việc 4: đo từng món bằng `node test/gear.mjs`, sửa món quá mạnh hoặc vô dụng, rồi thêm 4-6 món.
+- Việc 6: thêm ninja gốc, làm xong hẳn từng người (luật, bot, hình, chiêu, linh thú, tiếng hô, phụ đề, icon, chân dung, test, cân bằng).
 
 ## Phân vân, đã chọn cách an toàn
 - Multi Blue: ô "trúng thì địch bị gì" để trống, tao chọn cháy nhẹ + chậm + loá xanh.
 - Tèo: đứng hình 0,8 giây chỉ khi đấm hụt chiêu hoặc tuyệt kỹ, đánh thường hụt thì không.
 - Khe: trong 5 giây ở bến nước đen, cả hai chỉ đánh thường, không dùng chiêu.
+- Giọng nói: có một giọng đọc tiếng Việt tải được, nhưng nó học tiếp từ một giọng gốc có điều khoản không rõ là miễn phí, lại chỉ có một người đọc cho 22 ninja, và tao không nghe được bằng tai để chắc là ổn. Nên làm phụ đề và tiếng hô tự tổng hợp. Tiếng hô mới kiểm bằng số đo và phổ âm, chưa có ai nghe thử.
 - Tám ninja mới không hiện áo giáp đang mặc (che mất dáng riêng) nhưng chỉ số vẫn tính.
 
 ## Lỗi còn lại

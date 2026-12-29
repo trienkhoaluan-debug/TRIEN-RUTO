@@ -1,6 +1,6 @@
 // Tiếng đánh sinh bằng Web Audio. Nhạc nền ở music.js.
-import { Music } from './music.js';
-let ac, out, mus, noise, song, now = 'calm', on = { sfx: true, music: true };
+import { Music } from './music.js'; import { Choir } from './shout.js';
+let ac, out, mus, noise, song, now = 'calm', on = { sfx: true, music: true, voc: true };
 export function unlock() {
   if (ac) { if (ac.state !== 'running') ac.resume().catch(() => {}); return; }
   const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
@@ -9,6 +9,9 @@ export function unlock() {
   noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   song = new Music(ac, mus, noise); song.make(); song.play(now); setInterval(() => { if (ac.state === 'running' && !document.hidden && on.music) song.tick(); }, 150);
 }
+// Tiếng hô: có nút tắt riêng, dựng dần từng câu để không khựng
+let choir; const choirOn = () => ac && (choir ||= (() => { const g = ac.createGain(), cp = ac.createDynamicsCompressor(); g.connect(cp).connect(ac.destination); return new Choir(ac, g); })());
+export const chorus = ids => { if (on.voc && on.sfx && choirOn()) choir.ready(ids); }, rehearse = () => !!(on.voc && on.sfx && choir?.work()), cry = (id, k, who, v = 1) => { if (on.voc && on.sfx && ac?.state === 'running' && choirOn()) try { choir.say(id, k, who, v); } catch { /* bỏ qua lỗi âm thanh */ } };
 export const ctx = () => { unlock(); return ac; }; // dùng chung cho tiếng nói đi đường vòng
 export const mood = m => { now = m; song?.play(m); }; // 'calm' ở sảnh, 'fight' trong trận
 let soft = 1; const vol = () => { if (ac) { out.gain.value = on.sfx ? .5 : 0; mus.gain.value = on.music ? .34 * soft : 0; } };
@@ -31,6 +34,8 @@ const S = {
   wood: () => { tone(520, 360, .07, 'triangle', .4); tone(310, 250, .1, 'triangle', .25, ac.currentTime + .05); hiss(900, 400, .07, .3); }, zap: () => { for (let i = 0; i < 6; i++) hiss(4200 + 2600 * Math.random(), 1800, .045, .5, 2, ac.currentTime + i * .028); tone(1500, 160, .22, 'sawtooth', .1); tone(78, 34, .5, 'sine', .8); }, yawn: () => { tone(185, 300, .36, 'triangle', .17); tone(300, 115, .6, 'triangle', .17, ac.currentTime + .33); hiss(520, 240, .85, .12, 3); }, thump: () => { tone(96, 34, .26, 'sine', .9); hiss(1400, 240, .16, .5, .7); }, onep: () => { tone(64, 22, 1.5, 'sine', 1); tone(128, 40, .5, 'triangle', .5); hiss(1000, 60, 1.1, .9, .5); hiss(220, 2200, 1.3, .3, .6, ac.currentTime + .16); },
   steam: () => { hiss(5200, 2600, .3, .4, .6); hiss(1700, 700, .2, .28, .8); }, valve: () => { hiss(3600, 5400, 1.15, .5, .5); tone(92, 70, 1.1, 'sawtooth', .13); }, jam: () => { for (let i = 0; i < 3; i++) tone(260 - 45 * i, 90, .09, 'square', .14, ac.currentTime + i * .1); hiss(4300, 2200, .75, .45, .7); }, ink: () => { hiss(620, 2100, .13, .4, 2.4); hiss(1900, 380, .2, .22, 1.6, ac.currentTime + .08); }, glyph: () => { tone(73, 30, 1.1, 'sine', 1); hiss(420, 90, .8, .7, .7); hiss(5600, 900, .22, .5, .8); }, top: () => { tone(205, 160, .5, 'triangle', .15); hiss(1300, 1700, .42, .16, 6); }, whip: () => { hiss(1400, 6800, .09, .5, 2); tone(1100, 180, .05, 'square', .14, ac.currentTime + .07); },
   deep: () => { tone(84, 38, 1, 'sine', .6); hiss(260, 110, .95, .42, 2); [233, 311].forEach((f, i) => tone(f, f * .94, .8, 'triangle', .07, ac.currentTime + i * .12)); }, grav: () => { tone(240, 52, .5, 'sine', .5); tone(121, 40, .62, 'triangle', .3); }, push: () => { tone(46, 260, .22, 'sine', .55); hiss(300, 2600, .24, .4, .8); }, thorn: () => { for (let i = 0; i < 6; i++) { hiss(2600, 6200, .035, .32, 3, ac.currentTime + i * .022); tone(900 + 160 * i, 700, .03, 'triangle', .07, ac.currentTime + i * .022); } },
+  // Món đổi cách chơi: nốt chuông, chuông hoà âm, khế ước, đổi chỗ, ná thun
+  ting: () => { const f = [1047, 1319, 1568, 2093][Math.random() * 4 | 0]; tone(f, f * .998, .35, 'sine', .2); tone(f * 2.76, f * 2.75, .12, 'sine', .05); }, chime: () => { [523, 784, 1047, 1319, 1568].forEach((f, i) => { tone(f, f * .997, 1.1 - i * .12, 'sine', .2 - i * .02, ac.currentTime + i * .035); tone(f * 2.76, f * 2.74, .3, 'sine', .04, ac.currentTime + i * .035); }); tone(90, 40, .4, 'sine', .6); }, owe: () => { tone(180, 92, .28, 'triangle', .35); tone(190, 88, .3, 'sine', .3, ac.currentTime + .13); hiss(700, 200, .22, .25); }, trade: () => { tone(320, 960, .2, 'triangle', .22); tone(960, 320, .22, 'triangle', .2, ac.currentTime + .1); hiss(500, 3200, .25, .3); }, snap: () => { tone(240, 620, .06, 'triangle', .3); hiss(1800, 4200, .06, .3, 2); },
   tick: () => tone(660, 660, .1, 'triangle', .3), go: () => { tone(120, 50, .6, 'sine', .9); tone(880, 880, .4, 'triangle', .3); }, ui: () => tone(500, 700, .06, 'triangle', .2), over: () => [392, 440, 587, 784].forEach((f, i) => tone(f, f, .5, 'triangle', .25, ac.currentTime + i * .14)),
 };
 export const sfx = (k, vol = 1) => { if (ac && on.sfx && vol > .05) { try { out.gain.value = .5 * Math.min(1, .35 + vol * .65); S[k]?.(); } catch { /* bỏ qua lỗi âm thanh */ } } };
