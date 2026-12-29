@@ -59,3 +59,41 @@ export function mane(base = '#0d0a14') {
     lock([V(s * .004, 1.834, .035), V(s * .02, 1.842, .09), V(s * .056, 1.79, .106), V(s * .074, 1.715, .088), V(s * .078, 1.655, .078)], .005, .005, A, G); }
   return done(G);
 }
+// ----- Tóc của tám ninja đợt ba -----
+const fresh = (base, tip) => [{ pos: [], col: [], idx: [], tip: tip ? new T.Color(tip) : null }, new T.Color(base)], onH = (a, e, k = 1) => V(C.x + Math.sin(a) * Math.cos(e) * R.x * k, C.y + Math.sin(e) * R.y * k, C.z + Math.cos(a) * Math.cos(e) * R.z * k);
+// Multi Blue: hai bên cắt sát, đỉnh dài vuốt ngược lệch về một phía thành từng mảng nhọn như lưỡi sóng
+export function spike(base = '#1c6cf0') {
+  const [G, A] = fresh(base, '#8fd0ff'), r = seed(19);
+  for (let j = 0; j < 6; j++) for (let i = 0, n = [6, 7, 7, 7, 6, 5][j]; i < n; i++) { const x = (i - (n - 1) / 2) / ((n - 1) / 2), a = Math.atan2(x * .95, .95 - j * .38), e = 1.45 - Math.hypot(x * .95, .95 - j * .38) * .72, q = onH(a, e, .98), l = r(.075, .115) * (1 - .18 * x * x) * (j > 3 ? .85 : 1), sx = .035 + x * .03, up = (j < 2 ? .062 : .046) * r(.85, 1.2); lock([q, V(q.x + sx * .25, q.y + up * .62, q.z - l * .16 + (j ? 0 : .012)), V(q.x + sx * .7, q.y + up, q.z - l * .52), V(q.x + sx * 1.25, q.y + up * (.7 + r(0, .5)), q.z - l * 1.05)], r(.02, .027), .014, A, G); }
+  for (const s of [1, -1]) for (let i = 0; i < 7; i++) { const a = s * (1.0 + i * .27), q = onH(a, .5 - i * .02, 1.0); lock([q, onH(a + s * .12, .34, 1.05), onH(a + s * .3, .1 + r(-.05, .05), 1.045)], r(.013, .018), .007, A, G); }
+  for (const [x, x1, y, z, w] of [[.0, -.034, 1.772, .118, .0125], [.018, -.008, 1.758, .121, .009], [-.02, -.062, 1.782, .1, .012], [.03, .034, 1.785, .116, .008]]) lock([onH(Math.atan2(x, .06), 1.05, 1), V(x * .7 + x1 * .3, 1.852, .1), V((x + x1) / 2, 1.828, .124), V(x1, y, z)], w, .009, A, G);
+  return done(G);
+}
+// Tèo: đen, xù tứ phía như mới ngủ dậy, một bên bẹp vì nằm
+export function messy(base = '#141110') {
+  const [G, A] = fresh(base, '#3a302b'), r = seed(57);
+  for (let i = 0; i < 170; i++) { const e = Math.asin(-.12 + 1.1 * ((i * .7549) % 1)), a = i * 2.399, f = Math.cos(a), low = e < .55; if (f > .55 && e < .72) continue; const flat = Math.sin(a) < -.4 && e < .9 ? .55 : 1, l = r(.045, .075) * flat, d = r(-.75, .75), q = onH(a, e, .97), m = onH(a + d * .28, e + r(-.12, .2), 1.0 + l * 5), t = onH(a + d * .6, e - (low ? .3 : r(-.1, .4)), 1.0 + l * 9.2 * r(.8, 1)); lock([q, onH(a + d * .1, e + .05, 1 + l * 2.6), m, t], r(.013, .021), .011, A, G); }
+  for (let i = 0; i < 8; i++) { const x = (i - 3.5) * .017; lock([onH(x * 9, 1.0, .99), V(x * 1.1, 1.858, .098), V(x * 1.25 + r(-.01, .01), 1.822, .127), V(x * 1.35 + r(-.02, .02), r(1.752, 1.785), .118 - Math.abs(x) * .28)], r(.009, .014), .008, A, G); }
+  lock([V(.01, 1.83, -.02), V(.02, 1.9, -.03), V(.05, 1.94, -.05), V(.085, 1.93, -.055)], .009, .006, A, G); lock([V(-.02, 1.83, -.03), V(-.03, 1.89, -.05), V(-.06, 1.915, -.075), V(-.09, 1.9, -.09)], .008, .006, A, G); return done(G);
+}
+// Mực: vuốt hết ra sau, búi cao, một suối tóc dài đổ xuống lưng, hai lọn mảnh bên thái dương
+export function knot(base = '#0d0d10', f) { // f: đầu nữ, thấp hơn một chút; búi gọn trong mũ, không có suối tóc
+  const [G, A] = fresh(base), r = seed(29), K = V(0, 1.848, -.035);
+  for (let l = 0; l < 2; l++) for (let i = 0; i < 40; i++) { const a = (i + l * .5) / 40 * 6.283, fr = Math.cos(a), e = fr > .3 ? .62 + .12 * fr : fr > -.4 ? .12 : -.22, q = onH(a, e, 1.0 + l * .02), m = onH(a, (e + 1.45) / 2 + .1, 1.05 + l * .035); lock([q, onH(a, e + .22, 1.045 + l * .03), m, V(m.x * .4 + K.x * .6, 1.838, m.z * .4 + K.z * .6), K], .0155, .008, A, G); }
+  if (!f) for (let i = 0; i < 16; i++) { const k = i / 15 * 2 - 1, z = r(-.014, .014); lock([V(k * .014, 1.865, -.05), V(k * .036, 1.885 - Math.abs(k) * .02, -.1 + z), V(k * .05, 1.8, -.155 + z), V(k * .052 + r(-.008, .008), 1.62, -.165 + z), V(k * .06 + r(-.012, .012), 1.42, -.185 + z), V(k * .04 + r(-.02, .02), 1.2 + Math.abs(k) * .09 + r(-.03, .03), -.18 + z)], r(.014, .02), .01, A, G); }
+  for (const s of [1, -1]) lock([onH(s * .75, .72, 1.0), V(s * .078, 1.79, .062), V(s * .092, 1.7, .05), V(s * .086, 1.6, .046), V(s * .092, 1.51, .055)], .0055, .005, A, G); return f ? done(G).translate(0, -.042, 0) : done(G);
+}
+// Cù: tóc nâu ngắn, chỏm buộc dựng trên đỉnh, mái lởm chởm
+export function tuft(base = '#5b3118') {
+  const [G, A] = fresh(base, '#a05a24'), r = seed(63);
+  for (let l = 0; l < 2; l++) for (let i = 0; i < 26; i++) { const a = .7 + (i + l * .4) / 26 * (6.283 - 1.4); lock([onH(a, 1.2, 1.0), onH(a + r(-.05, .05), .8, 1.06 + l * .03), onH(a + r(-.08, .08), .35, 1.075 + l * .03), onH(a + r(-.14, .14), -.02 - .3 * Math.max(0, -Math.cos(a)) + r(-.07, .07), 1.09 + l * .04 + r(0, .05))], r(.014, .02), .009, A, G); }
+  for (let i = 0; i < 9; i++) { const x = (i - 4) * .0165, d = r(-.022, .022); lock([onH(x * 8, 1.15, 1), V(x * 1.1, 1.84 + r(-.004, .008), .09), V(x * 1.2 + d * .4, 1.808, .112), V(x * 1.28 + d, r(1.738, 1.782), .108 - Math.abs(x) * .3)], r(.007, .0145), .006, A, G); }
+  for (let i = 0; i < 13; i++) { const a = i * 2.399, k = Math.sqrt((i + .5) / 13); lock([V(Math.sin(a) * .006, 1.835, -.045 + Math.cos(a) * .006), V(Math.sin(a) * .016 * k, 1.876, -.056 + Math.cos(a) * .014 * k), V(Math.sin(a) * .046 * k, 1.92 - .012 * k, -.066 + Math.cos(a) * .042 * k), V(Math.sin(a) * .085 * k, 1.94 - .05 * k * k + r(-.01, .01), -.075 + Math.cos(a) * .08 * k)], .0105, .008, A, G); }
+  return done(G);
+}
+// Khe: muối tiêu, dài chấm vai, ướt bết thành từng lọn mảnh
+export function wet(base = '#55575a') {
+  const [G, B] = fresh(base), r = seed(71), Z0 = -.01, sf = (a, g, h) => { const t = g * 1.6, o = Math.sin(t), y = Math.cos(t); return V(C.x + Math.sin(a) * o * (R.x + h), C.y + y * (R.y + h), C.z + Z0 * (1 - Math.min(1, g)) + Math.cos(a) * o * (R.z + h)); };
+  for (let l = 0; l < 3; l++) for (let i = 0; i < 27; i++) { const a = .72 + (i + l * .35) / 27 * (6.283 - 1.44), back = Math.max(0, -Math.cos(a)), h = [.005, .011, .017][l], A = B.clone().multiplyScalar(r(0, 1) > .62 ? r(1.6, 2.4) : r(.45, .8)), q = sf(a, .97, h), end = r(1.47, 1.545); lock([sf(a, .06, h), sf(a, .5, h + .003), q, V(q.x * 1.0 + r(-.006, .006), 1.63, q.z - .012 - back * .01), V(q.x * (1 + back * .1) + r(-.012, .012), (1.63 + end) / 2, q.z - .02 - back * .02), V(q.x * 1.06 + r(-.016, .016), end, q.z - .014 - back * .025)], r(.008, .017), .007, A, G); }
+  for (const s of [1, -1]) for (let i = 0; i < 3; i++) lock([V(s * .01, 1.834, .03), V(s * (.04 + i * .01), 1.828, .082 - i * .012), V(s * (.066 + i * .009), 1.755, .092 - i * .02), V(s * (.07 + i * .01 + r(-.006, .006)), r(1.63, 1.69), .082 - i * .02)], r(.005, .008), .005, B.clone().multiplyScalar(r(.6, 1.8)), G); return done(G);
+}

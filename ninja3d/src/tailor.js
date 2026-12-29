@@ -14,15 +14,20 @@ export function visage(x, y, z, brow = 0) {
 }
 // 's' là nam trẻ mảnh khảnh, 'm' là nam dáng gọn, 'b' là nam vạm vỡ, 'f' là nữ
 function shape(sex) {
-  const m = mesh('body_' + (sex === 'b' || sex === 's' ? 'm' : sex)); if (sex !== 'm' && sex !== 's') return m; const pos = m.pos.slice(), S = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const m = mesh('body_' + (sex === 'f' ? 'f' : 'm')); if (sex === 'f' || sex === 'b') return m; const pos = m.pos.slice(), S = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  if (sex === 't') { // người mập: bụng tròn, tay đùi to, má phính
+    for (let i = 0; i < m.n; i++) { let x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; const a = Math.abs(x), t = 1 - S(.17, .27, a), k = S(.86, 1.06, y) * (1 - S(1.2, 1.46, y)) * t, c = y > 1.52 && a < .13 ? 1 : 0;
+      if (y > .8 && y < 1.5 && !c) { x *= 1 + .42 * k; z = z > -.03 ? z + .17 * k * S(-.03, .06, z) : z - .035 * k; } if (y > 1.2 && a > .17 && !c) { const g = 1 + .2 * S(.17, .28, a) * (1 - S(.6, .7, a)); y = 1.445 + (y - 1.445) * g; z = -.04 + (z + .04) * g; }
+      if (y < .95 && y > .12) { const q = Math.sign(x) * .1, g = 1 + .17 * S(.12, .3, y); x = q + (x - q) * g; z = -.02 + (z + .02) * g; } if (c && y < 1.72) { const g = S(1.72, 1.66, y); x *= 1 + .13 * g * S(-.06, .02, z); if (y < 1.6) z += .012 * S(1.52, 1.57, y) * S(0, .05, z); }
+      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; } return { ...m, pos }; }
   for (let i = 0; i < m.n; i++) { const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], a = Math.abs(x); if (y > 1.2 && a > .16) { const k = 1 - .2 * S(.17, .3, a) * (1 - S(.62, .7, a)); pos[i * 3 + 1] = 1.452 + (y - 1.452) * k; pos[i * 3 + 2] = -.035 + (z + .035) * k; } if (y > 1.02 && y < 1.44 && a < .24) pos[i * 3] = x * (1 - .1 * S(1.02, 1.2, y) * (1 - S(1.36, 1.44, y))); if (y < .95 && y > .3) { const c = Math.sign(x) * (.1 + .0 * y), k = 1 - .1 * S(.95, .8, y); pos[i * 3] = c + (x - c) * k; pos[i * 3 + 2] = -.02 + (z + .02) * k; } }
-  if (sex === 's') for (let i = 0; i < m.n; i++) { // vai hẹp, tay chân thon, ngực mỏng, cổ và quai hàm gọn
+  if (sex === 's' || sex === 'c') for (let i = 0; i < m.n; i++) { // vai hẹp, tay chân thon, ngực mỏng, cổ và quai hàm gọn
     let x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; const a = Math.abs(x), hd = y > 1.555 && a < .13;
     if (y > 1.2 && a > .13 && !hd) { const k = 1 - .23 * S(.14, .26, a) * (1 - S(.6, .7, a)); y = 1.44 + (y - 1.44) * k; z = -.04 + (z + .04) * k; }
     if (y > .96 && y < 1.5 && a < .26) { const k = S(.96, 1.12, y) * (1 - S(1.44, 1.5, y)), t = 1 - S(.16, .26, a); x *= 1 - .1 * k * t; z = -.03 + (z + .03) * (1 - .2 * k * t); }
     if (y < .97 && y > .1) { const c = Math.sign(x) * .1, k = 1 - .15 * S(.97, .82, y) * S(.1, .24, y); x = c + (x - c) * k; z = -.02 + (z + .02) * k; }
     if (y > 1.46 && y < 1.62 && a < .12) { const k = 1 - .13 * S(1.46, 1.53, y) * (1 - S(1.58, 1.62, y)); x *= k; z = -.04 + (z + .04) * k; }
-    if (hd && z > -.02) { const k = S(1.69, 1.62, y) * S(1.56, 1.6, y); x *= 1 - .03 * k; [x, y, z] = visage(x, y, z); }
+    if (hd && z > -.02) { const k = S(1.69, 1.62, y) * S(1.56, 1.6, y); x *= 1 - .03 * k; if (sex === 's') [x, y, z] = visage(x, y, z); }
     pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; }
   return { ...m, pos };
 }
@@ -52,13 +57,15 @@ export function body(sex) {
   for (let i = 0; i < m.idx.length; i += 3) { const [a, b, d] = [0, 1, 2].map(q => weld[m.idx[i + q]]); nb[a].add(b).add(d); nb[b].add(a).add(d); nb[d].add(a).add(b); }
   const r = { m, weld, part, wp, nb, c, inv: null }; info.set(sex, r); return r;
 }
+let HEM = 0; export const hems = n => { HEM = n; }; // số lần vuốt thêm cho mép vải thật trơn
 /* test(x,y,z,phần) → thuộc mảnh vải; off(x,y,z) → độ phồng (m); smooth: số lần làm mượt */
 export function shell(sex, test, off, { smooth = 6, tile = 9, hide = null, rim = true, edge = .004, lv = 0 } = {}) {
   const B0 = body(sex), R = clip(B0, test, lv), m = R.m, { weld, nb, wp, c } = welder(m), B = { c }, inn = new Uint8Array(c).fill(1), at = i => [wp[i * 3], wp[i * 3 + 1], wp[i * 3 + 2]], tris = Array.from(m.idx);
   const E = new Map(); for (let i = 0; i < tris.length; i += 3) for (let q = 0; q < 3; q++) { const a = tris[i + q], b = tris[i + (q + 1) % 3], A = weld[a], C = weld[b]; if (A === C) continue; const k = A < C ? A * 65536 + C : C * 65536 + A; E.set(k, E.has(k) ? null : [a, b]); }
   const border = new Set(), bn = new Map(); for (const e of E.values()) if (e) { const a = weld[e[0]], b = weld[e[1]]; border.add(a); border.add(b); for (const [u, v] of [[a, b], [b, a]]) bn.has(u) ? bn.get(u).push(v) : bn.set(u, [v]); }
   if (hide) { const M = B0.m, bad = new Uint8Array(B0.c); for (let i = 0; i < M.n; i++) if (R.val[i] <= 0) bad[B0.weld[i]] = 1; const b2 = bad.slice(); for (let i = 0; i < B0.c; i++) if (bad[i]) for (const v of B0.nb[i]) b2[v] = 1; for (let i = 0; i < M.idx.length; i += 3) if ([0, 1, 2].every(q => !b2[B0.weld[M.idx[i + q]]])) hide[i / 3] = 1; }
-  let p = wp.slice(); for (let s = 0; s < smooth; s++) { const q = p.slice(); /* mép vải: làm mượt dọc theo đường viền */ if (s < 7) for (const [i, l] of bn) if (l.length === 2) for (let c = 0; c < 3; c++) q[i * 3 + c] += ((p[l[0] * 3 + c] + p[l[1] * 3 + c]) / 2 - q[i * 3 + c]) * .6; for (let i = 0; i < B.c; i++) if (inn[i] && !border.has(i)) { let x = 0, y = 0, z = 0, k = 0; for (const v of nb[i]) if (inn[v]) { x += p[v * 3]; y += p[v * 3 + 1]; z += p[v * 3 + 2]; k++; } if (k) { q[i * 3] += (x / k - q[i * 3]) * .6; q[i * 3 + 1] += (y / k - q[i * 3 + 1]) * .6; q[i * 3 + 2] += (z / k - q[i * 3 + 2]) * .6; } } p = q; }
+  let p = wp.slice(); for (let s = 0; s < HEM; s++) { const q = p.slice(); for (const [i, l] of bn) if (l.length > 1) for (let c = 0; c < 3; c++) { let m = 0; for (const v of l) m += q[v * 3 + c]; p[i * 3 + c] = q[i * 3 + c] + (m / l.length - q[i * 3 + c]) * .6; } }
+  for (let s = 0; s < smooth; s++) { const q = p.slice(); /* mép vải: làm mượt dọc theo đường viền */ if (s < 7) for (const [i, l] of bn) if (l.length === 2) for (let c = 0; c < 3; c++) q[i * 3 + c] += ((p[l[0] * 3 + c] + p[l[1] * 3 + c]) / 2 - q[i * 3 + c]) * .6; for (let i = 0; i < B.c; i++) if (inn[i] && !border.has(i)) { let x = 0, y = 0, z = 0, k = 0; for (const v of nb[i]) if (inn[v]) { x += p[v * 3]; y += p[v * 3 + 1]; z += p[v * 3 + 2]; k++; } if (k) { q[i * 3] += (x / k - q[i * 3]) * .6; q[i * 3 + 1] += (y / k - q[i * 3 + 1]) * .6; q[i * 3 + 2] += (z / k - q[i * 3 + 2]) * .6; } } p = q; }
   const wn = new Float32Array(B.c * 3), norm = P => { wn.fill(0); const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(); for (let i = 0; i < tris.length; i += 3) { const [A, Bb, C] = [0, 1, 2].map(q => weld[tris[i + q]]); a.fromArray(P, A * 3); b.fromArray(P, Bb * 3).sub(a); c.fromArray(P, C * 3).sub(a); b.cross(c); for (const v of [A, Bb, C]) { wn[v * 3] += b.x; wn[v * 3 + 1] += b.y; wn[v * 3 + 2] += b.z; } } for (let i = 0; i < B.c; i++) { const l = Math.hypot(wn[i * 3], wn[i * 3 + 1], wn[i * 3 + 2]) || 1; for (let q = 0; q < 3; q++) wn[i * 3 + q] /= l; } };
   norm(p); for (let s = 0; s < 6; s++) { const q = wn.slice(); for (const [i, l] of bn) if (l.length === 2) for (let c = 0; c < 3; c++) wn[i * 3 + c] = (q[i * 3 + c] * 2 + q[l[0] * 3 + c] + q[l[1] * 3 + c]) / 4; }
   const out = p.slice(); for (let i = 0; i < B.c; i++) if (inn[i]) { const [x, y, z] = at(i), o = border.has(i) && edge !== null ? Math.max(edge, off(x, y, z) * .8) : off(x, y, z), nx = wn[i * 3], ny = wn[i * 3 + 1], nz = wn[i * 3 + 2]; let ax = p[i * 3] + nx * o, ay = p[i * 3 + 1] + ny * o, az = p[i * 3 + 2] + nz * o; const d = (ax - x) * nx + (ay - y) * ny + (az - z) * nz; if (d < o * .7) { const f = o * .7 - d; ax += nx * f; ay += ny * f; az += nz * f; } out[i * 3] = ax; out[i * 3 + 1] = ay; out[i * 3 + 2] = az; }
