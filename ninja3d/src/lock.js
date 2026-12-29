@@ -5,7 +5,7 @@ const canScroll = t => { for (let b = t.closest?.(SCROLL); b; b = b.parentElemen
 export function lock() {
   const F = new Map(), on = (k, f) => document.addEventListener(k, f, { passive: false, capture: true }); let last = -1e9;
   on('touchstart', e => {
-    const t = e.target, input = t.closest?.('input'), stop = !input && (e.touches.length > 1 || !!t.closest?.(QUIET)); if (stop) no(e);
+    const t = e.target, input = t.closest?.('input'), q = e.changedTouches[0], edge = q.clientX < 22 || q.clientX > innerWidth - 22; /* chạm sát hai mép: chặn luôn để Safari không lùi trang */ const stop = !input && (edge || e.touches.length > 1 || !!t.closest?.(QUIET)); if (stop) no(e);
     for (const c of e.changedTouches) F.set(c.identifier, { b: t.closest?.('button'), x: c.clientX, y: c.clientY, stop });
   });
   on('touchmove', e => { if (e.touches.length > 1 || (e.scale !== undefined && e.scale !== 1) || !(e.target.closest?.('input') || canScroll(e.target))) no(e); });

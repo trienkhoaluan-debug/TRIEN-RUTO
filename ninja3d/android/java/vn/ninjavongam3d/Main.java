@@ -94,5 +94,10 @@ public class Main extends Activity {
   @Override protected void onPause() { super.onPause(); web.onPause(); }
   @Override protected void onResume() { super.onResume(); web.onResume(); }
   @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
-  @Override public void onBackPressed() { moveTaskToBack(true); }
+  // Vuốt lùi: hỏi game trước, game bảo cho ra mới ẩn đi
+  @Override public void onBackPressed() {
+    web.evaluateJavascript("window.NVA_BACK?String(NVA_BACK()):'false'", new android.webkit.ValueCallback<String>() {
+      @Override public void onReceiveValue(String v) { if (v == null || !v.contains("true")) moveTaskToBack(true); }
+    });
+  }
 }

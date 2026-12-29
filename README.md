@@ -8,6 +8,8 @@
 
 **iPhone chơi toàn màn hình:** mở link web bằng Safari, vào game rồi bấm nút Chia sẻ > *Thêm vào MH chính*, từ đó mở bằng biểu tượng Ninja Vọng Âm. Game tự khoá khung hình, chụm hai ngón hay chạm đúp không phóng to.
 
+**Vuốt nhầm không văng:** vuốt lùi trang phải làm hai lần liền mới thoát trận. Lỡ ra màn hình chính thì trận đấu máy tự dừng, trận solo được chờ 60 giây. Muốn iPhone khoá hẳn: Cài đặt > Trợ năng > Truy cập được hướng dẫn, bật lên, mở game rồi bấm 3 lần nút nguồn (nút *Chống văng* trong game có hướng dẫn).
+
 Game gốc: 12 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết kế, nhiều thứ lấy từ chất liệu Việt Nam (diều sáo, sen, luỹ tre, trống đồng, đèn kéo quân, pháo tết, rồng, nghê).
 
 ![Chọn ninja](docs/img/ninja3d-menu.jpg)
