@@ -3,7 +3,7 @@
 Đọc tệp này trước khi làm tiếp. Dừng khi xong hết hoặc quá 10h sáng 30/12.
 
 - Nhánh làm việc: `claude/ninja-2.4.0`. Chỉ phát hành lên `main` khi mọi test qua và đã xem ảnh chụp màn hình.
-- Bản đang chạy trên `main`: 2.8.1 (versionCode 31, giao thức v23/nva25, không chơi chung được với bản cũ hơn). Chỗ quay về nếu bản mới hỏng: 2.8.0 `0f09800`, rồi 2.7.2 `c6d8039`, rồi 2.7.1 `f4209fc`, rồi 2.6.0 `e6aac81`, rồi 2.5.0 `8d70c66`.
+- Bản đang chạy trên `main`: 2.9.0 (versionCode 32, giao thức v23/nva25 giữ nguyên, chơi chung được với 2.8.1). Chỗ quay về nếu bản mới hỏng: 2.8.1 `559dd0f`, rồi 2.8.0 `0f09800`, rồi 2.7.2 `c6d8039`, rồi 2.7.1 `f4209fc`, rồi 2.6.0 `e6aac81`, rồi 2.5.0 `8d70c66`.
 - Không xoá hay nới test, không xoá tính năng cũ. Lỗi sửa 3 lần không được thì ghi vào "Lỗi còn lại" rồi sang việc khác.
 - Đổi luật hoặc thêm ninja: chạy `node test/balance.mjs 30`, chỉnh về 47-53%.
 
@@ -16,6 +16,15 @@
 6. [xong] Thêm 3 ninja gốc: Ong, Chài, Nặn.
 
 ## Đã xong
+- 2.9.0, chỉ giao diện và tính năng, `data.js` `sim.js` `eight.js` `nine.js` `bag.js` `net.js` không đổi một chữ so với 2.8.1:
+  - Nút X mở bảng tạm dừng; nút bánh răng mở Cài đặt, trong trận cũng mở được; thêm Rung. Đổi mức hình giữa trận được.
+  - Hàng nội tại thu thành hình nhỏ (`src/pips.js`), chữ hiện một giây khi kích hoạt. Nội tại đòn nào cũng kích hoạt (cháy, chậm, xuyên giáp...) thì sáu giây mới nhắc lại một lần.
+  - Chỉnh nút bấm (`src/pad.js`), lưu trong hồ sơ ở mục `pad`.
+  - Bảng kết quả (`src/tally.js`): sát thương gây ra là máu đối thủ mất, không tính máu họ tự trả. Online chỉ cộng khung đã chắc chắn nên hai máy ra cùng số.
+  - Lọc ninja (`src/picks.js`), Ngẫu nhiên; Chục Bóng Xanh ở hình nhẹ vẽ tám bóng (`src/few.js`), luật vẫn đủ hai mươi.
+  - Thành tích Mười hai bóng tính đúng 12 ninja, thêm Đủ mặt anh tài.
+  - Thử chơi chung với bản cũ: `OLD=B:<thư mục trang cũ> node test/online.mjs <thư mục ảnh> local`.
+
 - Luật đánh tám ninja (`src/eight.js`), dáng người và quần áo (`src/kit.js`, `people.js`, `hair.js`, `tailor.js`), tám linh thú (`src/zoo.js`).
 
 - Bản thử 2.4.0-thu (versionCode 22, giao thức v17/nva19): Multi Blue, Tèo, Rối đủ hiệu ứng, icon, tiếng, hướng dẫn, chân dung; menu 17 người cuộn được.

@@ -8,7 +8,7 @@
 
 **iPhone chơi toàn màn hình:** mở link web bằng Safari, vào game rồi bấm nút Chia sẻ > *Thêm vào MH chính*, từ đó mở bằng biểu tượng Ninja Vọng Âm. Game tự khoá khung hình, chụm hai ngón hay chạm đúp không phóng to.
 
-**Vuốt nhầm không văng:** vuốt lùi trang phải làm hai lần liền mới thoát trận. Lỡ ra màn hình chính thì trận đấu máy tự dừng, trận solo được chờ 60 giây. Muốn iPhone khoá hẳn: Cài đặt > Trợ năng > Truy cập được hướng dẫn, bật lên, mở game rồi bấm 3 lần nút nguồn (nút *Chống văng* trong game có hướng dẫn).
+**Vuốt nhầm không văng:** vuốt lùi trang phải làm hai lần liền mới thoát trận. Lỡ ra màn hình chính thì trận đấu máy tự dừng, trận solo được chờ 60 giây. Muốn iPhone khoá hẳn: Cài đặt > Trợ năng > Truy cập được hướng dẫn, bật lên, mở game rồi bấm 3 lần nút nguồn (vào *Cài đặt*, bấm *Chống văng* để xem hướng dẫn).
 
 Game gốc: 26 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết kế, nhiều thứ lấy từ chất liệu Việt Nam (diều sáo, sen, luỹ tre, trống đồng, đèn kéo quân, pháo tết, rồng, nghê).
 
@@ -47,15 +47,19 @@ Game gốc: 26 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 
 Sáu món đổi hẳn cách chơi: **Ná Thun** (đứng xa bắn sỏi liên tục), **Áo Khất Nợ** (đau trả góp, đánh trúng thì xoá nợ), **Guốc Mộc** (lướt xong bấm lại để quay về chỗ cũ), **Khế Ước Máu** (chiêu chưa hồi vẫn ra được, trả bằng máu), **Chuông Hoà Âm** (trúng ba kiểu đòn khác nhau thì nổ), **Hoán Vị** (đổi chỗ với đối thủ, đạn của họ quay lại đuổi họ).
 
-**Tiếng hô và lời thoại:** mỗi ninja có giọng riêng khi vào trận, tung tuyệt kỹ, trúng đòn, thắng, thua, kèm phụ đề. Tiếng hô do game tự tổng hợp (`src/shout.js`), không dùng bản thu hay giọng của ai. Nút *Giọng* ở menu: bật, chỉ phụ đề, hoặc tắt.
+**Tiếng hô và lời thoại:** mỗi ninja có giọng riêng khi vào trận, tung tuyệt kỹ, trúng đòn, thắng, thua, kèm phụ đề. Tiếng hô do game tự tổng hợp (`src/shout.js`), không dùng bản thu hay giọng của ai. Mục *Giọng* trong Cài đặt: bật, chỉ phụ đề, hoặc tắt.
 
-**Sổ thành tích** có 21 mục. Thắng nhiều bằng ninja nào thì ninja đó được thêm sao. Mới chơi thì chọn *Đấu máy* > *Tập*, game chỉ từng bước. Màn hình luôn ngang.
+**Sổ thành tích** có 22 mục. Thắng nhiều bằng ninja nào thì ninja đó được thêm sao. Mới chơi thì chọn *Đấu máy* > *Tập*, game chỉ từng bước. Màn hình luôn ngang.
 
 Điều khiển: nửa trái để di chuyển, kéo nửa phải để xoay camera trọn vòng, lên và xuống (chạm hai lần để về giữa; đang giữ *Đánh* hoặc *Đỡ* thì trượt hẳn ngón cũng xoay được). Buông tay thì camera tự êm êm quay về phía đối thủ, giữ *Đánh* để tự ra hết chuỗi đòn, nút sáng là chiêu dùng được, giữ *Đỡ* để chặn, *Đỡ* sát lúc trúng đòn thì đối thủ bị choáng, *Lướt* để né.
 
 **Thế Thân:** đang bị đánh mà nút *Lướt* sáng vàng thì bấm ngay: để lại khúc gỗ, hiện ra sau lưng đối thủ (14 giây hồi). **Bí thuật:** ô trang bị thứ năm, chọn một trong mười phép có nút bấm riêng (Hoán Vị, Dịch Ảnh, Thiên Thạch, Gọi Linh Thú, Móc Câu, Bùa Chôn, Khói Mù, Hồi Xuân, Cuồng Khí, Ngưng Đọng). **Vượt Tháp:** leo từng tầng đánh với máy, thắng thì chọn một trong ba ấn để mạnh lên, mỗi bốn tầng có trùm, qua tầng 12 vẫn leo tiếp được để phá kỷ lục.
 
-Ở menu có *Hình: siêu nhẹ / nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn siêu nhẹ; game giữ đúng mức đã chọn, không tự hạ) và *Camera: chậm / vừa / nhanh / rất nhanh*. Hai người solo phải cùng một phiên bản game. Trong trận online, góc phải trên hiện độ trễ: có chữ *đường vòng* là hai máy chưa nối thẳng được, đổi một bên sang Wi-Fi thường sẽ nhanh hơn. Tiếng mic chỉ đi được khi đã nối thẳng hoặc qua trạm chuyển tiếp; link mở trong Zalo, Messenger hay bị chặn mic, hãy mở bằng Chrome hoặc Safari.
+**Cài đặt** nằm trong nút bánh răng ở menu, trong trận thì bấm X rồi chọn *Cài đặt*: *Hình: siêu nhẹ / nhẹ / vừa / đẹp* (máy nóng hay giật thì chọn siêu nhẹ; game giữ đúng mức đã chọn, không tự hạ), *Camera*, *Giọng*, *Tiếng*, *Rung* (máy có hỗ trợ mới hiện) và *Chỉnh nút bấm*: kéo nút tới chỗ vừa tay, đổi cỡ từng nút hoặc cả bộ, đổi độ mờ, *Về mặc định*. Bấm X trong trận là mở bảng tạm dừng: đấu máy thì trận đứng yên, đấu online thì trận vẫn chạy.
+
+**Bảng chọn ninja** lọc được theo *Áp sát, Đánh xa, Trâu bò, Lắm mẹo*, có nút *Ngẫu nhiên*. Hết trận có bảng so hai bên: sát thương gây ra, chuỗi dài nhất, số lần đỡ chuẩn, thời gian trận.
+
+ Hai người solo nên cùng một phiên bản game; bản 2.9.0 chơi chung được với 2.8.1. Trong trận online, góc phải trên hiện độ trễ: có chữ *đường vòng* là hai máy chưa nối thẳng được, đổi một bên sang Wi-Fi thường sẽ nhanh hơn. Tiếng mic chỉ đi được khi đã nối thẳng hoặc qua trạm chuyển tiếp; link mở trong Zalo, Messenger hay bị chặn mic, hãy mở bằng Chrome hoặc Safari.
 
 Mã nguồn ở `ninja3d/`: `src/data.js` (số liệu, trang bị), `src/sim.js` (luật), `src/roll.js` + `src/net.js` + `src/rtc.js` + `src/relay.js` (mạng), `src/epic.js` (cảnh tuyệt kỹ), `src/tailor.js` + `src/hair.js` + `src/people.js` (may quần áo, tóc, giáp), `src/fox.js` (cáo chín đuôi lấy ý từ truyện cổ Hồ Tây, đuôi, mặt nạ giấy bồi), `src/gild.js` (dạng ánh trăng, dạng rồng, Cầu Kiếm, Rồng Nước), `src/spirit.js` (Hộ Thần, Trống Lửa, dây pháo), `src/stage.js` + `src/forest.js` (sân), `src/view.js` + `src/fx.js` + `src/spirit.js` (camera, hiệu ứng), `src/main.js` (menu, tiệm, phòng chờ), `src/tower.js` (Vượt Tháp), `src/arts.js` (hình của Bí thuật), `src/trio.js` (hình của Diều, Sương, Tre), `src/duo.js` + `src/wing.js` (hình của Mộng và Long, dơi, hắc long), `src/music.js` (nhạc nền), `src/feats.js` (thành tích), `src/town.js` + `src/snow.js` (Phố Đèn, Đền Tuyết).
 
