@@ -3,7 +3,7 @@
 Đọc tệp này trước khi làm tiếp. Dừng khi xong hết hoặc quá 10h sáng 30/12.
 
 - Nhánh làm việc: `claude/ninja-2.4.0`. Chỉ phát hành lên `main` khi mọi test qua và đã xem ảnh chụp màn hình.
-- Bản đang chạy trên `main`: 2.7.1 (versionCode 28, giao thức v21/nva23, chơi chung được với 2.7.0, không chung được với bản cũ hơn). Chỗ quay về nếu bản mới hỏng: 2.7.0 `b854312`, rồi 2.6.0 `e6aac81`, rồi 2.5.0 `8d70c66`.
+- Bản đang chạy trên `main`: 2.7.2 (versionCode 29, giao thức v21/nva23, chơi chung được với 2.7.0, không chung được với bản cũ hơn). Chỗ quay về nếu bản mới hỏng: 2.7.1 `f4209fc`, rồi 2.6.0 `e6aac81`, rồi 2.5.0 `8d70c66`.
 - Không xoá hay nới test, không xoá tính năng cũ. Lỗi sửa 3 lần không được thì ghi vào "Lỗi còn lại" rồi sang việc khác.
 - Đổi luật hoặc thêm ninja: chạy `node test/balance.mjs 30`, chỉnh về 47-53%.
 
@@ -61,6 +61,7 @@
 - Tám ninja mới không hiện áo giáp đang mặc (che mất dáng riêng) nhưng chỉ số vẫn tính.
 
 ## Lỗi còn lại
+- 2.7.2 sửa hai lỗi đứng hình: Tèo bấm Dồn Sức rồi đấm trúng (thiếu tên chữ hiện ra), Triển ném Phi Kiếm ở mức hình nhẹ (trùng chỗ chứa với bóng đổ). `test/fuzz.mjs` bấm loạn cả game để bắt loại lỗi này, chạy trước mỗi lần phát hành.
 - Link web `main` qua githack có lúc trả bản lưu cũ (đo 30/12: 2/6 lần mở ra bản cũ). Từ 2.7.1 game tự đọc `docs/ninja3d/ver.json` rồi nhảy sang bản mới; bản cũ hơn 2.7.1 chưa biết tự nhảy nên phải đưa link khoá theo commit.
 - Mỗi lần phát hành: tăng số trong `src/ver.js` và `AndroidManifest.xml`, đẩy game lên `main`, rồi mới commit `ver.json` trỏ vào commit của game.
 - Chưa thử trên điện thoại thật, chỉ thử trên trình duyệt giả lập.
