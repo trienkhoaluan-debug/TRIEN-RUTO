@@ -3,7 +3,7 @@ import { CHARS, MAPS } from './data.js';
 export const STARS = [1, 5, 15]; // số trận thắng để ninja có 1, 2, 3 sao
 export const FEATS = [
   ['first', 'Ra quân', 'Thắng trận đầu tiên'], ['w10', 'Quen tay', 'Thắng 10 trận'], ['w50', 'Cao thủ', 'Thắng 50 trận'], ['hard', 'Không ngán máy', 'Thắng máy ở mức Khó'],
-  ['friend', 'Anh em tương tàn', 'Thắng một người bạn khi chơi online'], ['all', 'Mười hai bóng', 'Thắng bằng đủ mười hai ninja'], ['maps', 'Đi khắp nơi', 'Thắng trên cả năm sân'], ['clean', 'Không một vết xước', 'Thắng một hiệp mà không mất giọt máu nào'],
+  ['friend', 'Anh em tương tàn', 'Thắng một người bạn khi chơi online'], ['all', 'Mười hai bóng', 'Thắng bằng 12 ninja khác nhau'], ['every', 'Đủ mặt anh tài', `Thắng bằng đủ cả ${CHARS.length} ninja`], ['maps', 'Đi khắp nơi', 'Thắng trên cả năm sân'], ['clean', 'Không một vết xước', 'Thắng một hiệp mà không mất giọt máu nào'],
   ['clutch', 'Ngàn cân treo sợi tóc', 'Thắng một hiệp khi còn dưới 5% máu'], ['c12', 'Liên hoàn', 'Đánh chuỗi 12 đòn'], ['c20', 'Mưa đòn', 'Đánh chuỗi 20 đòn'], ['big', 'Một phát nhớ đời', 'Một đòn gây từ 200 sát thương'],
   ['ult', 'Kết màn đẹp', 'Hạ gục bằng tuyệt chiêu'], ['beast', 'Thú trong người', 'Hạ gục khi đang hoá thú'], ['sub', 'Bắt hụt rồi', 'Dùng Thế Thân ba lần trong một trận'], ['parry', 'Tay nhanh hơn mắt', 'Đỡ chuẩn ba lần trong một trận'],
   ['high', 'Chiến trường trên cao', 'Hạ gục khi đứng cao hơn 3 mét'], ['gold', 'Quả ngọt', 'Ăn quả vàng'], ['t4', 'Tầng bốn', 'Vượt trùm tầng 4 của tháp'], ['t8', 'Tầng tám', 'Vượt trùm tầng 8 của tháp'], ['t12', 'Đỉnh tháp', 'Vượt tầng 12 của tháp'],
@@ -21,6 +21,6 @@ export function hear(r, e, S, i) {
 }
 // Hết trận: trả về những thành tích vừa đạt. o: { win, c, map, lvl (-1 là không đấu máy), net, floor }
 export function close(b, r, o) {
-  const got = new Set(r.k); if (o.win) { b.n++; b.w[o.c]++; b.m[o.map] = 1; got.add('first'); if (b.n >= 10) got.add('w10'); if (b.n >= 50) got.add('w50'); if (o.lvl === 2) got.add('hard'); if (o.net) got.add('friend'); if (b.w.every(w => w)) got.add('all'); if (b.m.every(m => m)) got.add('maps'); for (const f of [4, 8, 12]) if (o.floor >= f) got.add('t' + f); }
+  const got = new Set(r.k); if (o.win) { b.n++; b.w[o.c]++; b.m[o.map] = 1; got.add('first'); if (b.n >= 10) got.add('w10'); if (b.n >= 50) got.add('w50'); if (o.lvl === 2) got.add('hard'); if (o.net) got.add('friend'); const won = b.w.filter(w => w).length; if (won >= 12) got.add('all'); if (won === CHARS.length) got.add('every'); if (b.m.every(m => m)) got.add('maps'); for (const f of [4, 8, 12]) if (o.floor >= f) got.add('t' + f); }
   const l = FEATS.filter(f => got.has(f.k) && !b.d.includes(f.k)); b.d.push(...l.map(f => f.k)); return l;
 }
