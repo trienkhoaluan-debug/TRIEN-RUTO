@@ -48,6 +48,8 @@ export const CHARS = [
     skills: [['Thả Ong', 'Đàn ong bay đuổi rồi bám đối thủ, chích liên tục hơn 4 giây, bị bám thì không núp được. Bấm lại: gọi ong về, con nào chưa chích thì đem mật về hồi máu'], ['Hũ Mật', 'Ném hũ mật vỡ thành vũng dính: đi chậm, ong chích nhanh hơn. Bấm lại: hun khói cho mật đông thành sáp, ai còn đứng trong đó bị giữ chặt 1 giây'], ['Ong Chúa', 'Sáu vách tổ ong khép quanh đối thủ, ong chúa khổng lồ từ trên lao xuống chích, xong đàn ong còn bám thêm']], cd: [7, 8], line: 'Ong nhà ta, đừng chọc.' },
   { id: 'chai', name: 'Chài', role: 'Dân chài vạm vỡ, quăng lưới rồi vật', hp: 1140, run: 5.75, w: 1.18, dmg: 1, col: '#22c3dd', beast: 'Cá Tra Dầu',
     skills: [['Quăng Chài', 'Tấm chài bung tròn trùm đối thủ gần 2 giây: không lướt, không nhảy, chạy rất chậm. Bấm lại: kéo cả lưới lẫn người lại gần'], ['Vật Ngửa', 'Chụp người đứng gần rồi quật xuống đất, đang đỡ cũng dính; còn trong lưới thì đau thêm. Đang nhấc mà bấm lại: ném văng theo cần gạt, trúng tường thì choáng'], ['Cất Vó', 'Bốn cây sào dựng lên, tấm vó khổng lồ nhấc bổng đối thủ, Chài nhảy lên ôm rồi cắm đầu xuống đất']], cd: [7, 6], line: 'Vô lưới rồi, khỏi chạy!' },
+  { id: 'nan', name: 'Nặn', role: 'Nghệ nhân tò he, thú nặn đánh giúp', hp: 1060, run: 5.95, w: .97, dmg: 1.02, col: '#ff5c8a', beast: 'Trâu Vàng',
+    skills: [['Trâu Húc', 'Nặn con trâu bột chạy đuổi húc văng đối thủ. Đang chạy mà bấm lại: trâu nhảy lên rồi dậm xuống, hất tung xung quanh'], ['Gà Canh', 'Cắm con gà bột đứng canh 7 giây, thấy đối thủ là mổ hạt liên tục. Bấm lại: gà gáy vỡ tung, ai đứng gần thì choáng. Bị đánh trúng một cú là gà bẹp'], ['Đám Rước Tò He', 'Cá, thỏ, đèn sao, gà khổng lồ lần lượt rơi xuống đầu đối thủ, cuối cùng là con trâu to như cái đình']], cd: [5.2, 8.8], line: 'Nặn cho một con nè!' },
 ];
 // Mộng: số dơi giả (thường, khi hoá thú), thời gian làm dơi, giây trong mộng, tỉnh sớm bao nhiêu mỗi lần bấm, sớm nhất là giây thứ mấy. Long: các mức hồi máu, thời gian giáp, tầm hút
 export const MONG = { n: [6, 9], bat: 3.4, t: 5, tap: .13, min: 2.4, dz: 1.5, und: .003 }, LONG = { s1: .1, s2: .05, ult: .1, arm: 3, r: 4.8, pow: 5, atk: 1.15 };
@@ -88,6 +90,7 @@ export const ACTS = {
   can1: { d: .5, h: [.18] }, can1b: { d: .46, h: [.13] }, can2: { d: .46, h: [.18] }, can2b: { d: .42, h: [.13] }, can3: { d: 2.15, h: [.5, .72, .94, 1.16, 1.7] },
   gai1: { d: .58, h: [] }, gai1b: { d: .55, h: [.2] }, gai2: { d: .32, h: [.08] }, gai2b: { d: .44, h: [.13] }, gai3: { d: 1.95, h: [.25, 1.3] },
   ong1: { d: .44, h: [.17] }, ong1b: { d: .36, h: [.1] }, ong2: { d: .46, h: [.18] }, ong2b: { d: .46, h: [.16] }, ong3: { d: 2.3, h: [.6, .74, .88, 1.02, 1.16, 1.3, 1.85] },
+  nan1: { d: .44, h: [.17] }, nan1b: { d: .34, h: [.05] }, nan2: { d: .5, h: [.2] }, nan2b: { d: .4, h: [.08] }, nan3: { d: 2.4, h: [.5, .76, 1.02, 1.28, 1.9] },
   chai1: { d: .46, h: [.17] }, chai1b: { d: .42, h: [.1] }, chai2: { d: .88, h: [.15, .62] }, chai3: { d: 2.5, h: [.45, .95, 1.2, 1.45, 2.05] },
 };
 // ---------- Sân đấu ----------

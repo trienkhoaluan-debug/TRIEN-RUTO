@@ -3,7 +3,7 @@
 Đọc tệp này trước khi làm tiếp. Dừng khi xong hết hoặc quá 10h sáng 30/12.
 
 - Nhánh làm việc: `claude/ninja-2.4.0`. Chỉ phát hành lên `main` khi mọi test qua và đã xem ảnh chụp màn hình.
-- Bản đang chạy trên `main`: 2.6.0 (versionCode 26, giao thức v20/nva22, không chơi chung được với bản cũ). Chỗ quay về nếu bản mới hỏng: 2.5.0 `8d70c66`, rồi 2.4.1 `e199111`.
+- Bản đang chạy trên `main`: 2.7.0 (versionCode 27, giao thức v21/nva23, không chơi chung được với bản cũ). Chỗ quay về nếu bản mới hỏng: 2.6.0 `e6aac81`, rồi 2.5.0 `8d70c66`.
 - Không xoá hay nới test, không xoá tính năng cũ. Lỗi sửa 3 lần không được thì ghi vào "Lỗi còn lại" rồi sang việc khác.
 - Đổi luật hoặc thêm ninja: chạy `node test/balance.mjs 30`, chỉnh về 47-53%.
 
@@ -13,7 +13,7 @@
 3. [xong] Giảm lag, có số đo trước và sau.
 4. [xong] Trang bị: đo từng món, sửa, thêm 6 món đổi cách chơi.
 5. [xong] Phụ đề và tiếng hô ngắn tự tổng hợp (không dùng giọng đọc, lý do ở phần Phân vân).
-6. [đang làm] Thêm ninja gốc, tối đa 3, chỉ khi còn giờ.
+6. [xong] Thêm 3 ninja gốc: Ong, Chài, Nặn.
 
 ## Đã xong
 - Luật đánh tám ninja (`src/eight.js`), dáng người và quần áo (`src/kit.js`, `people.js`, `hair.js`, `tailor.js`), tám linh thú (`src/zoo.js`).
@@ -46,8 +46,12 @@
 - Cân bằng 24 người, 30 lượt, 16 560 trận: 47-53% (Ong 50, Chài 48). Khựng khi ra chiêu lần đầu của hai người mới: nhiều nhất 30 ms, không biên dịch giữa trận.
 - Lỗi đã sửa lúc làm Chài: nhấc người sát mép sân thì người bị nhấc bị đặt ra ngoài ranh. Có test cho cả hai thứ tự người chơi.
 
+- Ninja thứ 25, Nặn (hình `src/clay.js`): trâu bột đuổi húc, bấm lại thì nhảy dậm; gà bột đứng canh mổ hạt, bấm lại thì gáy choáng; tuyệt kỹ Đám Rước Tò He, linh thú Trâu Vàng.
+- Cân bằng 25 người, 30 lượt, 18 000 trận: 47-53% (Ong 50, Chài 48, Nặn 52). Ra chiêu lần đầu của ba người mới: chậm nhất 42 ms, không biên dịch giữa trận.
+- Bảng chọn ninja: 5 cột, màn hẹp dưới 700 thì 4 cột thấp hơn, đủ 25 người không phải cuộn. `test/ui.mjs` giờ bắt được cả ô bị cắt ngang.
+
 ## Đang dở
-- Việc 6: thêm ninja gốc, làm xong hẳn từng người (luật, bot, hình, chiêu, linh thú, tiếng hô, phụ đề, icon, chân dung, test, cân bằng).
+- Không còn việc nào dở. Bước kế: chờ chủ game chơi thử trên máy thật rồi góp ý.
 
 ## Phân vân, đã chọn cách an toàn
 - Multi Blue: ô "trúng thì địch bị gì" để trống, tao chọn cháy nhẹ + chậm + loá xanh.
@@ -57,4 +61,6 @@
 - Tám ninja mới không hiện áo giáp đang mặc (che mất dáng riêng) nhưng chỉ số vẫn tính.
 
 ## Lỗi còn lại
-- (chưa có)
+- Chưa thử trên điện thoại thật, chỉ thử trên trình duyệt giả lập.
+- Tiếng hô chưa có ai nghe bằng tai.
+- Mạng quá chặt không cho nối thẳng thì trận đấu và mic đi đường vòng, trễ hơn.

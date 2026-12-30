@@ -1,6 +1,6 @@
 // Chơi mạng 2 người. Ba ngả chạy song song: nối thẳng (rtc.js: nhanh nhất, có mic), nối qua PeerJS (dự phòng khi MQTT bị chặn), và đường vòng (relay.js) khi mạng chặn mọi kiểu nối thẳng.
 import { Peer } from 'peerjs'; import { Mqtt, BROKERS } from './relay.js'; import { Rtc, servers } from './rtc.js'; import { Lock, Ear, Mouth, squeeze, expand, seal, unseal } from './voice.js'; import { ctx } from './audio.js';
-const PRE = 'ninjava3d-v20-', NVA = 'nva22/', ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', Q = new URLSearchParams(location.search), rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ABC[b % ABC.length]).join('');
+const PRE = 'ninjava3d-v21-', NVA = 'nva23/', ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', Q = new URLSearchParams(location.search), rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ABC[b % ABC.length]).join('');
 const opts = async () => { const q = Q.get('peer'); if (!q) return { debug: 0, config: { iceServers: await servers() } }; const [host, port] = q.split(':'); return { host, port: +port || 443, path: '/', secure: !port || port === '443', debug: 0 }; }; // ?peer= và ?mq= dùng khi kiểm thử
 const now = () => performance.now(), TAPS = ['pointerup', 'touchend', 'click', 'keydown']; // Safari chỉ nhận vài kiểu chạm là được phép phát tiếng
 
