@@ -29,6 +29,8 @@ export const LOOK = {
   gai: { sex: 'b', flat: 1, brow: [.4, .004], top: '#5c4126', trim: '#c9a566', pant: '#39461d', wrap: '#8a6b3c', skin: '#e6c6a8', hair: ['buzz', '#120e0c'], beard: '#17110e', sleeve: .3, bulk: 1.18, coat: { y1: .74, open: .7, c: '#5c4126' }, shoe: '#4a321e', plain: 1, still: 1, size: [1.09, 1.0, 1.09], own: 'fist', paint: 'grin', iris: '#4a2c18', alt: { pant: '#5b2a1c', top: '#2f3d4c', coat: '#2f3d4c' } },
   // Đợt bốn. Ong: áo bà ba vàng nghệ, quần đen, nón lưới, tổ ong đeo lưng, đuốc khói
   ong: { sex: 'f', flat: 1, bare: 1, top: '#e09a1c', trim: '#2a1d10', belt: '#2a1d10', pant: '#1f1a18', wrap: '#e09a1c', skin: '#f6d9bd', hair: ['knot', '#1a1210'], sleeve: .52, wide: .75, hem: .3, coat: { y1: .8, open: .12, c: '#e09a1c' }, shoe: '#2a1f16', feet: 1, plain: 1, still: 1, size: [.98, .965, .98], own: 'torch', iris: '#5b3413', alt: { top: '#3f6b3a', coat: '#3f6b3a', wrap: '#3f6b3a' } },
+  // Chài: áo cộc không tay mở ngực, quần lửng, khăn rằn, lưới vắt vai, đó tre sau lưng
+  chai: { sex: 'b', flat: 1, bare: 1, brow: [-.12, -.001], top: '#1b6a78', trim: '#e8dcc0', belt: '#8a6a34', pant: '#3a4148', wrap: '#c9ae74', skin: '#c58f68', hair: ['buzz', '#0f0d0c'], beard: '#17110e', sleeve: .185, bulk: 1.14, hem: .47, coat: null, shoe: '#5a4326', feet: 1, plain: 1, still: 1, size: [1.1, 1.035, 1.1], own: 'fist', iris: '#3b2414', alt: { top: '#a8452c', pant: '#2c3440' } },
   khanh: { sex: 'm', top: '#e4e8f0', trim: '#2563e0', pant: '#141c33', wrap: '#dfe6f2', skin: '#f3cfae', hair: ['rise', '#2b1d17'], sleeve: .225, coat: { y1: .7, open: 1.0, c: '#17307c' }, shoe: '#1a2036' },
 };
 const mats = new Map();

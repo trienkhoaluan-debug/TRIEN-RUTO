@@ -3,7 +3,7 @@
 Đọc tệp này trước khi làm tiếp. Dừng khi xong hết hoặc quá 10h sáng 30/12.
 
 - Nhánh làm việc: `claude/ninja-2.4.0`. Chỉ phát hành lên `main` khi mọi test qua và đã xem ảnh chụp màn hình.
-- Bản đang chạy trên `main`: 2.5.0 (versionCode 25, giao thức v19/nva21, không chơi chung được với bản cũ). Chỗ quay về nếu bản mới hỏng: 2.4.1 `e199111`, rồi 2.4.0 `4b7851b`.
+- Bản đang chạy trên `main`: 2.6.0 (versionCode 26, giao thức v20/nva22, không chơi chung được với bản cũ). Chỗ quay về nếu bản mới hỏng: 2.5.0 `8d70c66`, rồi 2.4.1 `e199111`.
 - Không xoá hay nới test, không xoá tính năng cũ. Lỗi sửa 3 lần không được thì ghi vào "Lỗi còn lại" rồi sang việc khác.
 - Đổi luật hoặc thêm ninja: chạy `node test/balance.mjs 30`, chỉnh về 47-53%.
 
@@ -40,6 +40,11 @@
   - Sai số một lượt đo khoảng 4%. Cân bằng 22 ninja 30 lượt sau khi sửa: 47-53%.
 - Tiếng hô (`src/shout.js`), lời thoại (`src/say.js`): 22 người, mỗi người 7 tiếng hô và 4 câu phụ đề. Dựng trong máy 3,5 ms một câu, không tải thêm. Nút Giọng ở menu: bật, phụ đề, tắt.
 - Vào trận: mấy khung đầu chỉ vẽ sân và người, mẫu hiệu ứng dời sang các khung sau (cặp có Triển trước đây chậm quá 6 giây trên máy thử khi mở hai trang cùng lúc).
+
+- Ninja thứ 23, Ong (luật `src/nine.js`, hình `src/hive.js`, test `test/nine.test.mjs`): chỉ huy đàn ong bám đối thủ, gọi về hồi máu, hũ mật giữ chân rồi hun khói cho đông sáp, tuyệt kỹ Ong Chúa, linh thú Gấu Chó.
+- Ninja thứ 24, Chài (hình `src/chai.js`): quăng lưới (không lướt, không nhảy, bấm Lướt để giằng), kéo lưới, vật ngửa xuyên đỡ, đang nhấc thì ném được, tuyệt kỹ Cất Vó, linh thú Cá Tra Dầu.
+- Cân bằng 24 người, 30 lượt, 16 560 trận: 47-53% (Ong 50, Chài 48). Khựng khi ra chiêu lần đầu của hai người mới: nhiều nhất 30 ms, không biên dịch giữa trận.
+- Lỗi đã sửa lúc làm Chài: nhấc người sát mép sân thì người bị nhấc bị đặt ra ngoài ranh. Có test cho cả hai thứ tự người chơi.
 
 ## Đang dở
 - Việc 6: thêm ninja gốc, làm xong hẳn từng người (luật, bot, hình, chiêu, linh thú, tiếng hô, phụ đề, icon, chân dung, test, cân bằng).

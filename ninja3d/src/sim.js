@@ -1,5 +1,5 @@
 // Luật đấu 3D thuần số, không dính tới hình ảnh. Chỉ dùng + - * / và căn bậc hai để hai máy tính ra kết quả giống hệt nhau.
-import { CHARS, R, STEP, ACTS, AWAKE, BEAST_T, CINE, total, clean, passives, PAS, MAPS, FORM, WALL, FRUIT, SAW, TEN, BEAM, ITEMS, FROZEN, MONG, LONG } from './data.js'; import { EIGHT, HIT8, BODY, fresh8, tick8, bonus, after, shield, use8, mini8, realm, sail, spin, landed, spent, zone8, urge, reach, alarm } from './eight.js'; import { freshBag, kind, owe, struck, tickBag, loan, stepBack, trade, crave } from './bag.js';
+import { CHARS, R, STEP, ACTS, AWAKE, BEAST_T, CINE, total, clean, passives, PAS, MAPS, FORM, WALL, FRUIT, SAW, TEN, BEAM, ITEMS, FROZEN, MONG, LONG } from './data.js'; import { EIGHT, HIT8, BODY, fresh8, tick8, bonus, after, shield, use8, mini8, realm, sail, spin, landed, spent, zone8, urge, reach, alarm } from './eight.js'; import { crawl, tug } from './nine.js'; import { freshBag, kind, owe, struck, tickBag, loan, stepBack, trade, crave } from './bag.js';
 export const input = () => ({ x: 0, z: 0, guard: 0, atk: 0, up: 0, n: { atk: 0, s1: 0, s2: 0, ult: 0, dash: 0, jump: 0, bst: 0, sx: 0 } });
 const F9 = .8607079764250578, F7 = .8898932534834811, G = 24, KEYS = ['bst', 'ult', 'sx', 's2', 's1', 'dash', 'jump', 'atk'], FIX = new Set(['ch', 'in', 'st', 'gear', 'max', 'pas', 'art', 'ex']), sq = Math.sqrt;
 const CLIMB = 1.7;
@@ -291,6 +291,7 @@ export class Sim {
   use(p, k, loaned) {
     const c = p.ch.id, A = p.act, ground = p.y <= p.gy, basic = A && /^[aj]\d/.test(A.id), chop = c === 'chop', can = !A || (basic && A.i > 0) || (basic && k === 'dash' && A.t < .08), cd = 1 - Math.min(.4, p.st.cdr / 100), q = this.foe(p);
     if (this.rl && /^(ult|s1|s2|sx)$/.test(k)) return false; // ở Bến Bên Kia chỉ đánh tay đôi
+    if ((k === 'dash' || k === 'jump') && tug(this, p)) return true; // bị trùm lưới: giằng ra
     if (p.pas.pact && !loaned && (k === 's1' || k === 's2')) return loan(this, p, k, () => this.use(p, k, 1));
     if (k === 'ult') { if (p.meter < 100 || !ground || !can) return false;
       if (FORM[c]) { p.meter = 0; if (p.pas.reset) p.cd1 = p.cd2 = 0; this.start(p, c + '3'); this.cine = { p: p.i, t: CINE.f, f: 1 }; p.inv = .9; p.form = FORM[c].t; if (c !== 'thach') p.cd1 = p.cd2 = 0; this.emit('ult', { p: p.i, x: p.x, z: p.z }); this.emit('form', { p: p.i, x: p.x, y: p.y, z: p.z }); return true; }
@@ -335,7 +336,7 @@ export class Sim {
     else if (this.phase === 'ko') { if ((this.pt -= dt) <= 0) { if (this.p.some(p => p.wins >= this.win)) { this.phase = 'over'; this.emit('over'); } else { this.next(); return; } } }
     if (this.rl) sail(this, dt);
     this.read(this.phase !== 'fight'); this.cover(dt); for (const p of this.p) this.move(p, dt);
-    const [a, b] = this.p, w = .36 * (a.ch.w + b.ch.w), [x, z, d] = this.to(a, b), pass = p => /^(dash|trien2|suong2|mong1|long1|roi2b?|muc1b|khe2|cu[23]|gai3|blue2)$/.test(p.act?.id || '');
+    const [a, b] = this.p, w = .36 * (a.ch.w + b.ch.w), [x, z, d] = this.to(a, b), pass = p => /^(dash|trien2|suong2|mong1|long1|roi2b?|muc1b|khe2|cu[23]|gai3|blue2|chai[23])$/.test(p.act?.id || '');
     if (d < w && Math.abs(a.y - b.y) < 1.2 && !pass(a) && !pass(b) && !a.down && !b.down) { const s = (w - d) / 2; a.x -= x * s; a.z -= z * s; b.x += x * s; b.z += z * s; this.keep(a); this.keep(b); }
     for (const s of this.shots) {
       const o = this.p[s.o], q = this.foe(o); s.life -= dt; if ((s.k === 'fire' || s.k === 'saw' || s.k === 'tag' || s.k === 'bees') && this.sees(o)) { const [tx, tz] = this.to(s, q), h = (s.k === 'tag' ? 3 : s.k === 'bees' ? 3.6 : 1.7) * dt, nx = s.nx + tx * h, nz = s.nz + tz * h, l = sq(nx * nx + nz * nz) || 1; s.nx = nx / l; s.nz = nz / l; }
@@ -382,7 +383,7 @@ export class Sim {
     else {
       p.air = 0; const [tx, tz, d] = this.to(p, this.prey(p));
       if (fight && p.bufT > 0 && p.buf && this.use(p, p.buf)) { p.buf = null; p.bufT = 0; } else if (fight && I.atk && !p.act && ground && sees && !I.guard && d < (p.pas.sling && p.form <= 0 ? 12 : 5.2)) p.pas.sling && p.form <= 0 ? this.use(p, 'atk') : this.start(p, 'a0'); else if (fight && I.atk && p.act && /^[aj][0-2]$/.test(p.act.id) && p.act.i > 0 && p.act.t > ACTS[p.act.id].h[0] + .08) this.use(p, 'atk'); // giữ nút Đánh thì tự ra hết chuỗi đòn
-      const A = p.act, sp = p.ch.run * (1 + p.st.spd / 100) * (p.deep > 0 ? .3 : p.slow > 0 ? .55 : 1) * (p.rage > 0 ? 1.15 : 1) * (p.beast > 0 ? 1.15 : 1) * (p.form > 0 ? FORM[p.ch.id].run : 1), g = fight && !A && ground && !!I.guard; if (g) p.gT = p.guard ? p.gT + dt : 0; p.guard = g;
+      const A = p.act, sp = p.ch.run * (1 + p.st.spd / 100) * (p.deep > 0 ? .3 : p.slow > 0 ? .55 : 1) * crawl(p) * (p.rage > 0 ? 1.15 : 1) * (p.beast > 0 ? 1.15 : 1) * (p.form > 0 ? FORM[p.ch.id].run : 1), g = fight && !A && ground && !!I.guard; if (g) p.gT = p.guard ? p.gT + dt : 0; p.guard = g;
       if (A) {
         const D = ACTS[A.id], go = (v, a = p.fx, b = p.fz) => { p.vx = a * v; p.vz = b * v; }; A.t += dt; while (p.act === A && A.i < D.h.length && A.t >= D.h[A.i]) { this.fire(p); A.i++; }
         if (A.id === 'dash') { go((A.t < .19 ? 17 : 7) * (p.deep > 0 ? .4 : 1)); p.vy = 0; if (p.pas.trail && (A.f = (A.f || 0) + 1) % 4 === 1) this.zones.push({ k: 'fl', o: p.i, x: p.x, y: this.so.length ? this.floor(p.x, p.z, p.y) : 0, z: p.z, r: .85, t: 2.3, n: Math.round(this.t * 60) }); if (p.pas.ram && !A.hit && d < 1.1 && Math.abs(q.y - p.y) < 1.4 && this.hit(p, q, { dmg: PAS.dash, kb: 1, stun: .42, nx: p.fx, nz: p.fz }) && p.act === A) A.hit = 1; } else if (EIGHT[p.ch.id] && A.id.startsWith(p.ch.id)) { EIGHT[p.ch.id].move(this, p, A, { go, tx, tz, d: this.to(p, q)[2], sees, I, dt, q }); if (p.act !== A) return this.fall(p, q, I, fight, ground, dt); } else if (A.id === 'trien2') go(A.t < .25 ? 17 : 2); else if (A.id === 'long1') go(A.t < .27 ? (A.m ? 9 : 19) : 1.5); else if (A.id === 'mong1') { const l = sq(I.x * I.x + I.z * I.z), v = p.ch.run * 1.4; if (l > .15) { p.vx += (I.x * v - p.vx) * .25; p.vz += (I.z * v - p.vz) * .25; p.fx = I.x / l; p.fz = I.z / l; } else { p.vx *= .8; p.vz *= .8; } if (A.t > MONG.bat - .03) this.start(p, 'mong1b'); } else if (A.id === 'long1b') go(sees && d > 1.2 && d < 5 && A.t < .26 ? 9 : 0); else if (A.id === 'suong2') go(A.t < .3 ? (A.g ? 22 : 18) : 3); else if (A.id === 'dieu2') { if (A.t > .38) p.vy = Math.max(p.vy, -1); go(0); if (sees) { p.fx = tx; p.fz = tz; } } else if (A.id === 'tre2') { if (A.t < .1) go(0); else if (p.vy > 0 || !sees || d > 7.5) go(7); else if (d > .5) go(Math.min(9, d * 4), tx, tz); else go(0); }

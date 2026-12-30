@@ -1,7 +1,7 @@
 // Luật riêng của các ninja đợt bốn (2.6.0): Ong, thợ gác kèo ong, và Chài, dân đánh lưới. eight.js gọi vào đây.
 // Cùng quy tắc với sim.js: chỉ + - * / và căn bậc hai; trạng thái nằm trong p và S.zones để chụp lại và tua được.
 import { ACTS } from './data.js';
-const mx = Math.max, dy = (p, q) => (q.y > p.y ? q.y - p.y : p.y - q.y), giant = q => q.form > 0 && q.ch.id === 'thach';
+const mx = Math.max, mn = Math.min, sq = Math.sqrt, dy = (p, q) => (q.y > p.y ? q.y - p.y : p.y - q.y), giant = q => q.form > 0 && q.ch.id === 'thach';
 export const N = { bees: 8, gap: .5, sting: 17, wild: 21, honey: 12, cling: 4.4, shake: 1, sweet: 1.7, pot: .38, pool: 4.2, net: 1.8, tug: .3, wrap: 1.25 };
 // sw: đàn ong còn bám đối thủ bao lâu; swn: đã chích mấy mũi; swc: nhịp chích; swd: đối thủ đang lướt; net: bị trùm lưới
 export const fresh9 = () => ({ sw: 0, swn: 0, swc: 0, swd: 0, net: 0 });
@@ -9,10 +9,11 @@ const pool = (S, p) => S.zones.find(z => z.k === 'honey' && z.o === p.i && z.t >
 export function tick9(S, p, dt) {
   if (p.net > 0) { p.net = p.net > dt ? p.net - dt : 0; if (p.down > 0 || p.hp <= 0) p.net = 0; } if (!(p.sw > 0)) return; const q = S.foe(p); if (S.phase !== 'fight' || q.hp <= 0 || S.rl) { p.sw = 0; return; }
   const run = q.act?.id === 'dash' ? 1 : 0; if (run && !p.swd) { p.sw -= N.shake; S.emit('shake', { p: q.i, x: q.x, y: q.y, z: q.z }); } p.swd = run; q.show = mx(q.show, .3); // lướt thì rũ bớt ong; bị ong bám thì không núp được
-  p.sw -= dt; p.swc -= dt * (inside(S, pool(S, p), q) ? N.sweet : 1); if (p.swc <= 0 && p.sw > 0) { p.swc += N.gap; p.swn++; if (q.inv <= 0 && q.god <= 0) { const v = Math.round((p.beast > 0 ? N.wild : N.sting) * p.ch.dmg * (1 + p.st.atk / 100) * (1 - Math.min(.4, q.st.def / 100))); q.hp = mx(1, q.hp - v); q.calm = 0; S.gain(p, 1.2); S.emit('sting', { p: q.i, x: q.x, y: q.y + 1.2, z: q.z, d: v }); } if (p.swn >= N.bees) p.sw = 0; }
+  p.sw -= dt; p.swc -= dt * (inside(S, pool(S, p), q) ? N.sweet : 1); if (p.swc <= 0 && p.sw > 0) { p.swc += N.gap; p.swn++; if (q.inv <= 0 && q.god <= 0) { const v = Math.round((p.beast > 0 ? N.wild : N.sting) * p.ch.dmg * (1 + p.st.atk / 100) * (1 - mn(.4, q.st.def / 100))); q.hp = mx(1, q.hp - v); q.calm = 0; S.gain(p, 1.2); S.emit('sting', { p: q.i, x: q.x, y: q.y + 1.2, z: q.z, d: v }); } if (p.swn >= N.bees) p.sw = 0; }
   if (p.sw <= 0) { p.sw = 0; S.emit('swarmout', { p: p.i, x: q.x, y: q.y + 1.2, z: q.z }); }
 }
 // Bị trùm lưới: chạy gần như không nổi; bấm Lướt hay Nhảy là giằng cho lưới lỏng nhanh hơn
+const edge = q => { const l = q.x * q.x + q.z * q.z; if (l > 178) { const k = sq(178 / l); q.x *= k; q.z *= k; } }; // nhấc người sát mép sân thì vẫn ở trong ranh
 export const crawl = p => (p.net > 0 ? .14 : 1), tug = (S, p) => { if (!(p.net > 0)) return false; p.net = mx(0, p.net - N.tug); S.emit('tug', { p: p.i, x: p.x, y: p.y, z: p.z, off: p.net > 0 ? 0 : 1 }); return true; };
 export const HIT9 = { bees: { kb: .2, stun: .32, stop: .04 }, net: { kb: 0, stun: .3, stop: .06, hold: 1 } };
 export function landed9(S, s, o, q, r) {
@@ -36,16 +37,36 @@ export const NINE = {
     },
     move(S, p, A, c) { c.go(A.id === 'ong1' && c.d > 4 ? 2 : 0); },
   },
+  chai: {
+    u1(S, p, A, can) { if (!(p.t1 > 0 && S.foe(p).net > 0)) return; if (!can) return false; p.t1 = 0; S.start(p, 'chai1b'); return true; },
+    u2(S, p, A) { if (A?.id === 'chai2' && A.m) { if (!A.f) { const I = S.stick(p), l = sq(I.x * I.x + I.z * I.z); A.f = 1; A.q = l > .3 ? [I.x / l, I.z / l] : [p.fx, p.fz]; } return true; } }, // đang nhấc: bấm lại là ném theo cần gạt
+    fire(S, p, A, id, i, q) {
+      if (id === 'chai1') { S.shoot(p, 'net', 17, .62, A.g ? 46 : 36, 1.2); S.emit('cast9', { p: p.i, x: p.x, y: p.y + 1.3, z: p.z, fx: p.fx, fz: p.fz }); }
+      else if (id === 'chai1b') { if (!(q.net > 0)) return; S.emit('haul', { p: p.i, x: p.x, y: p.y + 1.1, z: p.z, tx: q.x, ty: q.y + .9, tz: q.z }); const k = S.hit(p, q, { dmg: A.g ? 34 : 24, kb: 0, stun: .7, stop: .05, hold: 1 }); if (k > 0 && q.hp > 0 && !giant(q)) { q.net = mx(q.net, .7); q.zip = { x: p.x + p.fx * 1.3, y: p.y, z: p.z + p.fz * 1.3, t: .45, v: 1 }; } }
+      else if (id === 'chai2') {
+        const [x, z, d] = S.to(p, q); if (!i) { const on = d < (A.g ? 2.8 : 2.4) && x * p.fx + z * p.fz > .3 && dy(p, q) < 1.4 && q.inv <= 0 && q.god <= 0 && q.down <= 0 && q.hp > 0 && S.phase === 'fight'; S.emit('grab', { p: p.i, x: p.x + p.fx, y: p.y + 1.1, z: p.z + p.fz, hit: on ? 1 : 0 }); if (!on) return; if (giant(q)) { S.hit(p, q, { dmg: 90, stop: .1, big: 1 }); return; } A.m = 1; A.n = q.net > 0 ? 1 : 0; q.net = 0; q.guard = false; q.act = null; q.zip = null; q.block = q.cl = q.air = 0; q.stun = .5; p.inv = mx(p.inv, .52); return; } // vật thì đỡ cũng vô ích
+        if (!A.m) return; const v = A.n ? N.wrap : 1; q.x = p.x + p.fx * 1.05; q.z = p.z + p.fz * 1.05; q.y = p.y; S.keep(q); A.m = 2; if (A.f) { const [a, b] = A.q; S.emit('hurl', { p: p.i, x: q.x, y: q.y + 1, z: q.z, fx: a, fz: b, n: A.n }); if (S.hit(p, q, { dmg: (A.g ? 140 : 116) * v, kb: 15, vy: 4.8, stop: .12, big: 1, nx: a, nz: b }) > 0) q.wl = .9; } else { S.emit('slam9', { p: p.i, x: q.x, y: q.y, z: q.z, n: A.n }); S.hit(p, q, { dmg: (A.g ? 184 : 154) * v, kb: .8, vy: 6, stop: .18, big: 1 }); }
+      } else if (id === 'chai3') { S.emit('vo', { p: p.i, i, x: q.x, y: q.gy, z: q.z }); S.big(p, q, i, 4, i ? { dmg: i < 4 ? 32 : 190, vy: i < 4 ? 5 : -16, stop: i < 4 ? .03 : .26 } : { dmg: 46, stun: 1.6, stop: .08, hold: 1 }, { kb: 1.4, vy: 7 }); if (i === 3 && A.hit) A.fl = 1; if (i === 4) { A.fl = 0; p.y = p.gy; p.vx = p.vy = p.vz = 0; } }
+    },
+    move(S, p, A, c) {
+      const q = c.q; if (A.id === 'chai2') {
+        const h = ACTS.chai2.h; if (A.t < h[0]) { if (c.sees && c.d < 4) { p.fx = c.tx; p.fz = c.tz; } c.go(c.sees && c.d > 1.2 && c.d < 4 ? 12 : 0); return; } c.go(0); if (A.m !== 1) return; if (q.inv > 0 || q.stun <= 0 || q.hp <= 0) { A.m = 0; return; } // thoát bằng Thế Thân thì thôi
+        const k = mn(1, (A.t - h[0]) / (h[1] - h[0])), y = k < .78 ? mn(1, k * 2.6) : 1 - (k - .78) / .22, f = k < .78 ? .95 - .8 * mn(1, k * 2.6) : .15 + .9 * (k - .78) / .22; q.x = p.x + p.fx * f; q.z = p.z + p.fz * f; edge(q); q.y = p.y + 1.95 * mx(0, y); q.vx = q.vy = q.vz = 0; q.stun = mx(q.stun, .3); p.inv = mx(p.inv, .05); if (A.f) { p.fx = A.q[0]; p.fz = A.q[1]; }
+      } else if (A.id === 'chai3') { c.go(0); const h = ACTS.chai3.h; if (!A.hit || q.hp <= 0 || A.t >= h[4]) return; if (A.t > h[1] && A.t < 1.8) { q.y += (p.gy + 4.3 - q.y) * .12; q.vy = 0; q.stun = mx(q.stun, .5); } if (A.fl) { p.vy = 0; const x = q.x - p.fx * .45, z = q.z - p.fz * .45; if (A.t < 1.8) { const u = mn(1, (A.t - h[3]) / .3) * .3; p.x += (x - p.x) * u; p.z += (z - p.z) * u; p.y += (q.y + .1 - p.y) * u; } else { const g = mx(p.gy, p.y - 26 * c.dt); p.y = g; q.y = g; q.vy = 0; } } }
+      else c.go(0);
+    },
+  },
 };
 // ---------- Máy đánh ----------
 export function urge9(S, p, x) {
-  const { real: q, d, hit, go, L, r } = x, c = p.ch.id, k = [.3, .6, .9][L]; if (p.act) return false;
+  const { real: q, d, hit, go, L, r } = x, c = p.ch.id, k = [.3, .6, .9][L]; if (p.act) { if (p.act.id === 'chai2' && p.act.m === 1 && !p.act.f && p.act.t > .24 && r() < .2) { hit('s2'); return true; } return false; }
   if (c === 'ong') { if (p.sw > 0 && p.swn < 4 && p.hp < p.max * .6 && r() < k * .3) { hit('s1'); return true; } if (inside(S, pool(S, p), q) && (q.stun <= 0 || q.stun > 2) && q.inv <= 0 && r() < k * .45) { hit('s2'); return true; } }
+  if (c === 'chai') { if (p.t1 > 0 && q.net > 0 && r() < (d > 2.2 ? k : k * .2)) { hit('s1'); return true; } if (p.cd2 <= 0 && d < 3 && q.inv <= 0 && q.down <= 0 && q.y - p.y < 1 && r() < (q.guard || q.net > 0 ? k * .9 : k * .22)) { go(1, 0); hit('s2'); return true; } }
   return false;
 }
 export function reach9(S, p, x) {
   const { d, hit, go, r } = x, c = p.ch.id, a = p.cd1 <= 0, s = p.cd2 <= 0;
   if (c === 'ong') { if (d < 3.4) go(-.3, .9); if (a && d < 11 && r() < .36) hit('s1'); else if (s && d < 8.5 && r() < .34) hit('s2'); else return d < 3.4; }
+  else if (c === 'chai') { if (a && d < 9.5 && r() < .4) hit('s1'); else return false; }
   return true;
 }
-void ACTS; void dy;
