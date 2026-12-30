@@ -1,0 +1,4 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { KINDS, KIND, fits, lucky } from '../src/picks.js'; import { CHARS } from '../src/data.js';
+const ids = CHARS.map(c => c.id);
+test('Ninja nào cũng nằm trong ít nhất một nhóm, nhóm nào cũng có từ sáu người', () => { assert.deepEqual(Object.keys(KIND).sort(), [...ids].sort()); const ks = KINDS.map(k => k[0]); for (const id of ids) { assert.ok(KIND[id].split(' ').every(k => ks.includes(k)), id); assert.ok(fits(id, null)); } for (const k of ks) assert.ok(ids.filter(id => fits(id, k)).length >= 6, k); });
+test('Ngẫu nhiên: luôn ra người khác, đúng nhóm đang lọc, ai cũng có cửa', () => { for (const k of [null, ...KINDS.map(k => k[0])]) { const want = ids.map((_, i) => i).filter(i => i !== 6 && fits(ids[i], k)), got = new Set(); for (let j = 0; j < want.length; j++) got.add(lucky(ids, k, 6, () => (j + .5) / want.length)); assert.deepEqual([...got].sort(), want.sort()); } });
