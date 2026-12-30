@@ -3,7 +3,7 @@
 Đọc tệp này trước khi làm tiếp. Dừng khi xong hết hoặc quá 10h sáng 30/12.
 
 - Nhánh làm việc: `claude/ninja-2.4.0`. Chỉ phát hành lên `main` khi mọi test qua và đã xem ảnh chụp màn hình.
-- Bản đang chạy trên `main`: 2.7.2 (versionCode 29, giao thức v21/nva23, chơi chung được với 2.7.0, không chung được với bản cũ hơn). Chỗ quay về nếu bản mới hỏng: 2.7.1 `f4209fc`, rồi 2.6.0 `e6aac81`, rồi 2.5.0 `8d70c66`.
+- Bản đang chạy trên `main`: 2.8.0 (versionCode 30, giao thức v22/nva24, không chơi chung được với bản cũ hơn). Chỗ quay về nếu bản mới hỏng: 2.7.2 `c6d8039`, rồi 2.7.1 `f4209fc`, rồi 2.6.0 `e6aac81`, rồi 2.5.0 `8d70c66`.
 - Không xoá hay nới test, không xoá tính năng cũ. Lỗi sửa 3 lần không được thì ghi vào "Lỗi còn lại" rồi sang việc khác.
 - Đổi luật hoặc thêm ninja: chạy `node test/balance.mjs 30`, chỉnh về 47-53%.
 
@@ -67,3 +67,10 @@
 - Chưa thử trên điện thoại thật, chỉ thử trên trình duyệt giả lập.
 - Tiếng hô chưa có ai nghe bằng tai.
 - Mạng quá chặt không cho nối thẳng thì trận đấu và mic đi đường vòng, trễ hơn.
+
+## 2.8.0: theo yêu cầu sau khi quay video
+- Ninja gốc thứ 26, Cước (`src/nine.js` luật, `src/foot.js` hình, `src/kick.js` thế đá): võ sĩ đá cầu hồn gà chọi. Tuyệt kỹ một lần mỗi trận; đang cháy mất 5% máu mỗi giây và 5% mỗi lần ra chiêu; hết 10 giây chưa hạ được đối thủ thì thua hiệp.
+  - Tự chọn: tốc chạy chỉ gấp đôi (gấp bốn thì không lái nổi); phí ra chiêu không tự giết mình; máu +300% làm bằng cách chỉ nhận một phần tư sát thương.
+- Multi Blue: Tam Ảnh Lôi Chưởng có ba bóng đá thật, chủ hiện ở trên cao gần 5 mét rồi nện xuống; Chục Bóng Xanh hai mươi bóng. Lưới rút gọn cho bóng (`src/lite.js`): 2,6 xuống 1,8 triệu tam giác ở mức nhẹ.
+- Viết lại mô tả 26 ninja trong `src/data.js` (câu giới thiệu, nhãn, từng chiêu, phần bấm lại riêng), thẻ mới không tràn ở 667x375, 740x360, 844x390, 1366x650.
+- Kiểm: 171 bài luật qua; cân bằng 30 lượt 46-53%, sau đó tăng nhẹ sức đánh của Kha (46%) và đo lại riêng Kha; online thẳng và đường vòng lệch 0; bấm loạn 10 cặp không lỗi. Chưa thử trên điện thoại thật.

@@ -134,7 +134,7 @@ function lessons() {
   L.push([`Tung ${n[2][0]}`, 'Nút sáng rực là dùng được. Phải thấy đối thủ', () => did(id + 3)]); if (id === 'chop') L.push(['Đang bung đuôi, bấm chiêu 1: Cầu Kiếm', 'Trúng là nghiền 3 giây rồi nổ. Hết 10 giây thì bấm Cửu Vĩ lại', () => did('chopA')], ['Đang bung đuôi, bấm chiêu 2: Thập Kiếm', 'Mười kiếm cắm quanh đối thủ, lướt chém qua từng thanh', () => did('chopB')]); return L;
 }
 function train(dt) {
-  const a = S.p[me], b = S.p[1 - me]; a.hp = a.max; b.hp = b.calm > 1 ? b.max : Math.max(b.hp, b.max * .5); S.p[me].meter = Math.min(100, a.meter + dt * 14); if (S.phase !== 'fight') return;
+  const a = S.p[me], b = S.p[1 - me]; a.hp = a.max; b.hp = b.calm > 1 ? b.max : Math.max(b.hp, b.max * .5); S.p[me].meter = Math.min(100, a.meter + dt * 14); if (S.phase !== 'fight') return; if (a.ch.id === 'cuoc') { if (a.form > 0 && a.form < .15) { a.form = 0; mid('Đấu thật mà hết giờ là thua hiệp!', 1.8, 1); } if (!(a.form > 0) && !(a.chg > 0)) a.lone = 0; } /* tập thì không thua, tuyệt kỹ dùng lại được */
   tr.run += Math.hypot(a.vx, a.vz) * dt; if (a.guard) tr.grd += dt; tr.combo = Math.max(tr.combo, a.combo); if (tr.done > 0) { if ((tr.done -= dt) <= 0) { tr.i++; Object.assign(tr, { run: 0, yaw: 0, pit: 0, combo: 0, grd: 0, act: {}, pick: 0 }); tipBox(); } return; }
   if (tr.i < tr.l.length && tr.l[tr.i][2]()) { tr.done = .9; sfx('heal'); $('tip').className = 'ok'; $('tip').textContent = 'Được rồi!'; }
 }
