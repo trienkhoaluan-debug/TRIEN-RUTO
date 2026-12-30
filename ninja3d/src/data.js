@@ -44,6 +44,8 @@ export const CHARS = [
     skills: [['Hút Đẩy', 'Kéo đối thủ lại gần, làm khựng. Bấm lại: đẩy văng cả người lẫn đạn đang bay tới, trúng tường thì choáng 0,5 giây'], ['Đè Nặng', 'Tạo vùng nặng 3 giây: đi chậm, không nhảy được. Bấm lại: ép mạnh xuống, thêm sát thương'], ['Phán Quyết', 'Bay lên cao giơ một tay, hai đĩa cân khổng lồ kẹp đối thủ rồi nện xuống, cả sân lún thành hố']], cd: [5, 8], line: 'Nặng nhẹ, ta cân đủ.' },
   { id: 'gai', name: 'Gai', role: 'Giáp mít, trâu máu, phản đòn', hp: 1120, run: 4.9, w: 1.35, dmg: .82, col: '#a6d63a', beast: 'Nhím',
     skills: [['Húc Gai', 'Giơ khiên húc thẳng tới, đẩy lùi và làm chậm 1 giây. Bấm lại: dậm đất hất tung người đứng gần'], ['Xù Gai', '2,5 giây giảm 30% sát thương nhận, ai đánh gần thì bị phản 30%. Bấm lại: bắn gai ra xung quanh, chịu đòn càng nhiều bắn càng đau, tối đa 120'], ['Mít Rụng', 'Cuộn thành trái mít khổng lồ, nhảy vọt lên trời rồi rơi xuống, nổ gai khắp vùng']], cd: [6, 10], line: 'Ôm cái coi!' },
+  { id: 'ong', name: 'Ong', role: 'Gác kèo ong, chỉ huy đàn ong bám đối thủ', hp: 1040, run: 5.7, w: 1, dmg: 1, col: '#ffbe2e', beast: 'Gấu Chó',
+    skills: [['Thả Ong', 'Đàn ong bay đuổi rồi bám đối thủ, chích liên tục hơn 4 giây, bị bám thì không núp được. Bấm lại: gọi ong về, con nào chưa chích thì đem mật về hồi máu'], ['Hũ Mật', 'Ném hũ mật vỡ thành vũng dính: đi chậm, ong chích nhanh hơn. Bấm lại: hun khói cho mật đông thành sáp, ai còn đứng trong đó bị giữ chặt 1 giây'], ['Ong Chúa', 'Sáu vách tổ ong khép quanh đối thủ, ong chúa khổng lồ từ trên lao xuống chích, xong đàn ong còn bám thêm']], cd: [7, 8], line: 'Ong nhà ta, đừng chọc.' },
 ];
 // Mộng: số dơi giả (thường, khi hoá thú), thời gian làm dơi, giây trong mộng, tỉnh sớm bao nhiêu mỗi lần bấm, sớm nhất là giây thứ mấy. Long: các mức hồi máu, thời gian giáp, tầm hút
 export const MONG = { n: [6, 9], bat: 3.4, t: 5, tap: .13, min: 2.4, dz: 1.5, und: .003 }, LONG = { s1: .1, s2: .05, ult: .1, arm: 3, r: 4.8, pow: 5, atk: 1.15 };
@@ -83,6 +85,7 @@ export const ACTS = {
   khe1: { d: .66, h: [.04, .42] }, khe1b: { d: .48, h: [.15] }, khe2: { d: 1.2, h: [] }, khe3: { d: .8, h: [.25] },
   can1: { d: .5, h: [.18] }, can1b: { d: .46, h: [.13] }, can2: { d: .46, h: [.18] }, can2b: { d: .42, h: [.13] }, can3: { d: 2.15, h: [.5, .72, .94, 1.16, 1.7] },
   gai1: { d: .58, h: [] }, gai1b: { d: .55, h: [.2] }, gai2: { d: .32, h: [.08] }, gai2b: { d: .44, h: [.13] }, gai3: { d: 1.95, h: [.25, 1.3] },
+  ong1: { d: .44, h: [.17] }, ong1b: { d: .36, h: [.1] }, ong2: { d: .46, h: [.18] }, ong2b: { d: .46, h: [.16] }, ong3: { d: 2.3, h: [.6, .74, .88, 1.02, 1.16, 1.3, 1.85] },
 };
 // ---------- Sân đấu ----------
 // Vật cản: hộp { x, z, w, d: nửa bề ngang, y: đáy, h: đỉnh } hoặc trụ { x, z, r, y, h }. o: 1 là sàn mỏng, nhảy từ dưới lên xuyên qua được.

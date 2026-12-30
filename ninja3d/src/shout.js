@@ -14,7 +14,8 @@ export const VOX = {
   blue: { f: 212, k: 1.09, r: .1, b: .14, s: .82, in: "ho^2 ho!2'", ult: "ja^2 ha!6", win: "hi_2 hi_2 ha_3", lose: "ui_4'" }, teo: { f: 136, k: .97, r: .08, b: .3, s: 1.4, in: "a^3 ha_6", ult: "ha!3'", win: "hA_4", lose: "hAi_8" },
   roi: { f: 110, k: .92, r: .8, b: .3, s: 1.05, in: "ku3'", ult: "hwa!9", win: "hu_3'", lose: "hw_9" }, muc: { f: 146, k: .99, r: .14, b: .24, s: 1.1, in: "hw^3'", ult: "hAj!5'", win: "hm_5", lose: "u_6" },
   cu: { f: 288, k: 1.27, r: .06, b: .12, s: .8, in: "je^2 he!2'", ult: "hui^3 i!5", win: "hi_1 hi_1 hi_1 hi_2", lose: "aw_4 u_3" }, khe: { f: 112, k: .94, r: .3, b: .6, s: 1.5, in: "hu_7", ult: "ho^3 u_9", win: "hu_5", lose: "hA_9" },
-  can: { f: 124, k: .93, r: .18, b: .1, s: 1.2, in: "hm_4'", ult: "hA!4 ha!6'", win: "hm^5", lose: "w_7" }, gai: { f: 174, k: 1.01, r: .22, b: .12, s: .92, in: "ha^2 ha^2 ha!2'", ult: "ja^2 hoa!7", win: "ha_2 ha_2 hi_2 ha_3", lose: "oi_5" }
+  can: { f: 124, k: .93, r: .18, b: .1, s: 1.2, in: "hm_4'", ult: "hA!4 ha!6'", win: "hm^5", lose: "w_7" }, gai: { f: 174, k: 1.01, r: .22, b: .12, s: .92, in: "ha^2 ha^2 ha!2'", ult: "ja^2 hoa!7", win: "ha_2 ha_2 hi_2 ha_3", lose: "oi_5" },
+  ong: { f: 224, k: 1.12, r: .09, b: .18, s: .95, in: "hm^2 je!2'", ult: "zo^2 ha!7", win: "hm_2 hi^3", lose: "u_3 a_4" }
 };
 const ABC = { a: 'a', e: 'e', i: 'i', j: 'i', o: 'o', u: 'u', w: 'w', A: 'A', m: 'n', n: 'n' };
 // "ha^2 ja!7" thành danh sách âm tiết

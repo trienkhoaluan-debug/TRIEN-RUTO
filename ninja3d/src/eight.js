@@ -1,13 +1,13 @@
 // Luật riêng của tám ninja: Multi Blue, Tèo, Rối, Mực, Cù, Khe, Cân, Gai. sim.js gọi vào đây.
 // Cùng quy tắc với sim.js: chỉ + - * / và căn bậc hai, mọi trạng thái nằm trong p (người), S.minis, S.shots, S.zones, S.rl để chụp lại và tua được.
-import { ACTS, STEP } from './data.js';
+import { ACTS, STEP } from './data.js'; import { NINE, fresh9, tick9, HIT9, landed9, zone9, urge9, reach9 } from './nine.js';
 const sq = Math.sqrt, mx = Math.max, mn = Math.min;
 export const BODY = /^(orb|bat|twin|dup|log)$/; // các bóng có thể bị đánh tan
 export const E = { log: 5, twin: 3, dups: 10, gap: .5, heat: 6, jam: 2, low: .35, van: 1.3, cost: .08, mark: 3, back: 1.15, raw: .5, sea: 5, wall: .5, spk: 2.5, less: .7, refl: .3, own: .08, max: 120, slip: .8, pump: 1.3 };
 export const SEA = { n: 'Bến Bên Kia', at: 3, R: 7.5 }; // sân nước đen: vòng tròn nhỏ, không vật cản
 // Trạng thái thêm cho mỗi người khi vào hiệp. t1, t2: còn bao lâu để bấm lần hai; mk: dính dấu mực; ht, oh: nhiệt và quá nhiệt; hv: bị đè nặng; wl: đụng tường thì choáng; blu: loá xanh
-export const fresh8 = () => ({ t1: 0, t2: 0, mk: 0, ht: [], oh: 0, top: null, raw: 0, spk: 0, abs: 0, hv: 0, wl: 0, blu: 0, pun: 0, dq: 0 });
-export function tick8(S, p, dt) { for (const k of ['t1', 't2', 'mk', 'oh', 'raw', 'spk', 'hv', 'wl', 'blu', 'pun']) if (p[k] > 0) p[k] = p[k] > dt ? p[k] - dt : 0; if (p.top && (p.top.t -= dt) <= 0) p.top = null; if (p.ch.id === 'blue') call(S, p, dt); }
+export const fresh8 = () => ({ t1: 0, t2: 0, mk: 0, ht: [], oh: 0, top: null, raw: 0, spk: 0, abs: 0, hv: 0, wl: 0, blu: 0, pun: 0, dq: 0, ...fresh9() });
+export function tick8(S, p, dt) { for (const k of ['t1', 't2', 'mk', 'oh', 'raw', 'spk', 'hv', 'wl', 'blu', 'pun']) if (p[k] > 0) p[k] = p[k] > dt ? p[k] - dt : 0; if (p.top && (p.top.t -= dt) <= 0) p.top = null; if (p.ch.id === 'blue') call(S, p, dt); tick9(S, p, dt); }
 const giant = q => q.form > 0 && q.ch.id === 'thach', dir = (S, p) => { const I = S.stick(p), l = sq(I.x * I.x + I.z * I.z); return l > .3 ? [I.x / l, I.z / l] : null; }, dy = (p, q) => (q.y > p.y ? q.y - p.y : p.y - q.y);
 const heat = (S, p) => { p.ht = p.ht.filter(t => S.t - t < E.heat); p.ht.push(S.t); if (p.ht.length >= 4) { p.ht = []; p.oh = E.jam; S.emit('jam', { p: p.i, x: p.x, y: p.y, z: p.z }); } };
 const slip = (S, p) => { S.start(p, 'teow', false); }, mine = (S, p, k) => S.minis.filter(m => m.k === k && m.o === p.i && !m.dead);
@@ -125,6 +125,7 @@ export const EIGHT = {
     },
   },
 };
+Object.assign(EIGHT, NINE);
 // Khe hiện lại: nửa giây sau đó chịu thêm sát thương
 function firm(S, p) { const g = p.act?.g; p.act = null; p.inv = 0; p.raw = E.raw; S.emit('firm', { p: p.i, x: p.x, y: p.y, z: p.z, g: g ? 1 : 0 }); if (g) S.near(p, p, 2.8, { dmg: 66, kb: 6, vy: 4.4, stop: .1, big: 1 }); /* hoá thú: hiện ra kèm một vòng nước hất văng */ }
 // ---------- Bến Bên Kia ----------
@@ -148,21 +149,21 @@ export function mini8(S, m, dt) {
   if (m.dead) S.emit('puff', { p: m.o, x: m.x, y: m.y, z: m.z, n: m.n });
 }
 // ---------- Đạn ----------
-export const HIT8 = { bomb: { kb: 2.4, stun: .5, stop: .1, slow: 1.3, burn: 1.2, big: 1 }, steam: { kb: 4.2, stun: .42, stop: .05, burn: .9 }, ink: { kb: .6, stun: .5, stop: .05 }, top: { kb: .5, stun: .62, stop: .06 } };
+export const HIT8 = { bomb: { kb: 2.4, stun: .5, stop: .1, slow: 1.3, burn: 1.2, big: 1 }, steam: { kb: 4.2, stun: .42, stop: .05, burn: .9 }, ink: { kb: .6, stun: .5, stop: .05 }, top: { kb: .5, stun: .62, stop: .06 }, ...HIT9 };
 // Con quay: đụng tường thì nảy; đang về thì đuổi theo tay chủ
 export function spin(S, s, o, dt) { if (s.back) { const [x, z, d] = S.to(s, o); s.nx = x; s.nz = z; s.y += (o.y + .9 - s.y) * .15; if (d < .8) { s.life = 0; s.gone = 1; } return; } const m = { x: s.x, y: mx(0, s.y - .5), z: s.z }, w = S.keep(m); if (!w) { const f = S.so.length ? S.floor(s.x, s.z, s.y) : 0; s.y += (f + .55 - s.y) * mn(1, dt * 8); return; } const v = s.nx * w[0] + s.nz * w[1]; s.x = m.x; s.z = m.z; if (v >= 0) return; s.nx -= 2 * v * w[0]; s.nz -= 2 * v * w[1]; if (S.sees(o)) { const [x, z] = S.to(s, S.foe(o)); if (x * w[0] + z * w[1] > .05) { s.nx = s.nx * .5 + x * .5; s.nz = s.nz * .5 + z * .5; } } const l = sq(s.nx * s.nx + s.nz * s.nz) || 1; s.nx /= l; s.nz /= l; s.done = 0; s.b++; S.emit('bounce', { x: s.x, y: s.y, z: s.z }); if (s.b > 2) s.life = 0; else s.life = mx(s.life, 1.8); }
 // Sau khi đạn trúng (r > 0) hoặc hết đường bay
-export function landed(S, s, o, q, r) { if (r > 0 && s.k === 'ink') q.mk = E.mark; if (r > 0 && s.k === 'bomb') q.blu = .9; }
+export function landed(S, s, o, q, r) { landed9(S, s, o, q, r); if (r > 0 && s.k === 'ink') q.mk = E.mark; if (r > 0 && s.k === 'bomb') q.blu = .9; }
 export function spent(S, s, o, q) {
   if (s.k === 'bomb') { let k = s.done; if (!k) { k = S.near(o, s, 1.8, { dmg: s.dmg * .6, kb: 1.8, stun: .4, slow: 1, burn: .8, stop: .06 }) > 0; if (k) q.blu = .9; } S.emit('bomb', { p: s.o, x: s.x, y: s.y, z: s.z, n: s.n, hit: k ? 1 : 0 }); }
   else if (s.k === 'top' && !s.gone && !s.back && o.ch.id === 'cu') { const m = { x: s.x, y: mx(0, s.y - .55), z: s.z, t: 4.5, g: s.g, hid: s.hid }; S.keep(m); if (S.so.length) m.y = S.floor(m.x, m.z, m.y + .2); o.top = m; }
 }
-export const zone8 = (S, z, q, at, dt) => { if (z.k !== 'grav' || !at(q) || q.pas.wind) return; q.slow = mx(q.slow, .15); q.hv = .12; if (q.y > q.gy && q.vy > -14) q.vy -= 26 * dt; };
+export const zone8 = (S, z, q, at, dt) => { if (z.k === 'honey') return zone9(S, z, S.p[z.o], q, dt); if (z.k !== 'grav' || !at(q) || q.pas.wind) return; q.slow = mx(q.slow, .15); q.hv = .12; if (q.y > q.gy && q.vy > -14) q.vy -= 26 * dt; };
 
 // ---------- Máy đánh ----------
 // Trả về true nếu đã ra lệnh. b: bot, x: { q, real, d, hit, go, L, r }
 export function urge(b, S, p, x) { // các lúc nên bấm lần hai, hoặc đang dở chiêu
-  const { real: q, d, hit, go, L, r } = x, c = p.ch.id, A = p.act, k = [.3, .6, .9][L]; if (!EIGHT[c]) return false;
+  const { real: q, d, hit, go, L, r } = x, c = p.ch.id, A = p.act, k = [.3, .6, .9][L]; if (!EIGHT[c]) return false; if (NINE[c]) return urge9(S, p, x);
   if (A?.id === 'khe2') { go(d > 2.4 ? 1 : -.3, .8); if (A.m && r() < .5 || d < 2 && !q.act && r() < .25) hit('s2'); return true; }
   if (A?.id === 'cu3') { go(1, 0); return true; }
   if (A?.id === 'teo2') { if (A.t > .25 && p.pun <= 0 && r() < k) hit('s2'); return true; }
@@ -178,7 +179,7 @@ export function urge(b, S, p, x) { // các lúc nên bấm lần hai, hoặc đa
   return false;
 }
 export function reach(b, S, p, x) { // còn ở xa: chọn chiêu
-  const { d, hit, go, r, L } = x, c = p.ch.id, a = p.cd1 <= 0, s = p.cd2 <= 0; if (p.oh > 0) { go(-.6, .8); return true; }
+  const { d, hit, go, r, L } = x, c = p.ch.id, a = p.cd1 <= 0, s = p.cd2 <= 0; if (p.oh > 0) { go(-.6, .8); return true; } if (NINE[c]) return reach9(S, p, x);
   if (c === 'blue') { if (a && d < 10 && r() < .32) hit('s1'); else if (s && d < 5.4 && r() < .34) hit('s2'); else return false; }
   else if (c === 'teo') { if (a && d < 3.6 && r() < .4) hit('s1'); else if (s && d < 4 && S.foe(p).act && r() < .3) hit('s2'); else return false; }
   else if (c === 'roi') { if (d < 5) go(-.3, .9); if (a && d < 12 && r() < .42) hit('s1'); else if (s && r() < .16 && p.ht.length < 3) hit('s2'); else return d < 5; }
@@ -190,4 +191,4 @@ export function reach(b, S, p, x) { // còn ở xa: chọn chiêu
   return true;
 }
 // Chiêu của đối thủ cần né; trả về true nếu đang nguy
-export const alarm = (q, d, p) => { const A = q.act; if (!A || p.act) return 0; if (A.id === 'khe1' && A.i === 1 && A.q) { const a = p.x - A.q[0], b = p.z - A.q[2]; return a * a + b * b < 2.4 ? 2 : 0; } if (A.id === 'teo3') return A.t > .66 && d < 8 ? 2 : 0; if (A.id === 'gai3') return A.t > 1.08 && d < 4 ? 2 : 0; if (A.id === 'cu3') return A.t > .1 && d < 4.5 ? 2 : 0; return /^(teo1b?|blue2|muc1b|muc2|cu2b?|gai1b?|roi2b?|khe1b|can1b?)$/.test(A.id) && d < 3.2 ? 1 : 0; };
+export const alarm = (q, d, p) => { const A = q.act; if (!A || p.act) return 0; if (A.id === 'khe1' && A.i === 1 && A.q) { const a = p.x - A.q[0], b = p.z - A.q[2]; return a * a + b * b < 2.4 ? 2 : 0; } if (A.id === 'teo3') return A.t > .66 && d < 8 ? 2 : 0; if (A.id === 'gai3') return A.t > 1.08 && d < 4 ? 2 : 0; if (A.id === 'cu3') return A.t > .1 && d < 4.5 ? 2 : 0; return /^(teo1b?|blue2|muc1b|muc2|cu2b?|gai1b?|roi2b?|khe1b|can1b?|chai2b?)$/.test(A.id) && d < 3.2 ? 1 : 0; };

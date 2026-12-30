@@ -21,5 +21,6 @@ export const SAY = {
   cu: ['Đại Cù, quay đi con!', 'Tui còn chưa chóng mặt nữa.', 'Ui, trời quay quá…'],
   khe: ['Mời khách xuống đò.', 'Đã thu đủ tiền đò.', 'Chuyến này, ta chở ta vậy…'],
   can: ['Phán quyết đã định!', 'Cân đã thăng bằng.', 'Ta… nhẹ hơn rồi sao?'],
-  gai: ['Mít rụng nè, né đi!', 'Ôm cái cuối nha!', 'Gai gãy hết trơn…']
+  gai: ['Mít rụng nè, né đi!', 'Ôm cái cuối nha!', 'Gai gãy hết trơn…'],
+  ong: ['Mời ong chúa ra mặt!', 'Mật ngọt mà đắng, hen?', 'Vỡ tổ mất rồi…']
 };

@@ -1,7 +1,7 @@
 // Hình chiêu của tám ninja đợt ba. Mọi hình tự vẽ: cành cây hoá bóng, bàn tay dệt bằng sét xanh, cú đấm rắc gạo nếp xẻ mây, pháo hơi nước của rối gỗ.
 import * as T from 'three'; import { cloth } from './people.js'; import { glow, ghostMat, rr, V, N3, drop } from './fx.js'; import { taper, merge } from './wing.js'; import { crack } from './epic.js'; import { pillar } from './gild.js'; import { palm } from './spirit.js'; import { ACTS } from './data.js';
 export const PI = Math.PI, TAU = PI * 2, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), out = k => 1 - (1 - cl(k)) ** 3, ease = k => k * k * (3 - 2 * k), memo = new Map(), once = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k); }, keep = m => { m.userData.keep = true; return m; }, END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
-export const BLUE = '#2f8bff', RICE = '#ffd76a', RED = '#ff5140', NEW = /^(blue|teo|roi|muc|cu|khe|can|gai)$/;
+export const BLUE = '#2f8bff', RICE = '#ffd76a', RED = '#ff5140', NEW = /^(blue|teo|roi|muc|cu|khe|can|gai|ong|chai)$/;
 export const VS = 'varying vec3 P,N,E;varying vec2 U;void main(){P=position;U=uv;vec4 v=modelViewMatrix*vec4(position,1.);N=normalize(normalMatrix*normal);E=normalize(-v.xyz);gl_Position=projectionMatrix*v;}';
 export const shade = (u, fs, o = {}) => new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: u, vertexShader: o.vs || VS, fragmentShader: `varying vec3 P,N,E;varying vec2 U;${N3}${fs.replace(/END/, END)}`, ...o.m });
 

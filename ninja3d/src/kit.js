@@ -1,6 +1,6 @@
 // Đồ mang trên người, vũ khí riêng và nét mặt của tám ninja đợt sau: Multi Blue, Tèo, Rối, Mực, Cù, Khe, Cân, Gai.
 // Mọi món đặt theo toạ độ lúc đứng dang tay: y hướng lên, z hướng ra trước mặt, +x là bên trái nhân vật.
-import * as T from 'three'; import { cloth } from './people.js'; import { shell, shoes, rigid, join, pack } from './tailor.js'; import { taper, merge } from './wing.js';
+import * as T from 'three'; import { cloth } from './people.js'; import { shell, shoes, rigid, join, pack } from './tailor.js'; import { taper, merge } from './wing.js'; import { wearHive, torch } from './hive.js';
 const PI = Math.PI, TAU = PI * 2, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), L2 = l => l.map(p => new T.Vector2(...p)), memo = new Map(), once = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k); }, st = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); }, seed = sd => (a, b) => { sd = (sd * 16807) % 2147483647; return a + (b - a) * (sd / 2147483647); };
 const canvas = (w, h, f, rep) => { const k = document.createElement('canvas'); k.width = w; k.height = h; f(k.getContext('2d'), w, h); const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; return t; };
 
@@ -45,6 +45,9 @@ export function extra(id, s, put, { fold, skirt }) {
   if (id === 'can') { // cổ tròn viền vàng, viền gấu tay áo
     put(shell(s, (x, y, z, p) => p === 3 || p === 4 ? mn(A(x) - .655, .69 - A(x)) : -.05, () => .06, { smooth: 4, lv: 2 }), ['trim', 'cloth']);
   }
+  if (id === 'ong') { // quai tổ ong ôm vai, hàng cúc áo bà ba
+    put(shell(s, (x, y, z, p) => (p === 2 || p === 8) && y > 1.1 ? .013 - A(A(x) - .102 + (y - 1.3) * .12) : -.05, (x, y, z) => .029 + fold(x, y, z) * .4, { smooth: 5, lv: 2 }), ['belt', 'leather']); put(shell(s, (x, y, z, p) => p === 2 && z > 0 && y > 1.1 && y < 1.42 ? .008 - Math.hypot(x, ((y + 5) % .055) - .0275) : -.05, () => .026, { smooth: 3, lv: 3, edge: .003 }), ['trim', 'cloth']);
+  }
   if (id === 'gai') jackfruit(s, put);
 }
 // Gai nhọn mọc từ một mảnh vải đã may: lấy các điểm cách đều nhau, mỗi điểm một chóp năm cạnh, đi theo đúng xương của mảnh đó
@@ -60,7 +63,7 @@ export function buckler() { // khiên gai: vòm tròn vỏ mít, viền gỗ, đ
   const R = .235, r = seed(5), c = R * 1.35, q = new T.Quaternion(), h = new T.Group(); M(h, once('bk1', () => new T.SphereGeometry(c, 22, 8, 0, TAU, 0, .82)), cloth('#8aa62c', 'cloth')); M(h, once('bk2', () => merge([...Array(40)].map((_, i) => { const a = i * 2.399, k = Math.sqrt((i + .5) / 40) * .76, n = V(Math.sin(k) * Math.cos(a), Math.cos(k), Math.sin(k) * Math.sin(a)); return new T.ConeGeometry(.0165, .052 + r(0, .014) + (k < .16 ? .05 : 0), 5).translate(0, .022, 0).applyQuaternion(q.setFromUnitVectors(V(0, 1, 0), n)).translate(n.x * c, n.y * c, n.z * c); }))), cloth('#c9bd45', 'cloth')); M(h, once('bk3', () => new T.TorusGeometry(R * .99, .015, 8, 30).rotateX(PI / 2).translate(0, Math.cos(.82) * c, 0)), cloth('#5a3c22', 'wood')); const g = new T.Group(); h.position.y = -.68 * c; g.add(h); return g;
 }
 export function arms(kind) {
-  const G = new T.Group(); let len = 1;
+  if (kind === 'torch') return torch(); const G = new T.Group(); let len = 1;
   if (kind === 'brush') { // kiếm mảnh, chuôi là cán bút lông: đốt trúc, tua lông ở đuôi
     const s = new T.Shape(); s.moveTo(0, 1.02); s.lineTo(.011, .92); s.lineTo(.0125, .1); s.lineTo(-.0125, .1); s.lineTo(-.011, .92); s.closePath(); M(G, once('br1', () => new T.ExtrudeGeometry(s, { depth: .002, bevelEnabled: true, bevelThickness: .0045, bevelSize: .003, bevelSegments: 1 }).translate(0, 0, -.001)), cloth('#e8edf4', 'metal')); M(G, once('br2', () => new T.BoxGeometry(.003, .74, .013).translate(0, .52, 0)), cloth('#101116', 'leather'));
     M(G, once('br3', () => merge([cyl(.0135, .0135, .3).translate(0, -.05, 0), ...[-.17, -.05, .07].map(y => new T.TorusGeometry(.0145, .003, 6, 14).rotateX(PI / 2).translate(0, y, 0))])), cloth('#c9a262', 'wood')); M(G, once('br4', () => cyl(.021, .016, .05, 14).translate(0, .095, 0)), cloth('#1b1b20', 'metal')); M(G, once('br5', () => new T.LatheGeometry(L2([[.012, 0], [.019, -.02], [.017, -.05], [.008, -.085], [0, -.105]]), 14).translate(0, -.2, 0)), cloth('#17181d', 'cloth')); len = 1;
@@ -108,5 +111,6 @@ export function dress(P, id, alt) {
     on('Head', g => { const c = dye('check', cloth('#ffffff', 'cloth')); c.normalMap = null; M(g, once('kr', () => { const b = new T.TorusGeometry(.099, .021, 8, 34).rotateX(PI / 2), u = b.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 9, u.getY(i) * 1.8); return b.scale(.97, 1.25, 1.12).rotateX(.12).translate(0, 1.772, -.012); }), c); M(g, once('kr2', () => { const b = merge([new T.SphereGeometry(.024, 10, 8).translate(.085, 1.77, -.075), taper([[.085, 1.77, -.08], [.11, 1.72, -.1], [.105, 1.64, -.105]], .02, .011, 8, 6), taper([[.085, 1.77, -.08], [.13, 1.74, -.085], [.145, 1.67, -.09]], .018, .01, 8, 6)]), p = b.attributes.position, u = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { u[i * 2] = (p.getX(i) + p.getZ(i)) * 14; u[i * 2 + 1] = p.getY(i) * 14; } b.setAttribute('uv', new T.BufferAttribute(u, 2)); return b; }), c); });
     on('pelvis', g => { M(g, once('rp', () => merge([0, 1, 2, 3].map(i => { const t = new T.TorusGeometry(.205, .015, 7, 40).rotateX(PI / 2 + (i % 2 ? .05 : -.04)); return t.scale(1, 1, .82).translate(0, 1.0 + i * .026, .002); }).concat([taper([[.12, 1.02, .15], [.13, .93, .175], [.115, .82, .17]], .014, .012, 8, 6), taper([[.13, 1.02, .145], [.16, .95, .165], [.165, .86, .15]], .014, .012, 8, 6)]))), cloth('#c9a566', 'cloth', { roughness: 1 })); });
   }
+  if (id === 'ong') wearHive(on, K);
   void alt; return K;
 }
