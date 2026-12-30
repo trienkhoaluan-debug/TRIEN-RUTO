@@ -3,7 +3,7 @@
 Đọc tệp này trước khi làm tiếp. Dừng khi xong hết hoặc quá 10h sáng 30/12.
 
 - Nhánh làm việc: `claude/ninja-2.4.0`. Chỉ phát hành lên `main` khi mọi test qua và đã xem ảnh chụp màn hình.
-- Bản đang chạy trên `main`: 2.8.0 (versionCode 30, giao thức v22/nva24, không chơi chung được với bản cũ hơn). Chỗ quay về nếu bản mới hỏng: 2.7.2 `c6d8039`, rồi 2.7.1 `f4209fc`, rồi 2.6.0 `e6aac81`, rồi 2.5.0 `8d70c66`.
+- Bản đang chạy trên `main`: 2.8.1 (versionCode 31, giao thức v23/nva25, không chơi chung được với bản cũ hơn). Chỗ quay về nếu bản mới hỏng: 2.8.0 `0f09800`, rồi 2.7.2 `c6d8039`, rồi 2.7.1 `f4209fc`, rồi 2.6.0 `e6aac81`, rồi 2.5.0 `8d70c66`.
 - Không xoá hay nới test, không xoá tính năng cũ. Lỗi sửa 3 lần không được thì ghi vào "Lỗi còn lại" rồi sang việc khác.
 - Đổi luật hoặc thêm ninja: chạy `node test/balance.mjs 30`, chỉnh về 47-53%.
 
@@ -67,6 +67,12 @@
 - Chưa thử trên điện thoại thật, chỉ thử trên trình duyệt giả lập.
 - Tiếng hô chưa có ai nghe bằng tai.
 - Mạng quá chặt không cho nối thẳng thì trận đấu và mic đi đường vòng, trễ hơn.
+
+## 2.8.1: chỉnh Multi Blue và Cước
+- Multi Blue chiêu 2, tên mới Tứ Ảnh Trái Sét: chỉ bấm được khi địch ở gần (4,8 mét, 5,4 khi hoá thú, không lệch tầng, không bị che). Ở xa thì nút mờ, bấm vào chỉ báo "Lại gần địch hơn nữa", không mất hồi chiêu. Bốn bóng đá địch lên trời, người thật ôm trái sét trên đầu, ấn vào địch rồi cùng rơi xuống đất mới nổ (`src/eight.js`, `fruit()` trong `src/octo.js`, thế ôm trong `src/kick.js`).
+- Trái sét là hình riêng của game: trái rừng xù gai, vỏ xanh sẫm nứt vàng, có cuống và lá hình tia chớp.
+- Cước: hai chiêu hồi 4 giây lúc thường; đang cháy vẫn 7 và 6 giây (`FORM.cuoc.cds`). Gió Lùa cắt máu mỗi 0,3 giây (`N.cut`, `N.gash`), không làm khựng, đỡ đúng hướng thì còn 30%.
+- Cân bằng: Cước giảm sát thương gốc 1,36 xuống 1,34.
 
 ## 2.8.0: theo yêu cầu sau khi quay video
 - Ninja gốc thứ 26, Cước (`src/nine.js` luật, `src/foot.js` hình, `src/kick.js` thế đá): võ sĩ đá cầu hồn gà chọi. Tuyệt kỹ một lần mỗi trận; đang cháy mất 5% máu mỗi giây và 5% mỗi lần ra chiêu; hết 10 giây chưa hạ được đối thủ thì thua hiệp.

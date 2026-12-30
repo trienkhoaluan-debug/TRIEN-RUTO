@@ -3,7 +3,7 @@
 import { ACTS, STEP } from './data.js'; import { NINE, fresh9, tick9, HIT9, landed9, zone9, urge9, reach9 } from './nine.js';
 const sq = Math.sqrt, mx = Math.max, mn = Math.min;
 export const BODY = /^(orb|bat|twin|dup|log)$/; // các bóng có thể bị đánh tan
-export const E = { log: 5, twin: 3, dups: 20, gap: .32, top: 4.9, heat: 6, jam: 2, low: .35, van: 1.3, cost: .08, mark: 3, back: 1.15, raw: .5, sea: 5, wall: .5, spk: 2.5, less: .7, refl: .3, own: .08, max: 120, slip: .8, pump: 1.3 };
+export const E = { log: 5, twin: 3, dups: 20, nigh: 4.8, gap: .32, top: 4.9, heat: 6, jam: 2, low: .35, van: 1.3, cost: .08, mark: 3, back: 1.15, raw: .5, sea: 5, wall: .5, spk: 2.5, less: .7, refl: .3, own: .08, max: 120, slip: .8, pump: 1.3 };
 export const SEA = { n: 'Bến Bên Kia', at: 3, R: 7.5 }; // sân nước đen: vòng tròn nhỏ, không vật cản
 // Trạng thái thêm cho mỗi người khi vào hiệp. t1, t2: còn bao lâu để bấm lần hai; mk: dính dấu mực; ht, oh: nhiệt và quá nhiệt; hv: bị đè nặng; wl: đụng tường thì choáng; blu: loá xanh
 export const fresh8 = () => ({ t1: 0, t2: 0, mk: 0, ht: [], oh: 0, top: null, raw: 0, spk: 0, abs: 0, hv: 0, wl: 0, blu: 0, pun: 0, dq: 0, ...fresh9() });
@@ -30,9 +30,12 @@ export function use8(S, p, k, can, ground, cd) {
   if (p['cd' + n] > 0 || !can || !ground && !X.air) return false; p['cd' + n] = p.ch.cd[n - 1] * cd; S.start(p, c + n); X.go?.(S, p, 0); return true;
 }
 // fire(S, p, A, id, i, q) ra đòn, move(S, p, A, c) đi lại trong lúc ra chiêu; c: { go, tx, tz, d, sees, I, dt, q }
+// Tầm bấm được Tứ Ảnh Trái Sét: đối thủ đứng gần, không lệch tầng, không bị vật cản che
+export const beside = (S, p) => { const q = S.foe(p); return q.hp > 0 && S.to(p, q)[2] < (p.beast > 0 ? 5.4 : E.nigh) && dy(p, q) < 2.6 && S.clear(p, q); };
 export const EIGHT = {
   blue: {
     u1(S, p, A, can) { const l = mine(S, p, 'log')[0]; if (!l || p.cd1 <= 0) return; if (!can) return false; S.start(p, 'blue1b'); return true; },
+    u2(S, p, A, can) { if (p.cd2 > 0 || !can || p.y > p.gy || beside(S, p)) return; p.bufT = 0; S.emit('nigh', { p: p.i }); return false; }, // không có ai ở gần thì không ra chiêu, không tốn hồi chiêu
     fire(S, p, A, id, i, q) {
       if (id === 'blue1') {
         if (i) { S.fan(p, A.g, 'bomb', 19, 1, 62, 44); return; } const s = dir(S, p), [x, z] = S.to(p, q), k = S.rnd() < .5 ? 1 : -1, [a, b] = s || [-z * k * .92 - x * .39, x * k * .92 - z * .39], ox = p.x, oz = p.z, oy = p.gy; for (const m of mine(S, p, 'log')) m.dead = 1;
@@ -40,16 +43,18 @@ export const EIGHT = {
       } else if (id === 'blue1b') { const m = mine(S, p, 'log')[0]; if (!m) return; m.k = 'twin'; m.t = 0; m.s = 0; m.c = .15; S.emit('puff', { p: p.i, x: m.x, y: m.y, z: m.z, n: m.n, up: 1 }); }
       else if (id === 'blue2') {
         if (!i) { S.emit('trio', { p: p.i, x: p.x, y: p.y, z: p.z, fx: p.fx, fz: p.fz }); return; }
-        // Ba bóng đá ba cú, mỗi cú một cao; người thật lên đợi sẵn trên đỉnh từ cú thứ hai rồi nện sét xuống
-        if (i < 4) { const [x, z, d] = S.to(p, q); if (i === 1) { if (d < (A.g ? 5 : 4.4) && dy(p, q) < 2.6 && S.clear(p, q)) A.m = S.hit(p, q, { dmg: A.g ? 34 : 26, kb: .2, vy: 8.6, stop: .05, nx: x, nz: z }) > 0; if (!A.m) { S.start(p, 'blue2x', false); return; } } else if (q.stun > 0) S.hit(p, q, { dmg: A.g ? 30 : 23, kb: .1, vy: i === 2 ? 9.6 : 10.6, stop: .04, nx: p.fx, nz: p.fz }); S.emit('kick', { p: p.i, i, x: q.x, y: q.y + 1, z: q.z }); if (i === 2 && q.hp > 0 && p.act === A) { A.fl = 1; p.x = q.x - p.fx * .5; p.z = q.z - p.fz * .5; p.y = q.gy + E.top; p.vx = p.vy = p.vz = 0; S.keep(p); S.emit('above', { p: p.i, x: p.x, y: p.y, z: p.z }); } return; }
-        A.fl = 0; p.vy = -24; S.emit('azure', { p: p.i, x: q.x, y: q.y + .8, z: q.z }); if (S.to(p, q)[2] < 2.4) S.hit(p, q, { dmg: A.g ? 98 : 78, kb: 1.4, vy: -24, stop: .17, big: 1, nx: p.fx, nz: p.fz });
+        // Bốn bóng đá bốn cú, mỗi cú một cao; từ cú thứ ba người thật lên đợi sẵn trên đỉnh, gom trái sét, ấn vào người đối thủ rồi cùng rơi xuống đất nổ tung
+        if (i < 5) { const [x, z, d] = S.to(p, q); if (i === 1) { if (d < (A.g ? 5 : 4.4) && dy(p, q) < 2.6 && S.clear(p, q)) A.m = S.hit(p, q, { dmg: A.g ? 32 : 24, kb: .2, vy: 8.6, stop: .05, nx: x, nz: z }) > 0; if (!A.m) { S.start(p, 'blue2x', false); return; } } else if (q.stun > 0) S.hit(p, q, { dmg: A.g ? 23 : 18, kb: .1, vy: [0, 0, 9, 9.8, 10.8][i], stop: .035, nx: p.fx, nz: p.fz }); S.emit('kick', { p: p.i, i, x: q.x, y: q.y + 1, z: q.z }); if (i === 3 && q.hp > 0 && p.act === A) { A.fl = A.up = 1; p.x = q.x - p.fx * .5; p.z = q.z - p.fz * .5; p.y = q.gy + E.top; p.vx = p.vy = p.vz = 0; S.keep(p); S.emit('above', { p: p.i, x: p.x, y: p.y, z: p.z }); } return; }
+        if (!A.up) return; if (i === 5) { A.fl = 0; A.dn = q.stun > 0 && q.hp > 0 && !giant(q) && S.to(p, q)[2] < 2.4 ? 1 : 0; p.vy = -24; S.emit('orb8', { p: p.i, x: q.x, y: q.y + .8, z: q.z }); if (A.dn) S.hit(p, q, { dmg: A.g ? 44 : 35, kb: 0, vy: 1, stop: .1, nx: p.fx, nz: p.fz }); return; }
+        A.dn = 0; p.y = p.gy; p.vy = 0; S.emit('azure', { p: p.i, x: q.x, y: q.y + .8, z: q.z }); if (S.to(p, q)[2] < 2.4) S.hit(p, q, { dmg: A.g ? 66 : 52, kb: 1.6, vy: 3.4, stop: .17, big: 1, nx: p.fx, nz: p.fz });
       } else if (id === 'blue3') { // hai mươi bóng vây hai vòng quanh đối thủ, người thật lẫn vào giữa
         for (const m of mine(S, p, 'dup')) m.dead = 1; const n = E.dups + 1, me = S.rnd() * n | 0, C = { x: q.x, z: q.z, y: q.gy }, oy = q.gy; let c = 1, s = 0; for (let j = 0; j < n; j++) { const r = (j % 2 ? 5 : 3.3) + S.rnd() * .9, f = S.so.length ? S.ray({ x: C.x, y: oy + 1, z: C.z }, { x: C.x + c * r, y: oy + 1, z: C.z + s * r }, .2) : 1, x = C.x + c * r * f, z = C.z + s * r * f; if (j === me) { S.emit('blink', { p: p.i, x: p.x, y: p.y, z: p.z }); p.x = x; p.z = z; p.y = oy; S.keep(p); p.gy = S.so.length ? S.floor(p.x, p.z, oy + .5) : 0; p.y = p.gy; S.look(p); } else { const m = S.mini(p, 'dup', x, z, oy); m.ox = c; m.oz = s; m.r = r; m.w = S.rnd() < .5 ? 1 : -1; m.c = .6 + S.rnd() * .7; } const t = c * .9555728057861407 - s * .2947551744109042; s = s * .9555728057861407 + c * .2947551744109042; c = t; } p.dq = .35; p.inv = .5; S.emit('dozen', { p: p.i, x: q.x, y: q.gy, z: q.z });
       }
     },
     move(S, p, A, c) {
-      const q = c.q; if (A.id === 'blue2' && A.t < .33) { if (c.sees && c.d < 9) { p.fx = c.tx; p.fz = c.tz; } c.go(c.d > 1.3 ? 13 : 0); } else c.go(0);
+      const q = c.q; if (A.id === 'blue2' && A.t < .31) { if (c.sees && c.d < 9) { p.fx = c.tx; p.fz = c.tz; } c.go(c.d > 1.3 ? 13 : 0); } else c.go(0);
       if (A.fl) { p.vy = 0; if (q.stun > 0 && q.hp > 0 && !giant(q)) { q.stun = mx(q.stun, .4); q.x += (p.x + p.fx * .45 - q.x) * .16; q.z += (p.z + p.fz * .45 - q.z) * .16; if (A.i > 3) { q.y += (p.y - 2.2 - q.y) * .14; q.vy = 0; } } } // treo đối thủ ngay dưới tay cho kịp thấy cú nện
+      if (A.dn && q.hp > 0) { q.stun = mx(q.stun, .4); q.vx = q.vy = q.vz = 0; q.x += (p.x + p.fx * .5 - q.x) * .3; q.z += (p.z + p.fz * .5 - q.z) * .3; q.y = mx(q.gy + .14, mn(q.y, p.y - 1.1)); S.keep(q); } // dính vào trái sét, cùng rơi xuống
     },
   },
   teo: {
@@ -184,7 +189,7 @@ export function urge(b, S, p, x) { // các lúc nên bấm lần hai, hoặc đa
 }
 export function reach(b, S, p, x) { // còn ở xa: chọn chiêu
   const { d, hit, go, r, L } = x, c = p.ch.id, a = p.cd1 <= 0, s = p.cd2 <= 0; if (p.oh > 0) { go(-.6, .8); return true; } if (NINE[c]) return reach9(S, p, x);
-  if (c === 'blue') { if (a && d < 10 && r() < .32) hit('s1'); else if (s && d < 7.4 && r() < .34) hit('s2'); else return false; }
+  if (c === 'blue') { if (a && d < 10 && r() < .32) hit('s1'); else if (s && d < 4.8 && beside(S, p) && r() < .34) hit('s2'); else return false; }
   else if (c === 'teo') { if (a && d < 3.6 && r() < .4) hit('s1'); else if (s && d < 4 && S.foe(p).act && r() < .3) hit('s2'); else return false; }
   else if (c === 'roi') { if (d < 5) go(-.3, .9); if (a && d < 12 && r() < .42) hit('s1'); else if (s && r() < .16 && p.ht.length < 3) hit('s2'); else return d < 5; }
   else if (c === 'muc') { if (a && d < 11 && r() < .4) hit('s1'); else if (s && d < 3.6 && r() < .3) hit('s2'); else return false; }

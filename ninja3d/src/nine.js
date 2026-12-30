@@ -2,7 +2,7 @@
 // Cùng quy tắc với sim.js: chỉ + - * / và căn bậc hai; trạng thái nằm trong p và S.zones để chụp lại và tua được.
 import { ACTS, FORM } from './data.js';
 const mx = Math.max, mn = Math.min, sq = Math.sqrt, dy = (p, q) => (q.y > p.y ? q.y - p.y : p.y - q.y), giant = q => q.form > 0 && q.ch.id === 'thach';
-export const N = { bees: 8, gap: .5, sting: 17, wild: 21, honey: 12, cling: 4.4, shake: 1, sweet: 1.7, pot: .38, pool: 4.2, net: 1.8, tug: .3, wrap: 1.25, bull: 1.5, gal: 10, hop: .24, roo: 7, peck: 1, crow: 3, hold: 3, bleed: .05, fly: 32, pin: 1.1, wind: 5, blow: 5.4, wide: 1.45, far: 15 };
+export const N = { bees: 8, gap: .5, sting: 17, wild: 21, honey: 12, cling: 4.4, shake: 1, sweet: 1.7, pot: .38, pool: 4.2, net: 1.8, tug: .3, wrap: 1.25, bull: 1.5, gal: 10, hop: .24, roo: 7, peck: 1, crow: 3, hold: 3, bleed: .05, fly: 32, pin: 1.1, wind: 5, blow: 5.4, wide: 1.45, far: 15, cut: .3, gash: 5 };
 // sw: đàn ong còn bám đối thủ bao lâu; swn: đã chích mấy mũi; swc: nhịp chích; swd: đối thủ đang lướt; net: bị trùm lưới; bul: con trâu nặn đang chạy; roo: con gà nặn đứng canh; chg: Cước đang đổi màu; pn: bị Cước đá bay rồi ghim vào tường; gal: đứng trong luồng gió của Cước. Mỗi trận Cước chỉ cháy một lần (p.lone, giữ qua các hiệp)
 export const fresh9 = () => ({ sw: 0, swn: 0, swc: 0, swd: 0, net: 0, bul: null, roo: null, chg: 0, pn: null, gal: 0 });
 const pool = (S, p) => S.zones.find(z => z.k === 'honey' && z.o === p.i && z.t > 0), inside = (S, z, q) => z && !(z.a > 0) && S.to(z, q)[2] < z.r && q.y - z.y < 1.2 && z.y - q.y < 1;
@@ -59,10 +59,16 @@ export function landed9(S, s, o, q, r) {
   if (s.k === 'bees' && r) { o.sw = N.cling * (r > 0 ? 1 : .6); o.swn = r > 0 ? 0 : 3; o.swc = .3; o.swd = 0; S.emit('cling', { p: q.i, x: q.x, y: q.y + 1.2, z: q.z }); } // đỡ được thì chỉ một phần đàn ong bám
   if (s.k === 'net' && r && q.hp > 0) { q.net = giant(q) ? .6 : N.net * (r > 0 ? 1 : .6); q.guard = false; o.t1 = q.net + .15; S.emit('netted', { p: q.i, x: q.x, y: q.y, z: q.z }); }
 }
+// Mỗi 0,3 giây gió cắt một nhát: mất máu nhưng không khựng, để còn lướt ra được; đang đỡ đúng hướng thì chỉ xước nhẹ. Nhát cuối đi qua S.hit để tính hạ gục
+function gash(S, o, q, z) {
+  const g = q.guard && q.fx * z.fx + q.fz * z.fz < .1, v = Math.max(1, Math.round(N.gash * o.ch.dmg * (1 + o.st.atk / 100) * (o.form > 0 ? FORM.cuoc.atk : 1) * (o.beast > 0 ? 1.22 : 1) * (1 - mn(.4, q.st.def / 100)) * (q.form > 0 && FORM[q.ch.id] ? FORM[q.ch.id].def : 1) * (q.beast > 0 || q.arm > 0 ? .8 : 1) * (g ? .3 : 1)));
+  if (v >= q.hp && !g) { S.hit(o, q, { dmg: N.gash * 3, sc: 1, kb: 2, stun: .3, stop: .06, nx: z.fx, nz: z.fz, from: { x: z.x, z: z.z } }); return; }
+  let d = v; if (q.sp > 0) { const k = mn(q.sp, d); q.sp -= k; d -= k; } q.hp = mx(1, q.hp - d); q.calm = 0; q.hot = 0; S.emit('gash9', { p: q.i, x: q.x, y: q.y + 1.1, z: q.z, fx: z.fx, fz: z.fz, d: v });
+}
 export function zone9(S, z, o, q, dt) {
   if (z.k === 'gale') { // luồng gió đứng lại năm giây: ai ở trong thì gần như không chạy nổi và bị đẩy, sức đẩy yếu dần
     z.l = mn(z.L, z.l + 42 * dt); const x = q.x - z.x, y = q.z - z.z, a = x * z.fx + y * z.fz, b = x * z.fz - y * z.fx; if (o.hp <= 0) z.t = 0; if (a < -.2 || a > z.l + .3 || b > z.w || b < -z.w || q.y - z.y > 2.4 || z.y - q.y > 1.6 || q.inv > 0 || q.god > 0 || q.hp <= 0 || S.phase !== 'fight') return;
-    if (!z.h) { z.h = 1; S.hit(o, q, { dmg: 18, kb: 3, stun: .3, stop: .05, nx: z.fx, nz: z.fz, from: { x: z.x, z: z.z } }); S.emit('gust9', { p: q.i, x: q.x, y: q.y + 1, z: q.z }); } if (giant(q)) return; const k = z.t / N.wind, v = N.blow * k * k * dt; q.gal = .12; q.x += z.fx * v; q.z += z.fz * v; S.keep(q); return;
+    if (!z.h) { z.h = 1; z.c = N.cut; S.hit(o, q, { dmg: 18, kb: 3, stun: .3, stop: .05, nx: z.fx, nz: z.fz, from: { x: z.x, z: z.z } }); S.emit('gust9', { p: q.i, x: q.x, y: q.y + 1, z: q.z }); } else if ((z.c -= dt) <= 0) { z.c += N.cut; gash(S, o, q, z); if (q.hp <= 0) return; } if (giant(q)) return; const k = z.t / N.wind, v = N.blow * k * k * dt; q.gal = .12; q.x += z.fx * v; q.z += z.fz * v; S.keep(q); return;
   }
   if (z.k !== 'honey') return; if (z.a > 0) { if ((z.a -= dt) <= 0) { S.emit('splat', { p: z.o, x: z.x, y: z.y, z: z.z, r: z.r }); S.near(o, z, z.r, { dmg: 54, kb: .2, stun: .34, stop: .05 }); } return; }
   if (inside(S, z, q) && !q.pas.wind && q.inv <= 0) q.slow = mx(q.slow, .3);
@@ -93,8 +99,8 @@ export const NINE = {
     move(S, p, A, c) { c.go(0); },
   },
   cuoc: {
-    u1(S, p, A, can) { if (!(p.form > 0)) return; if (p.cd1 > 0 || !can) return false; p.cd1 = p.ch.cd[0] * (1 - mn(.4, p.st.cdr / 100)); cost9(S, p); S.start(p, 'cuoc1r'); return true; },
-    u2(S, p, A, can) { if (!(p.form > 0)) return; if (p.cd2 > 0 || !can) return false; p.cd2 = p.ch.cd[1] * (1 - mn(.4, p.st.cdr / 100)); cost9(S, p); S.start(p, 'cuoc2r'); return true; },
+    u1(S, p, A, can) { if (!(p.form > 0)) return; if (p.cd1 > 0 || !can) return false; p.cd1 = FORM.cuoc.cds[0] * (1 - mn(.4, p.st.cdr / 100)); cost9(S, p); S.start(p, 'cuoc1r'); return true; },
+    u2(S, p, A, can) { if (!(p.form > 0)) return; if (p.cd2 > 0 || !can) return false; p.cd2 = FORM.cuoc.cds[1] * (1 - mn(.4, p.st.cdr / 100)); cost9(S, p); S.start(p, 'cuoc2r'); return true; },
     fire(S, p, A, id, i, q) {
       if (id === 'cuoc1') { S.emit('heel', { p: p.i, x: p.x, y: p.y + 1.1, z: p.z, fx: p.fx, fz: p.fz, g: A.g || 0 }); if (S.melee(p, { dmg: A.g ? 142 : 118, kb: 14, vy: 4.4, stop: .11, big: 1 }, A.g ? 2.6 : 2.2, -1.2, 1.9, -.1) > 0) q.wl = .9; }
       else if (id === 'cuoc2') { if (!i) { A.fl = 1; A.y = p.gy; S.emit('leap9', { p: p.i, x: p.x, y: p.y, z: p.z }); return; } A.fl = 0; p.vy = -26; const c = { x: p.x + p.fx * .7, y: p.gy, z: p.z + p.fz * .7 }; S.emit('axe', { p: p.i, x: c.x, y: c.y, z: c.z, g: A.g || 0 }); S.near(p, c, A.g ? 2.2 : 1.8, { dmg: A.g ? 150 : 124, kb: 1.6, vy: q.y > q.gy + .4 ? -20 : 6.4, stop: .13, big: 1 }); }
