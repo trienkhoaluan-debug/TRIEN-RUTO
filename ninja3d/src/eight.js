@@ -1,9 +1,9 @@
-// Luật riêng của tám ninja: Multi Blue, Tèo, Rối, Mực, Cù, Khe, Cân, Gai. sim.js gọi vào đây.
+// Luật riêng của tám ninja: Multi Blue, Tèo, Rối, Mực, Cù, Khe, Cân, Gai. sim.js gọi vào đây; các ninja sau nằm ở nine.js.
 // Cùng quy tắc với sim.js: chỉ + - * / và căn bậc hai, mọi trạng thái nằm trong p (người), S.minis, S.shots, S.zones, S.rl để chụp lại và tua được.
 import { ACTS, STEP } from './data.js'; import { NINE, fresh9, tick9, HIT9, landed9, zone9, urge9, reach9 } from './nine.js';
 const sq = Math.sqrt, mx = Math.max, mn = Math.min;
 export const BODY = /^(orb|bat|twin|dup|log)$/; // các bóng có thể bị đánh tan
-export const E = { log: 5, twin: 3, dups: 10, gap: .5, heat: 6, jam: 2, low: .35, van: 1.3, cost: .08, mark: 3, back: 1.15, raw: .5, sea: 5, wall: .5, spk: 2.5, less: .7, refl: .3, own: .08, max: 120, slip: .8, pump: 1.3 };
+export const E = { log: 5, twin: 3, dups: 20, gap: .32, top: 4.9, heat: 6, jam: 2, low: .35, van: 1.3, cost: .08, mark: 3, back: 1.15, raw: .5, sea: 5, wall: .5, spk: 2.5, less: .7, refl: .3, own: .08, max: 120, slip: .8, pump: 1.3 };
 export const SEA = { n: 'Bến Bên Kia', at: 3, R: 7.5 }; // sân nước đen: vòng tròn nhỏ, không vật cản
 // Trạng thái thêm cho mỗi người khi vào hiệp. t1, t2: còn bao lâu để bấm lần hai; mk: dính dấu mực; ht, oh: nhiệt và quá nhiệt; hv: bị đè nặng; wl: đụng tường thì choáng; blu: loá xanh
 export const fresh8 = () => ({ t1: 0, t2: 0, mk: 0, ht: [], oh: 0, top: null, raw: 0, spk: 0, abs: 0, hv: 0, wl: 0, blu: 0, pun: 0, dq: 0, ...fresh9() });
@@ -40,13 +40,17 @@ export const EIGHT = {
       } else if (id === 'blue1b') { const m = mine(S, p, 'log')[0]; if (!m) return; m.k = 'twin'; m.t = 0; m.s = 0; m.c = .15; S.emit('puff', { p: p.i, x: m.x, y: m.y, z: m.z, n: m.n, up: 1 }); }
       else if (id === 'blue2') {
         if (!i) { S.emit('trio', { p: p.i, x: p.x, y: p.y, z: p.z, fx: p.fx, fz: p.fz }); return; }
-        if (i < 4) { const [x, z, d] = S.to(p, q); if (i === 1) { if (d < (A.g ? 3.2 : 2.6) && dy(p, q) < 1.9) A.m = S.hit(p, q, { dmg: A.g ? 34 : 26, kb: .3, vy: 6, stop: .05, nx: x, nz: z }) > 0; if (!A.m) { S.start(p, 'blue2x', false); return; } } else S.hit(p, q, { dmg: A.g ? 30 : 23, kb: .1, vy: 6.6, stop: .04, nx: x, nz: z }); S.emit('kick', { p: p.i, i, x: q.x, y: q.y + 1, z: q.z }); if (i === 3 && q.hp > 0 && p.act === A) { A.fl = 1; p.x = q.x - p.fx * .5; p.z = q.z - p.fz * .5; p.y = q.y + 2.3; p.vx = p.vy = p.vz = 0; S.keep(p); S.emit('above', { p: p.i, x: p.x, y: p.y, z: p.z }); } return; }
-        A.fl = 0; p.vy = -15; S.emit('azure', { p: p.i, x: q.x, y: q.y + .8, z: q.z }); if (S.to(p, q)[2] < 2.4) S.hit(p, q, { dmg: A.g ? 98 : 78, kb: 2, vy: -15, stop: .17, big: 1, nx: p.fx, nz: p.fz });
-      } else if (id === 'blue3') { // chục bóng vây quanh, người thật lẫn vào giữa
-        for (const m of mine(S, p, 'dup')) m.dead = 1; const n = E.dups + 1, me = S.rnd() * n | 0, C = { x: q.x, z: q.z, y: q.gy }, oy = q.gy; let c = 1, s = 0; for (let j = 0; j < n; j++) { const r = 3.6 + S.rnd() * 1.6, f = S.so.length ? S.ray({ x: C.x, y: oy + 1, z: C.z }, { x: C.x + c * r, y: oy + 1, z: C.z + s * r }, .2) : 1, x = C.x + c * r * f, z = C.z + s * r * f; if (j === me) { S.emit('blink', { p: p.i, x: p.x, y: p.y, z: p.z }); p.x = x; p.z = z; p.y = oy; S.keep(p); p.gy = S.so.length ? S.floor(p.x, p.z, oy + .5) : 0; p.y = p.gy; S.look(p); } else { const m = S.mini(p, 'dup', x, z, oy); m.ox = c; m.oz = s; m.r = r; m.w = S.rnd() < .5 ? 1 : -1; m.c = .6 + S.rnd() * .7; } const t = c * .8412535328311812 - s * .5406408174555976; s = s * .8412535328311812 + c * .5406408174555976; c = t; } p.dq = .35; p.inv = .5; S.emit('dozen', { p: p.i, x: q.x, y: q.gy, z: q.z });
+        // Ba bóng đá ba cú, mỗi cú một cao; người thật lên đợi sẵn trên đỉnh từ cú thứ hai rồi nện sét xuống
+        if (i < 4) { const [x, z, d] = S.to(p, q); if (i === 1) { if (d < (A.g ? 5 : 4.4) && dy(p, q) < 2.6 && S.clear(p, q)) A.m = S.hit(p, q, { dmg: A.g ? 34 : 26, kb: .2, vy: 8.6, stop: .05, nx: x, nz: z }) > 0; if (!A.m) { S.start(p, 'blue2x', false); return; } } else if (q.stun > 0) S.hit(p, q, { dmg: A.g ? 30 : 23, kb: .1, vy: i === 2 ? 9.6 : 10.6, stop: .04, nx: p.fx, nz: p.fz }); S.emit('kick', { p: p.i, i, x: q.x, y: q.y + 1, z: q.z }); if (i === 2 && q.hp > 0 && p.act === A) { A.fl = 1; p.x = q.x - p.fx * .5; p.z = q.z - p.fz * .5; p.y = q.gy + E.top; p.vx = p.vy = p.vz = 0; S.keep(p); S.emit('above', { p: p.i, x: p.x, y: p.y, z: p.z }); } return; }
+        A.fl = 0; p.vy = -24; S.emit('azure', { p: p.i, x: q.x, y: q.y + .8, z: q.z }); if (S.to(p, q)[2] < 2.4) S.hit(p, q, { dmg: A.g ? 98 : 78, kb: 1.4, vy: -24, stop: .17, big: 1, nx: p.fx, nz: p.fz });
+      } else if (id === 'blue3') { // hai mươi bóng vây hai vòng quanh đối thủ, người thật lẫn vào giữa
+        for (const m of mine(S, p, 'dup')) m.dead = 1; const n = E.dups + 1, me = S.rnd() * n | 0, C = { x: q.x, z: q.z, y: q.gy }, oy = q.gy; let c = 1, s = 0; for (let j = 0; j < n; j++) { const r = (j % 2 ? 5 : 3.3) + S.rnd() * .9, f = S.so.length ? S.ray({ x: C.x, y: oy + 1, z: C.z }, { x: C.x + c * r, y: oy + 1, z: C.z + s * r }, .2) : 1, x = C.x + c * r * f, z = C.z + s * r * f; if (j === me) { S.emit('blink', { p: p.i, x: p.x, y: p.y, z: p.z }); p.x = x; p.z = z; p.y = oy; S.keep(p); p.gy = S.so.length ? S.floor(p.x, p.z, oy + .5) : 0; p.y = p.gy; S.look(p); } else { const m = S.mini(p, 'dup', x, z, oy); m.ox = c; m.oz = s; m.r = r; m.w = S.rnd() < .5 ? 1 : -1; m.c = .6 + S.rnd() * .7; } const t = c * .9555728057861407 - s * .2947551744109042; s = s * .9555728057861407 + c * .2947551744109042; c = t; } p.dq = .35; p.inv = .5; S.emit('dozen', { p: p.i, x: q.x, y: q.gy, z: q.z });
       }
     },
-    move(S, p, A, c) { if (A.id === 'blue2' && A.t < .3) { if (c.sees && c.d < 7) { p.fx = c.tx; p.fz = c.tz; } c.go(c.d > 1.3 ? 13 : 0); } else c.go(0); if (A.fl) p.vy = 0; },
+    move(S, p, A, c) {
+      const q = c.q; if (A.id === 'blue2' && A.t < .33) { if (c.sees && c.d < 9) { p.fx = c.tx; p.fz = c.tz; } c.go(c.d > 1.3 ? 13 : 0); } else c.go(0);
+      if (A.fl) { p.vy = 0; if (q.stun > 0 && q.hp > 0 && !giant(q)) { q.stun = mx(q.stun, .4); q.x += (p.x + p.fx * .45 - q.x) * .16; q.z += (p.z + p.fz * .45 - q.z) * .16; if (A.i > 3) { q.y += (p.y - 2.2 - q.y) * .14; q.vy = 0; } } } // treo đối thủ ngay dưới tay cho kịp thấy cú nện
+    },
   },
   teo: {
     u2(S, p, A, can) { if (A?.id === 'teo2' ? A.t > .2 : p.t2 > 0 && can) { if (p.pun > 0) return false; p.t2 = 0; p.pun = 5; S.emit('pump', { p: p.i, x: p.x, y: p.y, z: p.z }); return true; } },
@@ -144,7 +148,7 @@ export function mini8(S, m, dt) {
   else if (m.k === 'dup') {
     if (m.t > 9) m.dead = 1; m.fx = x; m.fz = z;
     if (!m.s) { const e = (((m.t * m.c + m.r) % 1.7) < .5 ? 0 : 1.1) * m.w * dt, a = m.ox - m.oz * e, b = m.oz + m.ox * e, l = sq(a * a + b * b) || 1; m.ox = a / l; m.oz = b / l; const gx = q.x + m.ox * m.r - m.x, gz = q.z + m.oz * m.r - m.z, g = sq(gx * gx + gz * gz); if (g > .15) { const v = mn(6.4, g * 5) / g; run(gx * v, gz * v); if (g > .8) { m.fx = gx / g; m.fz = gz / g; } } }
-    else { m.s += dt; if (!m.h) { if (d > 1.1) { run(x * 14, z * 14); if (dy(m, q) < 4 && q.y > m.y + .3) m.y = q.y; } else { m.h = 1; m.s = 1; S.hit(p, q, m.l ? { cl: 1, dmg: 46, kb: 5, vy: 7, big: 1, stop: .13, from: { x: m.x - x, z: m.z - z } } : { cl: 1, dmg: 15, sc: .95, kb: .4, stun: .3, stop: .03, from: { x: m.x - x, z: m.z - z } }); } if (m.s > .95 && !m.h) m.dead = 1; } else if (m.s > 1.16) m.dead = 1; }
+    else { m.s += dt; if (!m.h) { if (d > 1.1) { run(x * 14, z * 14); if (dy(m, q) < 4 && q.y > m.y + .3) m.y = q.y; } else { m.h = 1; m.s = 1; S.hit(p, q, m.l ? { cl: 1, dmg: 46, kb: 5, vy: 7, big: 1, stop: .13, from: { x: m.x - x, z: m.z - z } } : { cl: 1, dmg: 8, sc: .95, kb: .3, stun: .17, stop: .015, from: { x: m.x - x, z: m.z - z } }); } if (m.s > .95 && !m.h) m.dead = 1; } else if (m.s > 1.16) m.dead = 1; }
   }
   if (m.dead) S.emit('puff', { p: m.o, x: m.x, y: m.y, z: m.z, n: m.n });
 }
@@ -158,7 +162,7 @@ export function spent(S, s, o, q) {
   if (s.k === 'bomb') { let k = s.done; if (!k) { k = S.near(o, s, 1.8, { dmg: s.dmg * .6, kb: 1.8, stun: .4, slow: 1, burn: .8, stop: .06 }) > 0; if (k) q.blu = .9; } S.emit('bomb', { p: s.o, x: s.x, y: s.y, z: s.z, n: s.n, hit: k ? 1 : 0 }); }
   else if (s.k === 'top' && !s.gone && !s.back && o.ch.id === 'cu') { const m = { x: s.x, y: mx(0, s.y - .55), z: s.z, t: 4.5, g: s.g, hid: s.hid }; S.keep(m); if (S.so.length) m.y = S.floor(m.x, m.z, m.y + .2); o.top = m; }
 }
-export const zone8 = (S, z, q, at, dt) => { if (z.k === 'honey') return zone9(S, z, S.p[z.o], q, dt); if (z.k !== 'grav' || !at(q) || q.pas.wind) return; q.slow = mx(q.slow, .15); q.hv = .12; if (q.y > q.gy && q.vy > -14) q.vy -= 26 * dt; };
+export const zone8 = (S, z, q, at, dt) => { if (z.k === 'honey' || z.k === 'gale') return zone9(S, z, S.p[z.o], q, dt); if (z.k !== 'grav' || !at(q) || q.pas.wind) return; q.slow = mx(q.slow, .15); q.hv = .12; if (q.y > q.gy && q.vy > -14) q.vy -= 26 * dt; };
 
 // ---------- Máy đánh ----------
 // Trả về true nếu đã ra lệnh. b: bot, x: { q, real, d, hit, go, L, r }
@@ -180,7 +184,7 @@ export function urge(b, S, p, x) { // các lúc nên bấm lần hai, hoặc đa
 }
 export function reach(b, S, p, x) { // còn ở xa: chọn chiêu
   const { d, hit, go, r, L } = x, c = p.ch.id, a = p.cd1 <= 0, s = p.cd2 <= 0; if (p.oh > 0) { go(-.6, .8); return true; } if (NINE[c]) return reach9(S, p, x);
-  if (c === 'blue') { if (a && d < 10 && r() < .32) hit('s1'); else if (s && d < 5.4 && r() < .34) hit('s2'); else return false; }
+  if (c === 'blue') { if (a && d < 10 && r() < .32) hit('s1'); else if (s && d < 7.4 && r() < .34) hit('s2'); else return false; }
   else if (c === 'teo') { if (a && d < 3.6 && r() < .4) hit('s1'); else if (s && d < 4 && S.foe(p).act && r() < .3) hit('s2'); else return false; }
   else if (c === 'roi') { if (d < 5) go(-.3, .9); if (a && d < 12 && r() < .42) hit('s1'); else if (s && r() < .16 && p.ht.length < 3) hit('s2'); else return d < 5; }
   else if (c === 'muc') { if (a && d < 11 && r() < .4) hit('s1'); else if (s && d < 3.6 && r() < .3) hit('s2'); else return false; }
@@ -191,4 +195,4 @@ export function reach(b, S, p, x) { // còn ở xa: chọn chiêu
   return true;
 }
 // Chiêu của đối thủ cần né; trả về true nếu đang nguy
-export const alarm = (q, d, p) => { const A = q.act; if (!A || p.act) return 0; if (A.id === 'khe1' && A.i === 1 && A.q) { const a = p.x - A.q[0], b = p.z - A.q[2]; return a * a + b * b < 2.4 ? 2 : 0; } if (A.id === 'teo3') return A.t > .66 && d < 8 ? 2 : 0; if (A.id === 'gai3') return A.t > 1.08 && d < 4 ? 2 : 0; if (A.id === 'cu3') return A.t > .1 && d < 4.5 ? 2 : 0; return /^(teo1b?|blue2|muc1b|muc2|cu2b?|gai1b?|roi2b?|khe1b|can1b?|chai2b?)$/.test(A.id) && d < 3.2 ? 1 : 0; };
+export const alarm = (q, d, p) => { const A = q.act; if (!A || p.act) return 0; if (A.id === 'khe1' && A.i === 1 && A.q) { const a = p.x - A.q[0], b = p.z - A.q[2]; return a * a + b * b < 2.4 ? 2 : 0; } if (A.id === 'teo3') return A.t > .66 && d < 8 ? 2 : 0; if (A.id === 'gai3') return A.t > 1.08 && d < 4 ? 2 : 0; if (A.id === 'cu3') return A.t > .1 && d < 4.5 ? 2 : 0; if (A.id === 'cuoc1r') return A.t > .08 && !A.m && d < 12 ? 2 : 0; return /^(teo1b?|blue2|muc1b|muc2|cu2b?|gai1b?|roi2b?|khe1b|can1b?|chai2b?|cuoc[12])$/.test(A.id) && d < 3.2 ? 1 : 0; };

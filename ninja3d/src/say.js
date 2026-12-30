@@ -22,6 +22,7 @@ export const SAY = {
   khe: ['Mời khách xuống đò.', 'Đã thu đủ tiền đò.', 'Chuyến này, ta chở ta vậy…'],
   can: ['Phán quyết đã định!', 'Cân đã thăng bằng.', 'Ta… nhẹ hơn rồi sao?'],
   gai: ['Mít rụng nè, né đi!', 'Ôm cái cuối nha!', 'Gai gãy hết trơn…'],
+  cuoc: ['Một đời một lửa, coi nè!', 'Sáng ra nhớ nghe gà gáy.', 'Hết lửa rồi… mà đáng.'],
   nan: ['Rước tò he nè, né đi!', 'Nặn thêm con nữa hông?', 'Bẹp hết trơn rồi…'],
   chai: ['Kéo vó nào, dô ta!', 'Mẻ này trúng lớn!', 'Lưới… rách rồi…'],
   ong: ['Mời ong chúa ra mặt!', 'Mật ngọt mà đắng, hen?', 'Vỡ tổ mất rồi…']

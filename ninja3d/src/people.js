@@ -33,6 +33,8 @@ export const LOOK = {
   chai: { sex: 'b', flat: 1, bare: 1, brow: [-.12, -.001], top: '#1b6a78', trim: '#e8dcc0', belt: '#8a6a34', pant: '#3a4148', wrap: '#c9ae74', skin: '#c58f68', hair: ['buzz', '#0f0d0c'], beard: '#17110e', sleeve: .185, bulk: 1.14, hem: .47, coat: null, shoe: '#5a4326', feet: 1, plain: 1, still: 1, size: [1.1, 1.035, 1.1], own: 'fist', iris: '#3b2414', alt: { top: '#a8452c', pant: '#2c3440' } },
   // Nặn: áo bà ba kem, tạp dề hồng, giá thú bột sau lưng, cây tò he cầm tay
   nan: { sex: 'f', flat: 1, bare: 1, brow: [.22, .004], top: '#f3ead6', trim: '#ff5c8a', belt: '#ff5c8a', pant: '#2f4a86', wrap: '#f3ead6', skin: '#ffe9d6', hair: ['buns', '#4a1f16'], sleeve: .45, wide: .6, hem: .3, coat: { y1: .74, open: .16, c: '#ff6f98' }, shoe: '#7a3b2a', feet: 1, plain: 1, still: 1, size: [.97, .945, .97], own: 'toy', iris: '#4a2415', alt: { top: '#dff0ff', coat: '#4aa8ff', wrap: '#dff0ff', pant: '#5b2f6e' } },
+  // Cước: áo gi lê chàm không tay, quần lửng kem, đai đỏ cắm lông gà, chân trần quấn băng, tóc mào gà
+  cuoc: { sex: 'm', flat: 1, bare: 1, brow: [-.16, -.002], top: '#26324f', trim: '#ffb02e', belt: '#d8321f', pant: '#e9dcbd', wrap: '#efe4c8', skin: '#fbd9b8', hair: ['buzz', '#2a1510'], sleeve: .185, hem: .42, coat: null, shoe: '#efe4c8', feet: 1, plain: 1, still: 1, size: [1, 1.0, 1], own: 'fist', iris: '#7a3a12', alt: { top: '#5a1f2a', pant: '#cfd8e6' } },
   khanh: { sex: 'm', top: '#e4e8f0', trim: '#2563e0', pant: '#141c33', wrap: '#dfe6f2', skin: '#f3cfae', hair: ['rise', '#2b1d17'], sleeve: .225, coat: { y1: .7, open: 1.0, c: '#17307c' }, shoe: '#1a2036' },
 };
 const mats = new Map();
