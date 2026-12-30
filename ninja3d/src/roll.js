@@ -18,7 +18,7 @@ export class Roll {
   guess(fr) { const r = this.rem[fr]; if (r) return r; const l = this.rem[this.last] || ZERO; if (fr - this.last <= CALM) return l; if (this.sl !== l) { this.sl = l; this.sv = still(l); } return this.sv; }
   sim(fr) {
     const S = this.S, r = this.guess(fr); this.used[fr] = r; this.snaps.set(fr, S.save());
-    S.p[this.me].in = unpack(this.loc[fr]); S.p[1 - this.me].in = unpack(r); S.step();
+    S.p[this.me].in = unpack(this.loc[fr]); S.p[1 - this.me].in = unpack(r); this.tally?.pre(S); S.step(); this.tally?.post(fr, S, S.ev);
     this.late.delete(fr); for (const e of S.ev) { if (SURE.has(e.k)) { const l = this.late.get(fr) || []; l.push(e); this.late.set(fr, l); continue; } const key = [e.k, e.p, e.id, e.i, e.n].join(), was = this.shown.get(key); if (was === undefined || Math.abs(was - fr) > 9) this.out.push(e); this.shown.set(key, fr); } S.ev.length = 0;
   }
   // Gọi 60 lần/giây; trả về false nếu phải đứng chờ bạn
@@ -35,7 +35,7 @@ export class Roll {
       for (let k = Math.min(4, this.last - this.f - D >> 1); k > 0; k--) { this.loc[this.f + D] ||= pack(IN); this.sim(this.f++); }
     }
     for (const [fr, l] of this.late) if (fr <= this.last && fr < this.f) { this.out.push(...l); this.late.delete(fr); }
-    const c = Math.min(this.last, this.f - 1) - Math.min(this.last, this.f - 1) % 60; // khung đã chắc chắn, dùng để đối chiếu hai máy
+    this.tally?.settle(Math.min(this.last, this.f - 1)); const c = Math.min(this.last, this.f - 1) - Math.min(this.last, this.f - 1) % 60; // khung đã chắc chắn, dùng để đối chiếu hai máy
     if (c > 0 && !this.sums.has(c) && this.snaps.has(c)) { const T = JSON.parse(this.snaps.get(c)); this.sums.set(c, T.p.map(p => [p.x, p.y, p.z, p.hp, p.meter].map(v => v.toFixed(3)).join()).join('|') + '|' + T.rs); this.chk = [c, this.sums.get(c)]; }
     // Gửi từ khung cũ nhất bạn chưa nhận. Sau lúc đứt mạng có thể thiếu hơn 100 khung: gửi 78 khung đầu, bạn báo đã nhận rồi gửi tiếp; không được nhảy cóc, thiếu một khung là hai máy chờ nhau mãi
     const s = Math.max(D, this.ack + 1), to = Math.min(this.f + D, s + 78); this.send({ k: 'i', m: this.m, s, d: rle(this.loc.slice(s, to)), h: same(this.loc[this.f + D - 1], this.loc[this.f + D - 2] || ZERO) ? 0 : 1, a: this.last, f: this.f, v: this.f - this.rf, c: this.chk });
