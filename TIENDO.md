@@ -85,6 +85,9 @@
 - Cước: tuyệt kỹ mỗi hiệp một lần (trước là mỗi trận). Cháy được hiệp nào cũng cháy thì thắng khoảng 80%, nên hạ máu 1330 xuống 1080, sát thương 1,34 xuống 0,98.
 - Rối khắc Dimond nên lên 54%, hạ sát thương 1,05 xuống 1,03 (đo lại 50,6%).
 - Tên chiêu dài trong nút giờ luôn được rút gọn, kể cả sau khi trận bắt đầu (Long, Dimond).
+- Cân bằng 27 người, 30 lượt, 21 060 trận: 48-53% (Dimond 52, Mộng 52, Cước 49, Rối 49).
+- Bộ nhớ đứng yên qua 19 trận (55 vân); chiêu của Dimond không biên dịch giữa trận.
+- Sửa trong lúc làm: áo choàng của Long suýt hỏng vì cách ghi kích thước mới, `test/ui.mjs` bắt được trước khi phát hành.
 - Nhạc nền mới "Sáo Qua Triền Đê" (`src/music.js`), tự soạn. Mới đo cao độ và độ lớn bằng máy, chưa có ai nghe bằng tai trong game.
 
 ## 2.8.1: chỉnh Multi Blue và Cước
