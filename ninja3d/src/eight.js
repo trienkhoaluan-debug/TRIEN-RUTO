@@ -1,8 +1,8 @@
 // Luật riêng của tám ninja: Multi Blue, Tèo, Rối, Mực, Cù, Khe, Cân, Gai. sim.js gọi vào đây; các ninja sau nằm ở nine.js.
 // Cùng quy tắc với sim.js: chỉ + - * / và căn bậc hai, mọi trạng thái nằm trong p (người), S.minis, S.shots, S.zones, S.rl để chụp lại và tua được.
-import { ACTS, STEP } from './data.js'; import { NINE, fresh9, tick9, HIT9, landed9, zone9, urge9, reach9 } from './nine.js';
+import { ACTS, STEP } from './data.js'; import { NINE, fresh9, tick9, HIT9, landed9, zone9, urge9, reach9, facet, DIM } from './nine.js';
 const sq = Math.sqrt, mx = Math.max, mn = Math.min;
-export const BODY = /^(orb|bat|twin|dup|log)$/; // các bóng có thể bị đánh tan
+export const BODY = /^(orb|bat|twin|dup|log|doll)$/; // các bóng có thể bị đánh tan
 export const E = { log: 5, twin: 3, dups: 20, nigh: 4.8, gap: .32, top: 4.9, heat: 6, jam: 2, low: .35, van: 1.3, cost: .08, mark: 3, back: 1.15, raw: .5, sea: 5, wall: .5, spk: 2.5, less: .7, refl: .3, own: .08, max: 120, slip: .8, pump: 1.3 };
 export const SEA = { n: 'Bến Bên Kia', at: 3, R: 7.5 }; // sân nước đen: vòng tròn nhỏ, không vật cản
 // Trạng thái thêm cho mỗi người khi vào hiệp. t1, t2: còn bao lâu để bấm lần hai; mk: dính dấu mực; ht, oh: nhiệt và quá nhiệt; hv: bị đè nặng; wl: đụng tường thì choáng; blu: loá xanh
@@ -15,7 +15,7 @@ const slip = (S, p) => { S.start(p, 'teow', false); }, mine = (S, p, k) => S.min
 // Hệ số sát thương thêm: a đánh d
 export function bonus(S, a, d, h, near) { let k = 1; if (a.pun > 0 && near) k *= E.pump; if (a.ch.id === 'muc' && !h.ult) { if (d.mk > 0) k *= 1.1; if (near) { const [x, z] = S.to(d, a); if (d.fx * x + d.fz * z < -.35) k *= E.back; } } if (d.raw > 0) k *= 1.2; if (d.spk > 0) k *= E.less; return k; }
 // Sau khi trừ máu: gai phản đòn, cú đấm đã nạp thì hết
-export function after(S, a, d, dmg, near) { if (a.pun > 0 && near) { a.pun = 0; S.proc(a, 'pump'); } if (d.spk > 0) d.abs += dmg / E.less; if (d.ch.id === 'gai' && near) { const r = dmg * (E.own + (d.spk > 0 ? E.refl : 0)); if (a.god <= 0 && a.hp > 1) a.hp = mx(1, a.hp - r); if (d.spk > 0) S.emit('prick', { p: a.i, x: a.x, y: a.y + 1.1, z: a.z }); } }
+export function after(S, a, d, dmg, near) { facet(S, a, d, dmg); if (a.pun > 0 && near) { a.pun = 0; S.proc(a, 'pump'); } if (d.spk > 0) d.abs += dmg / E.less; if (d.ch.id === 'gai' && near) { const r = dmg * (E.own + (d.spk > 0 ? E.refl : 0)); if (a.god <= 0 && a.hp > 1) a.hp = mx(1, a.hp - r); if (d.spk > 0) S.emit('prick', { p: a.i, x: a.x, y: a.y + 1.1, z: a.z }); } }
 // Đòn đánh vào người đang Hoá Hư hoặc đang ngáp. Trả về số thì thay luôn kết quả của đòn
 export function shield(S, a, d, h, near) {
   const A = d.act; if (A?.id === 'khe2') { if (h.ult && a.combo > 0) return; if (!A.m) { A.m = 1; d.cd1 = 0; S.emit('phase', { p: d.i, x: d.x, y: d.y + 1, z: d.z }); S.gain(d, 8); } return 0; }
@@ -149,6 +149,7 @@ function call(S, p, dt) { if (p.dq <= 0) return; const l = mine(S, p, 'dup'); if
 export function mini8(S, m, dt) {
   const p = S.p[m.o], q = S.foe(p), [x, z, d] = S.to(m, q); m.t += dt; if (p.hp <= 0 || S.phase !== 'fight') m.dead = 1; const run = (vx, vz) => { m.x += vx * dt; m.z += vz * dt; S.keep(m); if (S.so.length) m.y = d < 3.5 && q.y > m.y && m.k !== 'dup' ? mn(q.y, m.y + 9 * dt) : S.floor(m.x, m.z, m.y); };
   if (m.k === 'log') { if (m.t > E.log) m.dead = 1; }
+  else if (m.k === 'doll') { if (m.t > DIM.doll) m.dead = 1; if (m.dead) m.old = 1; }
   else if (m.k === 'twin') { if (m.t > E.twin) m.dead = 1; else { m.fx = x; m.fz = z; if (m.s > 0) { m.s += dt; if (!m.h && m.s > .12) { m.h = 1; if (d < 1.8 && dy(m, q) < 1.9) S.hit(p, q, { cl: 1, dmg: 22, kb: .7, stun: .34, stop: .03, from: { x: m.x, z: m.z } }); } if (m.s > .36) { m.s = 0; m.h = 0; m.c = .32; } } else if (d > 1.2) run(x * 7.6, z * 7.6); else if ((m.c -= dt) <= 0) m.s = STEP; } }
   else if (m.k === 'dup') {
     if (m.t > 9) m.dead = 1; m.fx = x; m.fz = z;
@@ -200,4 +201,4 @@ export function reach(b, S, p, x) { // còn ở xa: chọn chiêu
   return true;
 }
 // Chiêu của đối thủ cần né; trả về true nếu đang nguy
-export const alarm = (q, d, p) => { const A = q.act; if (!A || p.act) return 0; if (A.id === 'khe1' && A.i === 1 && A.q) { const a = p.x - A.q[0], b = p.z - A.q[2]; return a * a + b * b < 2.4 ? 2 : 0; } if (A.id === 'teo3') return A.t > .66 && d < 8 ? 2 : 0; if (A.id === 'gai3') return A.t > 1.08 && d < 4 ? 2 : 0; if (A.id === 'cu3') return A.t > .1 && d < 4.5 ? 2 : 0; if (A.id === 'cuoc1r') return A.t > .08 && !A.m && d < 12 ? 2 : 0; return /^(teo1b?|blue2|muc1b|muc2|cu2b?|gai1b?|roi2b?|khe1b|can1b?|chai2b?|cuoc[12])$/.test(A.id) && d < 3.2 ? 1 : 0; };
+export const alarm = (q, d, p) => { const A = q.act; if (!A || p.act) return 0; if (A.id === 'khe1' && A.i === 1 && A.q) { const a = p.x - A.q[0], b = p.z - A.q[2]; return a * a + b * b < 2.4 ? 2 : 0; } if (A.id === 'teo3') return A.t > .66 && d < 8 ? 2 : 0; if (A.id === 'gai3') return A.t > 1.08 && d < 4 ? 2 : 0; if (A.id === 'cu3') return A.t > .1 && d < 4.5 ? 2 : 0; if (A.id === 'cuoc1r') return A.t > .08 && !A.m && d < 12 ? 2 : 0; return /^(teo1b?|blue2|muc1b|muc2|cu2b?|gai1b?|roi2b?|khe1b|can1b?|chai2b?|cuoc[12]|dim2b)$/.test(A.id) && d < 3.2 ? 1 : 0; };

@@ -1,5 +1,5 @@
 // Luật đấu 3D thuần số, không dính tới hình ảnh. Chỉ dùng + - * / và căn bậc hai để hai máy tính ra kết quả giống hệt nhau.
-import { CHARS, R, STEP, ACTS, AWAKE, BEAST_T, CINE, total, clean, passives, PAS, MAPS, FORM, WALL, FRUIT, SAW, TEN, BEAM, ITEMS, FROZEN, MONG, LONG } from './data.js'; import { EIGHT, HIT8, BODY, fresh8, tick8, bonus, after, shield, use8, mini8, realm, sail, spin, landed, spent, zone8, urge, reach, alarm } from './eight.js'; import { crawl, tug, light9, ash, ripe9, scare } from './nine.js'; import { freshBag, kind, owe, struck, tickBag, loan, stepBack, trade, crave } from './bag.js';
+import { CHARS, R, STEP, ACTS, AWAKE, BEAST_T, CINE, total, clean, passives, PAS, MAPS, FORM, WALL, FRUIT, SAW, TEN, BEAM, ITEMS, FROZEN, MONG, LONG } from './data.js'; import { EIGHT, HIT8, BODY, fresh8, tick8, bonus, after, shield, use8, mini8, realm, sail, spin, landed, spent, zone8, urge, reach, alarm } from './eight.js'; import { crawl, tug, light9, ash, ripe9, scare, seek, crackle } from './nine.js'; import { freshBag, kind, owe, struck, tickBag, loan, stepBack, trade, crave } from './bag.js';
 export const input = () => ({ x: 0, z: 0, guard: 0, atk: 0, up: 0, n: { atk: 0, s1: 0, s2: 0, ult: 0, dash: 0, jump: 0, bst: 0, sx: 0 } });
 const F9 = .8607079764250578, F7 = .8898932534834811, G = 24, KEYS = ['bst', 'ult', 'sx', 's2', 's1', 'dash', 'jump', 'atk'], FIX = new Set(['ch', 'in', 'st', 'gear', 'max', 'pas', 'art', 'ex']), sq = Math.sqrt;
 const CLIMB = 1.7;
@@ -60,7 +60,7 @@ export class Sim {
   cover(dt) { for (const p of this.p) { const q = this.foe(p), [, , d] = this.to(p, q); p.bsh = 0; let sm = 0; for (const z of this.zones) if (z.k === 'smoke' && z.o === p.i && z.t > .3 && this.to(z, p)[2] < z.r - .3 && p.y - z.y < 2.6) sm = p.bsh = 1; for (const h of this.map.hide || []) if (p.y > h.y && p.y < h.h && this.over(h, p.x, p.z, 0)) p.bsh = 1; if (p.act && p.act.id !== 'dash' || p.stun > 0 || p.beast > 0 || p.form > 0) p.show = .9; else if (p.show > 0) p.show -= dt; const far = d > (sm ? 2.4 : 4.2) || q.y - p.y > 2.5 || p.y - q.y > 2.5; p.hid = p.hp > 0 && this.phase === 'fight' && p.show <= 0 && far && (p.bsh || !this.clear(q, p)) ? Math.max(p.hid, sm ? .4 : 0) + dt : 0; } }
   // Đích để tự quay mặt vào: khi Multi Blue thả chục bóng thì là bóng gần nhất, không chắc là người thật
   prey(p) { const q = this.foe(p); if (q.ch.id !== 'blue') return q; let b = q, bd = this.to(p, q)[2]; for (const m of this.minis) if (m.k === 'dup' && m.o === q.i && !m.dead) { const d = this.to(p, m)[2]; if (d < bd - .05) { b = m; bd = d; } } return b; }
-  start(p, id, aim = true) { if (aim) this.look(p); p.act = { id, t: 0, i: 0, hit: 0 }; kind(p, id); if (p.form > 0 && p.ch.id !== 'thach' || p.beast > 0 && /[12]b?$/.test(id)) p.act.g = 1; // g: bản mạnh của chiêu khi đang biến thân
+  start(p, id, aim = true) { if (aim) this.look(p); p.act = { id, t: 0, i: 0, hit: 0 }; kind(p, id); if (p.form > 0 && !/thach|dim/.test(p.ch.id) || p.beast > 0 && /[12]b?$/.test(id)) p.act.g = 1; // g: bản mạnh của chiêu khi đang biến thân
     p.guard = false; this.emit('act', { p: p.i, id, x: p.x, y: p.y, z: p.z }); }
 
   // Trả về 1 nếu trúng, -1 nếu bị đỡ, 0 nếu hụt. kb: đẩy lùi (m/s), vy: hất lên
@@ -275,7 +275,7 @@ export class Sim {
     q.drE += dt; if ((q.drm -= dt) <= 0) return this.wake(q); if ((q.drT -= dt) <= 0) { q.drT += .5; this.emit('stab', { p: q.i, o: o.i, i: q.drN, x: q.x, y: q.y, z: q.z }); q.drN++; this.hit(o, q, { dmg: 11, sc: .9, kb: 0, stun: .3, stop: 0, hold: 1 }); }
   }
   stepMini(m, dt) {
-    if (m.k === 'orb') return this.orbit(m, dt); if (m.k === 'bat') return this.flock(m, dt); if (m.k === 'dup' || m.k === 'twin' || m.k === 'log') return mini8(this, m, dt);
+    if (m.k === 'orb') return this.orbit(m, dt); if (m.k === 'bat') return this.flock(m, dt); if (m.k === 'dup' || m.k === 'twin' || m.k === 'log' || m.k === 'doll') return mini8(this, m, dt);
     const p = this.p[m.o], q = this.foe(p), [x, z, d] = this.to(m, q); m.t += dt; if (p.stun > 0 && m.k === 'run' && !m.s) m.t += dt;
     if (!m.s) { m.fx = x; m.fz = z; }
     if (m.k === 'run' && !m.s) { if (d > 1.15) { m.x += x * 8 * dt; m.z += z * 8 * dt; if (this.so.length) { this.keep(m); if (d < 3.5 && q.y > m.y) m.y = Math.min(q.y, m.y + 9 * dt); else m.y = this.floor(m.x, m.z, m.y); } if (m.t > 1.5) m.dead = 1; } else m.s = dt; }
@@ -294,7 +294,7 @@ export class Sim {
     if ((k === 'dash' || k === 'jump') && tug(this, p)) return true; // bị trùm lưới: giằng ra
     if (p.pas.pact && !loaned && (k === 's1' || k === 's2')) return loan(this, p, k, () => this.use(p, k, 1));
     if (k === 'ult') { if (p.meter < 100 || !ground || !can) return false; if (c === 'cuoc') return light9(this, p);
-      if (FORM[c]) { p.meter = 0; if (p.pas.reset) p.cd1 = p.cd2 = 0; this.start(p, c + '3'); this.cine = { p: p.i, t: CINE.f, f: 1 }; p.inv = .9; p.form = FORM[c].t; if (c !== 'thach') p.cd1 = p.cd2 = 0; this.emit('ult', { p: p.i, x: p.x, z: p.z }); this.emit('form', { p: p.i, x: p.x, y: p.y, z: p.z }); return true; }
+      if (FORM[c]) { p.meter = 0; if (p.pas.reset) p.cd1 = p.cd2 = 0; this.start(p, c + '3'); this.cine = { p: p.i, t: CINE.f, f: 1 }; p.inv = c === 'dim' ? .2 : .9; p.abs = 0; p.form = FORM[c].t; if (c !== 'thach' && c !== 'dim') p.cd1 = p.cd2 = 0; this.emit('ult', { p: p.i, x: p.x, z: p.z }); this.emit('form', { p: p.i, x: p.x, y: p.y, z: p.z }); return true; }
       if (this.so.length && (!this.sees(p) || this.to(p, q)[2] > 15)) { this.emit('far', { p: p.i }); return false; } p.meter = 0; if (p.pas.reset) p.cd1 = p.cd2 = 0; this.start(p, c + '3'); this.cine = { p: p.i, t: CINE.u }; p.inv = 2.1; this.emit('ult', { p: p.i, x: p.x, z: p.z }); return true; }
     if (EIGHT[c] && (k === 's1' || k === 's2')) return use8(this, p, k, can, ground, cd);
     if (k === 's1') {
@@ -336,10 +336,11 @@ export class Sim {
     else if (this.phase === 'ko') { if ((this.pt -= dt) <= 0) { if (this.p.some(p => p.wins >= this.win)) { this.phase = 'over'; this.emit('over'); } else { this.next(); return; } } }
     if (this.rl) sail(this, dt);
     this.read(this.phase !== 'fight'); this.cover(dt); for (const p of this.p) this.move(p, dt);
-    const [a, b] = this.p, w = .36 * (a.ch.w + b.ch.w), [x, z, d] = this.to(a, b), pass = p => /^(dash|trien2|suong2|mong1|long1|roi2b?|muc1b|khe2|cu[23]|gai3|blue2|chai[23]|cuoc2|cuoc1r|cuoc3)$/.test(p.act?.id || '');
+    const [a, b] = this.p, w = .36 * (a.ch.w + b.ch.w), [x, z, d] = this.to(a, b), pass = p => /^(dash|trien2|suong2|mong1|long1|roi2b?|muc1b|khe2|cu[23]|gai3|blue2|chai[23]|cuoc2|cuoc1r|cuoc3|dim2)$/.test(p.act?.id || '');
     if (d < w && Math.abs(a.y - b.y) < 1.2 && !pass(a) && !pass(b) && !a.down && !b.down) { const s = (w - d) / 2; a.x -= x * s; a.z -= z * s; b.x += x * s; b.z += z * s; this.keep(a); this.keep(b); }
     for (const s of this.shots) {
       const o = this.p[s.o], q = this.foe(o); s.life -= dt; if ((s.k === 'fire' || s.k === 'saw' || s.k === 'tag' || s.k === 'bees') && this.sees(o)) { const [tx, tz] = this.to(s, q), h = (s.k === 'tag' ? 3 : s.k === 'bees' ? 3.6 : 1.7) * dt, nx = s.nx + tx * h, nz = s.nz + tz * h, l = sq(nx * nx + nz * nz) || 1; s.nx = nx / l; s.nz = nz / l; }
+      if (s.k === 'gem') seek(this, s, o, q, dt);
       if (s.k === 'kite') { if (!s.r && s.life < .92) { s.r = 1; s.done = 0; s.vy = 0; } if (s.r) { const [ox, oz, l] = this.to(s, o), [ex, ez, el] = this.to(s, q), via = !s.done && q.hp > 0 && el > .5 && el < l + 1 && ex * ox + ez * oz > 0 && this.sees(o), tx = via ? ex : ox, tz = via ? ez : oz, k = via ? .13 : .2, w = s.nx * tx + s.nz * tz < 0 ? .14 : 0, a = s.nx + tx * k - s.nz * w, b = s.nz + tz * k + s.nx * w, m = sq(a * a + b * b) || 1; s.nx = a / m; s.nz = b / m; s.y += (o.y + 1.2 - s.y) * .08; if (l < 1 && s.life < .8) s.life = 0; } }
       const low = s.k === 'wave' || s.k === 'spike'; s.x += s.nx * s.sp * dt; s.z += s.nz * s.sp * dt; if (s.k === 'top') spin(this, s, o, dt); s.y = low ? this.floor(s.x, s.z, s.y) : Math.max(.5, s.y + s.vy * dt); const bx = s.x, bz = s.z, wall = s.k !== 'top' && this.so.length && this.inside(s.x, s.y + (low ? .5 : 0), s.z); if (wall) { s.x -= s.nx * .45; s.z -= s.nz * .45; s.life = 0; if (s.k === 'hook' && !s.done) { o.zip = { x: s.x, y: Math.max(0, s.y - .6), z: s.z, t: .7, up: 1 }; s.done = 1; } this.emit('thud', { x: bx, y: s.y, z: bz, id: s.k, n: s.n }); } const dd = this.to(s, q)[2];
       if (!s.done && dd < (s.k === 'saw' ? 1.5 : s.k === 'call' ? 1.35 : s.k === 'gust' ? .95 : s.k === 'hook' ? .8 : s.k === 'fire' ? .95 : s.k === 'kite' ? 1.2 : low || s.k === 'cres' ? 1.05 : s.k === 'top' || s.k === 'bees' ? .95 : s.k === 'net' ? 1.25 : s.k === 'steam' || s.k === 'ink' ? .85 : .62) && (low ? q.y - s.y < .5 && s.y - q.y < 1 : Math.abs(q.y + 1 - s.y) < (s.k === 'saw' || s.k === 'call' ? 2.1 : 1.25))) {
@@ -361,7 +362,7 @@ export class Sim {
       let g = null, gd = 1.15; for (const p of this.p) { const d = this.to(f, p)[2]; if (p.hp > 0 && p.y > f.y - .9 && p.y < f.y + 1.3 && d < gd) { g = p; gd = d; } } if (!g) return;
       const e = FRUIT[f.k]; this.mend(g, g.max * e.hp); g.meter = Math.min(100, g.meter + e.chi); this.fr[i] = FRUIT.again; this.emit('pick', { p: g.i, id: f.k, n: i, x: f.x, y: f.y, z: f.z });
     });
-    for (const m of this.minis) if (!m.dead) this.stepMini(m, dt); this.minis = this.minis.filter(m => !m.dead);
+    for (const m of this.minis) if (!m.dead) this.stepMini(m, dt); for (const m of this.minis) if (m.k === 'doll' && m.dead && !m.old) crackle(this, m); this.minis = this.minis.filter(m => !m.dead);
   }
   read(clear) { for (const p of this.p) for (const k of KEYS) if (p.in.n[k] !== p.seen[k]) { p.seen[k] = p.in.n[k]; if (p.drm > 0 && k !== 'bst') { p.drm = Math.min(p.drm, Math.max(p.drm - MONG.tap, MONG.min - p.drE, .02)); continue; } if (!clear) { p.buf = k; p.bufT = .22; } } }
 
@@ -454,7 +455,7 @@ export class Bot {
     if (d > 2.1) { go(c === 'mong' && d < 6 ? -.35 : 1, c === 'mong' ? .9 : r() < .5 ? .5 : 0); if (c === 'khang' && r() < .3) hit('s1'); else if (c === 'mong' && d < 9 && p.cd2 <= 0 && r() < .32) hit('s2'); else if (c === 'mong' && d < 9 && p.cd1 <= 0 && r() < .3) hit('s1'); else if (c === 'long' && d < 5.6 && p.cd1 <= 0 && r() < .36) hit('s1'); else if (c === 'long' && d < 6 && p.cd2 <= 0 && r() < .16) hit('s2'); else if (c === 'kha' && r() < .35) hit(r() < .6 ? 's1' : 's2'); else if (c === 'khanh' && d < 11 && p.cd1 <= 0 && r() < .32) hit('s1'); else if (c === 'khanh' && d < 4 && p.cd2 <= 0 && r() < .4) hit('s2'); else if (c === 'chop' && p.form > 0 && d < 9 && p.cd2 <= 0 && r() < .4) hit('s2'); else if (c === 'chop' && d < 13 && p.cd1 <= 0 && r() < .3) hit('s1'); else if (c === 'chop' && d > 3.5 && p.cd2 <= 0 && r() < .35) hit('s2'); else if (c === 'thach' && d < (p.form > 0 ? 5 : 3.4) && r() < .4) hit(p.form > 0 && r() < .5 ? 'atk' : 's1'); else if (c === 'than' && d > 2.8 && r() < .32) hit('s1'); else if (c === 'dieu' && d < 10 && p.cd1 <= 0 && r() < .34) hit('s1'); else if (c === 'dieu' && d < 6.5 && p.cd2 <= 0 && r() < .3) hit('s2'); else if (c === 'suong' && d < 5 && p.cd2 <= 0 && r() < .34) hit('s2'); else if (c === 'suong' && d < 9.5 && p.cd1 <= 0 && r() < .36) hit('s1'); else if (c === 'tre' && d > 2.6 && d < 7.5 && p.cd2 <= 0 && r() < .34) hit('s2'); else if (c === 'tre' && d < 5.2 && p.cd1 <= 0 && r() < .36) hit('s1'); else if (d > 5.4 && r() < .25) hit('atk'); else if (c === 'bao' && r() < .3) hit('s1'); else if (c === 'trien' && d < 4.6 && r() < .25) hit('s2'); else if (d > 4 && r() < .16) hit('dash'); else if (r() < .04) hit('jump'); return o; }
     if (q.y - p.y > 1) { hit(r() < .5 ? 'jump' : 'atk'); return o; }
     if (q.guard && r() < .3) { go(.2, 1); if (p.cd1 <= 0) hit('s1'); return o; }
-    if (r() < [.45, .76, .95][L]) { if (p.cd1 <= 0 && r() < .28) hit('s1'); else if (p.cd2 <= 0 && (/than|trien|khanh|dieu|suong|mong|long|blue|teo|muc|cu|can|gai|ong|chai|nan|cuoc/.test(c) || c === 'chop' && p.form > 0) && r() < .22) hit('s2'); else hit('atk'); } else go(r() < .5 ? -.6 : 0, 1); return o;
+    if (r() < [.45, .76, .95][L]) { if (p.cd1 <= 0 && r() < .28) hit('s1'); else if (p.cd2 <= 0 && (/than|trien|khanh|dieu|suong|mong|long|blue|teo|muc|cu|can|gai|ong|chai|nan|cuoc|dim/.test(c) || c === 'chop' && p.form > 0) && r() < .22) hit('s2'); else hit('atk'); } else go(r() < .5 ? -.6 : 0, 1); return o;
   }
   // Sân có vật cản: tìm người đang núp, leo lên chỗ đối thủ đứng, kẹt thì nhảy
   roam(S, p, q, d, hit) {

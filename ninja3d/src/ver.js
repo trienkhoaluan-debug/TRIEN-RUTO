@@ -1,5 +1,5 @@
 // Số bản và việc tự cập nhật. Trang trung gian (githack) hay giữ bản cũ của link main, nên game tự đọc ver.json trên GitHub: { v: số bản mới nhất, c: mã commit của bản đó }
-export const VER = '2.9.0'; const REPO = 'trienkhoaluan-debug/TRIEN-RUTO', page = c => `https://raw.githack.com/${REPO}/${c}/docs/ninja3d/index.html`;
+export const VER = '2.10.0'; const REPO = 'trienkhoaluan-debug/TRIEN-RUTO', page = c => `https://raw.githack.com/${REPO}/${c}/docs/ninja3d/index.html`;
 export const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
 const APP = /androidplatform/, WEBH = /(^|\.)githack\.com$/; let pin = '';
 // Link mời: khoá đúng bản đang chơi để bạn không mở nhầm bản cũ
