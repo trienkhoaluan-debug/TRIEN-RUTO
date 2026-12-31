@@ -3,7 +3,7 @@
 Đọc tệp này trước khi làm tiếp. Dừng khi xong hết hoặc quá 10h sáng 30/12.
 
 - Nhánh làm việc: `claude/ninja-2.4.0`. Chỉ phát hành lên `main` khi mọi test qua và đã xem ảnh chụp màn hình.
-- Bản đang chạy trên `main`: 2.9.0 (versionCode 32, giao thức v23/nva25 giữ nguyên, chơi chung được với 2.8.1). Chỗ quay về nếu bản mới hỏng: 2.8.1 `559dd0f`, rồi 2.8.0 `0f09800`, rồi 2.7.2 `c6d8039`, rồi 2.7.1 `f4209fc`, rồi 2.6.0 `e6aac81`, rồi 2.5.0 `8d70c66`.
+- Bản mới nhất: 2.10.0 (versionCode 33, giao thức v24/nva26, KHÔNG chơi chung với 2.9.0 trở xuống). Chỗ quay về nếu bản mới hỏng: 2.9.0 `c4d48a4`, rồi 2.8.1 `559dd0f`, rồi 2.8.0 `0f09800`, rồi 2.7.2 `c6d8039`, rồi 2.7.1 `f4209fc`, rồi 2.6.0 `e6aac81`, rồi 2.5.0 `8d70c66`.
 - Không xoá hay nới test, không xoá tính năng cũ. Lỗi sửa 3 lần không được thì ghi vào "Lỗi còn lại" rồi sang việc khác.
 - Đổi luật hoặc thêm ninja: chạy `node test/balance.mjs 30`, chỉnh về 47-53%.
 
@@ -76,6 +76,14 @@
 - Chưa thử trên điện thoại thật, chỉ thử trên trình duyệt giả lập.
 - Tiếng hô chưa có ai nghe bằng tai.
 - Mạng quá chặt không cho nối thẳng thì trận đấu và mic đi đường vòng, trễ hơn.
+
+## 2.10.0: Dimond, nhạc sáo, chỉnh Mộng và Cước
+- Ninja gốc thứ 27, Dimond (luật `src/nine.js`, hình `src/gem.js`, test `test/nine.test.mjs`): theo tờ mô tả của chủ game, dáng và hình tự vẽ. Năm mảnh sau lưng, hình nhân, đấm kim cương, Bất Hoại, tê tê vảy kim cương.
+  - Tự chọn: mưa kim cương tối đa 210 sát thương trước khi tính chỉ số; Bất Hoại không phản lại chính đòn phản; hình nhân đứng 4 giây rồi tự tan.
+  - Trong `src/view.js`, `this.dim` là độ tối màn hình, nên phần hình của Dimond gắn vào tên `dia`.
+- Mộng: hồi chiêu 1 từ 5 lên 12 giây. Bù lại máu và sát thương nhích lên để giữ tỉ lệ thắng gần 50%.
+- Cước: tuyệt kỹ mỗi hiệp một lần (trước là mỗi trận). Cháy được hiệp nào cũng cháy thì thắng khoảng 80%, nên hạ máu 1330 xuống 1080, sát thương 1,34 xuống 0,98.
+- Nhạc nền mới "Sáo Qua Triền Đê" (`src/music.js`), tự soạn. Mới đo cao độ và độ lớn bằng máy, chưa có ai nghe bằng tai trong game.
 
 ## 2.8.1: chỉnh Multi Blue và Cước
 - Multi Blue chiêu 2, tên mới Tứ Ảnh Trái Sét: chỉ bấm được khi địch ở gần (4,8 mét, 5,4 khi hoá thú, không lệch tầng, không bị che). Ở xa thì nút mờ, bấm vào chỉ báo "Lại gần địch hơn nữa", không mất hồi chiêu. Bốn bóng đá địch lên trời, người thật ôm trái sét trên đầu, ấn vào địch rồi cùng rơi xuống đất mới nổ (`src/eight.js`, `fruit()` trong `src/octo.js`, thế ôm trong `src/kick.js`).

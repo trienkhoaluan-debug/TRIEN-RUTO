@@ -1,7 +1,7 @@
 // Hình chiêu của tám ninja đợt ba. Mọi hình tự vẽ: cành cây hoá bóng, bàn tay dệt bằng sét xanh, cú đấm rắc gạo nếp xẻ mây, pháo hơi nước của rối gỗ.
 import { lift } from './kick.js'; import * as T from 'three'; import { cloth } from './people.js'; import { glow, ghostMat, rr, V, N3, drop } from './fx.js'; import { taper, merge } from './wing.js'; import { crack } from './epic.js'; import { pillar } from './gild.js'; import { ACTS } from './data.js';
 export const PI = Math.PI, TAU = PI * 2, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), out = k => 1 - (1 - cl(k)) ** 3, ease = k => k * k * (3 - 2 * k), memo = new Map(), once = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k); }, keep = m => { m.userData.keep = true; return m; }, END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
-export const BLUE = '#2f8bff', RICE = '#ffd76a', RED = '#ff5140', NEW = /^(blue|teo|roi|muc|cu|khe|can|gai|ong|chai|nan|cuoc)$/;
+export const BLUE = '#2f8bff', RICE = '#ffd76a', RED = '#ff5140', NEW = /^(blue|teo|roi|muc|cu|khe|can|gai|ong|chai|nan|cuoc|dim)$/;
 export const VS = 'varying vec3 P,N,E;varying vec2 U;void main(){P=position;U=uv;vec4 v=modelViewMatrix*vec4(position,1.);N=normalize(normalMatrix*normal);E=normalize(-v.xyz);gl_Position=projectionMatrix*v;}';
 export const shade = (u, fs, o = {}) => new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: u, vertexShader: o.vs || VS, fragmentShader: `varying vec3 P,N,E;varying vec2 U;${N3}${fs.replace(/END/, END)}`, ...o.m });
 
@@ -70,7 +70,7 @@ export class Octo {
   sync(S, dt) {
     const v = this.v, F = v.fx, t = v.t; this.n++; let dim = 0; const slow = S.stop > 0 ? 0 : dt;
     for (const m of S.minis) if (m.k === 'log') { const o = this.use('log' + m.n, branch); if (o.userData.y === undefined) { o.userData.y = rr(0, 6); o.userData.t = 0; } o.userData.t += dt; const w = Math.exp(-o.userData.t * 5) * Math.sin(o.userData.t * 24) * .28; o.position.set(m.x, m.y, m.z); o.rotation.set(w, o.userData.y, w * .6); }
-    for (const p of S.p) { const a = v.A[p.i], f = this[p.ch.id]; if (f) dim = Math.max(dim, f.call(this, S, p, a, p.act, dt, t, F, slow) || 0); }
+    for (const p of S.p) { const a = v.A[p.i], f = this[p.ch.id === 'dim' ? 'dia' : p.ch.id]; if (f) dim = Math.max(dim, f.call(this, S, p, a, p.act, dt, t, F, slow) || 0); }
     // Mây xẻ đôi còn đọng lại một lúc sau cú đấm
     const c = this.cl; if (c) { c.t += slow; c.o = c.on ? Math.min(1, c.o + dt * 1.8) : Math.max(0, c.o - dt * (c.t > 2 ? .9 : 0)); if (c.hit) c.k = out((c.t - .02) / .5); if (!c.o && !c.on) this.cl = null; else { const m = this.use('cl', clouds), u = m.userData.u, n = [1, 3].includes(v.sid); m.position.copy(v.cam.position).setY(v.cam.position.y - 4); u.t.value = t % 200; u.o.value = ease(c.o); u.k.value = c.k; u.d.value.set(c.x, c.z); u.c.value.set(n ? '#5d6684' : v.sid === 4 ? '#e8eef6' : '#d8c6b4'); } }
     this.dim += ((dim || 0) - (this.dim || 0)) * Math.min(1, dt * 7); for (const e of this.m.values()) if (e.n !== this.n) e.o.visible = false; if (this.m.size > 24) for (const [k, e] of this.m) if (e.n !== this.n && /\d{2,}$/.test(k)) { drop(e.o); this.m.delete(k); }

@@ -1,5 +1,5 @@
 // Hình chiêu của năm ninja: Mực (nét bút lông), Cù (con quay gỗ), Khe (bến nước tối), Cân (đĩa cân đồng), Gai (trái mít). Mọi hình tự dựng bằng công thức.
-import * as T from 'three'; import { cloth } from './people.js'; import { glow, ghostMat, rr, V, drop } from './fx.js'; import { taper, merge } from './wing.js'; import { crack } from './epic.js'; import { pillar } from './gild.js'; import { spinTop, pan } from './kit.js'; import { ACTS } from './data.js'; import { ong } from './hive.js'; import { chai } from './chai.js'; import { nan } from './clay.js'; import { cuoc } from './foot.js'; import { Octo, PI, TAU, cl, out, ease, once, keep, shade, boom, steam, v3 } from './octo.js';
+import * as T from 'three'; import { cloth } from './people.js'; import { glow, ghostMat, rr, V, drop } from './fx.js'; import { taper, merge } from './wing.js'; import { crack } from './epic.js'; import { pillar } from './gild.js'; import { spinTop, pan } from './kit.js'; import { ACTS } from './data.js'; import { ong } from './hive.js'; import { chai } from './chai.js'; import { nan } from './clay.js'; import { cuoc } from './foot.js'; import { dim } from './gem.js'; import { Octo, PI, TAU, cl, out, ease, once, keep, shade, boom, steam, v3 } from './octo.js';
 const INK = '#07080d', PALE = '#cfd8ea', ORG = '#ff9a2e', LEAF = '#58c23f', TEAL = '#1fae8a', VIO = '#b06bff', BRZ = '#ffc569', RIND = '#a6d63a', JACK = '#ffd23a';
 const sin = Math.sin, cos = Math.cos, S2 = (a, b, x) => ease(cl((x - a) / (b - a)));
 
@@ -88,7 +88,7 @@ export class Five extends Octo {
     const b = A?.id === 'gai3' && !S.cine && p.hp > 0 && A.fl; if (b) { const m = this.use('mit' + p.i, fruit), k = S2(.25, .4, A.t), g = p.gy, vy = A.t > .78; a.root.visible = false; m.position.set(a.x, a.y + 1, a.z); m.rotation.set(t * 7, a.yaw, 0, 'YXZ'); m.scale.setScalar((.55 + .75 * k) * (A.g ? 1.15 : 1)); if (vy) { F.mix.put({ x: a.x + rr(-.5, .5), y: a.y + 1.8, z: a.z + rr(-.5, .5), vy: 3, l: .4, s: .3, e: .7, c: '#cfe08a', a: .4, t: 2 }); F.add.put({ x: a.x + rr(-.9, .9), y: a.y + 1.6, z: a.z + rr(-.9, .9), vy: 12, l: .22, s: .05, c: JACK, k: 2.6, t: 1 }); } const w = this.use('mk8' + p.i, () => pool('#1a2004', JACK)), W = w.userData.u; w.position.set(a.x, g + .04, a.z); w.scale.setScalar(3.5); W.t.value = t % 60; W.k.value = .35 + .65 * cl((A.t - .3) / .9); W.o.value = .55; } return 0;
   }
 }
-Object.assign(Five.prototype, { ong, chai, nan, cuoc });
+Object.assign(Five.prototype, { ong, chai, nan, cuoc, dia: dim }); // this.dim đã là độ tối của màn hình
 // Gai đất: cụm chóp trồi lên rồi thụt xuống
 const tusk = (F, x, y, z, s = 1, t = .7) => { const m = spines(9, 1), u = m.userData.u; m.position.set(x, y - .15, z); m.rotation.y = rr(0, 6); F.temp(m, t, k => { const q = out(k * 5) * (1 - S2(.6, 1, k)); u.s.value = 2 * s * q; u.d.value = .12 * s; m.position.y = y - .15 - .5 * (1 - q); }); };
 
