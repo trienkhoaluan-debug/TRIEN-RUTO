@@ -22,6 +22,8 @@ Game gốc: 27 ninja, 5 sân, chiêu thức và hình ảnh đều tự thiết 
 ![Tuyệt kỹ của Khang: hạc trắng trước mặt trống đồng](docs/img/ninja3d-ult1.jpg)
 ![Tuyệt kỹ của Bảo: voi thần](docs/img/ninja3d-ult2.jpg)
 ![Mộng: kéo đối thủ vào cõi mộng, treo trên khung cửi](docs/img/ninja3d-mong.jpg)
+
+![Dimond: hết giờ Bất Hoại thì nổ thành mưa kim cương](docs/img/ninja3d-dimond.jpg)
 ![Long: hắc long lao xuống](docs/img/ninja3d-long.jpg)
 ![Triển: ba phân thân vây quanh đối thủ](docs/img/ninja3d-clone.jpg)
 ![Triển: Trống Lửa](docs/img/ninja3d-orb.jpg)

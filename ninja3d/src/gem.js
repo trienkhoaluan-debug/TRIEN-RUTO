@@ -35,7 +35,7 @@ export const sculpt = a => once('dmD', () => {
 const doll = a => () => { const g = new T.Group(), m = gem(sculpt(a), .94, .1); m.material.side = T.DoubleSide; m.castShadow = true; g.add(m); g.userData.m = m; return g; };
 // Nắm đấm: chùm chóp kim cương mọc quanh bàn tay
 const fist = () => gem(once('dmF', () => fuse([facet(.34, .085, 6, .9), ...[...Array(7)].map((_, i) => { const b = i / 7 * TAU; return facet(.2, .036, 4, .8).rotateX(.55).rotateY(b).translate(sin(b) * .055, .01, cos(b) * .055); })])), .92, .5);
-export const samplesG = () => { const g = new T.Group(), I = new T.InstancedMesh(chipG(), dia(), 1); I.userData.keep = true; g.add(gem(shardG(), .9, .1), fist(), I); return g; };
+export const samplesG = () => { const g = new T.Group(), I = new T.InstancedMesh(chipG(), dia(), 1); I.userData.keep = true; const two = gem(shardG(), .94, .1); two.material.side = T.DoubleSide; g.add(gem(shardG(), .9, .1), two, fist(), I); /* two: hình nhân vẽ hai mặt, nạp sẵn để giữa trận khỏi biên dịch */ return g; };
 // ----- Mảnh vỡ -----  một lưới vẽ cả chùm, mỗi mảnh rơi và lăn theo đường riêng
 const MM = new T.Matrix4(), QQ = new T.Quaternion(), EE = new T.Euler(), P3 = V(), S3 = V();
 function chips(F, x, y, z, n, o = {}) {
